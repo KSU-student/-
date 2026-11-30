@@ -13,10 +13,8 @@
       --purple-mid: #88619F;
       --lavender-soft: #F2E7FE;
       --cream: #F9F9F3;
-      --gray-soft: #DDDFD9;
-      --card-glass: rgba(45, 23, 56, 0.72);
-      --border-glass: rgba(242, 231, 254, 0.2);
-      --logo-max-width: 9.5rem;
+      --card-glass: rgba(45, 23, 56, 0.74);
+      --border-glass: rgba(242, 231, 254, 0.22);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -42,109 +40,77 @@
 
     html[dir="ltr"] body { font-family: 'Tajawal', 'Times New Roman', serif; }
 
+    /* ========== حركة النزول التدريجية للكلام والعناصر عند التمرير ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* ========== الشريط العلوي ========== */
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
       background: rgba(26, 14, 32, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-glass);
     }
 
     .nav-btn-icon {
-      width: 2.65rem;
-      height: 2.65rem;
-      border-radius: 0.8rem;
-      border: 1px solid var(--border-glass);
-      background: rgba(242, 231, 254, 0.08);
-      color: var(--cream);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: 0.25s;
+      width: 2.65rem; height: 2.65rem; border-radius: 0.8rem;
+      border: 1px solid var(--border-glass); background: rgba(242, 231, 254, 0.08);
+      color: var(--cream); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: 0.25s;
     }
     .nav-btn-icon:hover { background: var(--purple-mid); border-color: var(--lavender-soft); }
     .nav-btn-icon span { width: 1.15rem; height: 2px; background: var(--cream); border-radius: 2px; }
 
     .nav-brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--lavender-soft);
-      cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 0.88rem; color: var(--lavender-soft); cursor: pointer;
     }
     .nav-brand-mini img { height: 1.8rem; width: auto; filter: brightness(0) invert(1); }
 
     .lang-btn {
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
+      padding: 0.45rem 1rem; border-radius: 999px;
       border: 1.5px solid rgba(242, 231, 254, 0.38);
       background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.5));
-      color: var(--cream);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      transition: 0.25s;
+      color: var(--cream); font-family: inherit; font-size: 0.82rem; font-weight: 900;
+      letter-spacing: 0.8px; cursor: pointer; transition: 0.25s;
     }
     .lang-btn:hover { background: var(--purple-mid); }
 
     /* ========== القائمة الجانبية (الثلاث خطوط) ========== */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 6, 16, 0.74);
-      backdrop-filter: blur(6px);
-      z-index: 950;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      position: fixed; inset: 0; background: rgba(12, 6, 16, 0.74);
+      backdrop-filter: blur(6px); z-index: 950; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .side-drawer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      right: 0;
+      position: fixed; top: 0; bottom: 0; right: 0;
       width: min(82vw, 20.5rem);
       background: linear-gradient(180deg, #2B1736 0%, #190D20 100%);
-      border-left: 1px solid var(--border-glass);
-      padding: 1.4rem 1.2rem;
-      z-index: 960;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateX(105%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid var(--border-glass); padding: 1.4rem 1.2rem;
+      z-index: 960; display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(105%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: -15px 0 40px rgba(0, 0, 0, 0.65);
     }
     html[dir="ltr"] .side-drawer {
-      right: auto; left: 0;
-      border-left: none; border-right: 1px solid var(--border-glass);
-      transform: translateX(-105%);
-      box-shadow: 15px 0 40px rgba(0, 0, 0, 0.65);
+      right: auto; left: 0; border-left: none; border-right: 1px solid var(--border-glass);
+      transform: translateX(-105%); box-shadow: 15px 0 40px rgba(0, 0, 0, 0.65);
     }
     .side-drawer.open { transform: translateX(0); }
 
     .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-glass);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--border-glass);
     }
     .drawer-close {
       width: 2.2rem; height: 2.2rem; border-radius: 0.6rem;
@@ -165,18 +131,17 @@
       border-color: rgba(242, 231, 254, 0.38);
     }
 
-    /* ========== الحاوية ========== */
     .container { width: min(100%, 68rem); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 
-    /* ========== الصفحة الرئيسية الخفيفة ========== */
-    .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.8rem, 4.5vw, 3rem); text-align: center; }
+    /* ========== الواجهة الرئيسية الخفيفة ========== */
+    .hero { padding: clamp(2.4rem, 6vw, 4.4rem) 0 clamp(1.8rem, 4.5vw, 3rem); text-align: center; }
 
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 0.42rem 1.15rem; border-radius: 999px;
       background: linear-gradient(135deg, rgba(136, 97, 159, 0.24), rgba(107, 55, 123, 0.34));
       border: 1px solid rgba(242, 231, 254, 0.3); color: var(--lavender-soft);
-      font-size: 0.8rem; font-weight: 800; margin-bottom: 1.25rem;
+      font-size: 0.8rem; font-weight: 800; margin-bottom: 1.2rem;
     }
 
     .hero-logo {
@@ -322,15 +287,9 @@
       font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: right;
     }
     .acc-header:hover { background: rgba(136, 97, 159, 0.14); }
-    .acc-arrow {
-      font-size: 0.85rem; color: var(--lavender-soft);
-      transition: transform 0.25s ease;
-    }
+    .acc-arrow { font-size: 0.85rem; color: var(--lavender-soft); transition: transform 0.25s ease; }
     .acc-item.open .acc-arrow { transform: rotate(180deg); }
-    .acc-body {
-      display: none; padding: 0.2rem 1rem 0.95rem;
-      border-top: 1px solid rgba(242, 231, 254, 0.1);
-    }
+    .acc-body { display: none; padding: 0.2rem 1rem 0.95rem; border-top: 1px solid rgba(242, 231, 254, 0.1); }
     .acc-item.open .acc-body { display: block; }
     .members-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }
     .member-pill {
@@ -421,13 +380,6 @@
       border-bottom: 3px solid var(--lavender-soft); color: #fff;
       font-size: 0.92rem; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 4px;
     }
-    .opt-btn {
-      width: 100%; display: flex; align-items: flex-start; gap: 0.6rem;
-      padding: 0.72rem 0.8rem; margin-bottom: 0.5rem; border-radius: 0.7rem;
-      border: 1.5px solid rgba(242, 231, 254, 0.28); background: rgba(136, 97, 159, 0.14);
-      color: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer;
-      text-align: right; font-family: inherit;
-    }
     .magnifier-lens {
       border: 1.5px solid rgba(242, 231, 254, 0.4); border-right: 4px solid var(--lavender-soft);
       border-radius: 0.8rem; padding: 0.9rem; background: rgba(43, 24, 52, 0.45);
@@ -472,7 +424,7 @@
     <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
   </header>
 
-  <!-- القائمة الجانبية (الثلاث خطوط في الزاوية) -->
+  <!-- القائمة الجانبية (الثلاث خطوط) -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="side-drawer" id="sideDrawer">
     <div>
@@ -501,8 +453,8 @@
        ========================================================= -->
   <main id="homePage">
 
-    <!-- الواجهة الرئيسية: لوقو + شعار إرشاد + نبذة لا تتعدى سطرين + انضمي إلينا -->
-    <section class="hero container">
+    <!-- الواجهة الرئيسية -->
+    <section class="hero container reveal">
       <div class="hero-pill">
         <span>⚖️</span>
         <span data-i18n="heroBadge">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
@@ -538,7 +490,7 @@
     </section>
 
     <!-- فعالياتنا -->
-    <section class="section container" id="eventsSection">
+    <section class="section container reveal" id="eventsSection">
       <div class="section-head">
         <div class="section-title-group">
           <span class="section-tag" data-i18n="tagEvents">الفعاليات</span>
@@ -549,7 +501,7 @@
     </section>
 
     <!-- ورشنا -->
-    <section class="section container" id="workshopsSection">
+    <section class="section container reveal" id="workshopsSection">
       <div class="section-head">
         <div class="section-title-group">
           <span class="section-tag" data-i18n="tagWorkshops">التأهيل والتدريب</span>
@@ -560,7 +512,7 @@
     </section>
 
     <!-- مجلتنا الأسبوعية مدار -->
-    <section class="section container" id="madarSection">
+    <section class="section container reveal" id="madarSection">
       <div class="section-head">
         <div class="section-title-group">
           <span class="section-tag" data-i18n="tagMadar">مجلة قانونية أسبوعية</span>
@@ -572,7 +524,7 @@
     </section>
 
     <!-- برامجنا وأنشطتنا -->
-    <section class="section container" id="programsSection">
+    <section class="section container reveal" id="programsSection">
       <div class="section-head">
         <div class="section-title-group">
           <span class="section-tag" data-i18n="tagPrograms">مبادرات وأنشطة</span>
@@ -593,14 +545,14 @@
       <span style="color: var(--lavender-soft); font-weight: 800; font-size: 0.85rem;">من نحن</span>
     </div>
 
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-title-group">
         <span class="section-tag">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
         <h2 class="section-title">وحدة الإرشاد الأكاديمي</h2>
       </div>
     </div>
 
-    <div class="cards-grid" style="margin-bottom: 1.35rem;">
+    <div class="cards-grid reveal" style="margin-bottom: 1.35rem;">
       <div class="item-card featured-card">
         <div>
           <span class="status-badge status-info">14 عاماً من الخبرة</span>
@@ -632,7 +584,7 @@
     </div>
 
     <!-- الهيكلة القيادية والمشرف الأكاديمي وقائدات اللجان -->
-    <div class="org-box">
+    <div class="org-box reveal">
       <h3>الهيكلة القيادية والمشرف الأكاديمي</h3>
       <div class="lead-grid" style="margin-bottom: 1rem;">
         <div class="lead-chip">
@@ -662,20 +614,20 @@
     </div>
 
     <!-- أعضاء اللجان: اسم اللجنة فوق وبجانبه سهم خفيف لفتح الأسماء -->
-    <div class="org-box">
+    <div class="org-box reveal">
       <h3>أعضاء اللجان</h3>
       <div class="accordion-list" id="membersAccordion"></div>
     </div>
 
-    <!-- القادة المتميزون والأعضاء المتميزون واللجنة المتميزة -->
-    <div class="org-box">
+    <!-- التميز الشهري -->
+    <div class="org-box reveal">
       <h3>التميز الشهري</h3>
       <div class="cards-grid" id="honorCardsGrid"></div>
     </div>
   </section>
 
   <!-- =========================================================
-       3. صفحة مجلة مدار القانونية الأسبوعية (Madar Magazine Page)
+       3. صفحة مجلة مدار القانونية الأسبوعية
        ========================================================= -->
   <section id="madarPage" class="section container hidden">
     <div class="back-bar" style="width: 100%;">
@@ -683,7 +635,7 @@
       <button type="button" class="bell-btn" onclick="openBellModal()">🔔 اشتراك المجلة PDF</button>
     </div>
 
-    <div class="magazine-box">
+    <div class="magazine-box reveal">
       <div class="mag-masthead">
         <div>
           <span class="status-badge status-info">مجلة قانونية أسبوعية</span>
@@ -698,7 +650,7 @@
   </section>
 
   <!-- =========================================================
-       4. صفحة انضمي إلينا (Join Us Page — ضبابية حتى 1 يناير)
+       4. صفحة انضمي إلينا (ضبابية حتى 1 يناير)
        ========================================================= -->
   <section id="joinPage" class="section container hidden">
     <div class="back-bar" style="width: 100%;">
@@ -706,7 +658,7 @@
       <button type="button" class="bell-btn" onclick="copyJoinLink()">🔗 نسخ رابط التسجيل</button>
     </div>
 
-    <div class="blur-wrapper">
+    <div class="blur-wrapper reveal">
       <div class="blur-notice-overlay">
         <div class="blur-notice-box">
           <div style="font-size: 1.6rem; margin-bottom: 0.4rem;">⏳</div>
@@ -779,11 +731,6 @@
           <p style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8);">شاركي معنا حل لغز اليوم واحصلي على هديتك</p>
         </div>
 
-        <div id="closedMsg" class="hidden" style="text-align:center; color:#fca5a5; padding:0.75rem 0;">
-          <h3 id="closedTitleDisplay" style="font-weight:900; font-size:1rem; margin:0 0 4px;">الفعالية مغلقة حالياً 🌸</h3>
-          <p id="closedTextDisplay" style="font-size:0.78rem; margin:0;">انتظرونا الأربعاء القادم لفتح قضية جديدة!</p>
-        </div>
-
         <div id="formFields">
           <div class="field">
             <label>الاسم الثلاثي:</label>
@@ -793,7 +740,6 @@
             <label>رقم الجوال:</label>
             <input type="tel" id="userPhone" placeholder="05xxxxxxxx" inputmode="numeric" maxlength="10">
           </div>
-          <div id="formError" style="color:#fca5a5; font-size:0.76rem; text-align:center; min-height:1rem; margin-bottom:4px;"></div>
           <button type="button" class="btn" onclick="startQuiz()">🔍 فتح ملف القضية</button>
         </div>
       </div>
@@ -865,7 +811,7 @@
   </div>
 
   <!-- التذييل -->
-  <footer class="footer container">
+  <footer class="footer container reveal">
     <div class="social-row">
       <a class="social-pill" href="https://x.com/AcademicADV" target="_blank" rel="noopener">X @AcademicADV</a>
       <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">in @AcademicADV</a>
@@ -881,11 +827,8 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
   const MAIL_TO = "Academicadv7@gmail.com";
   const MAIL_CC = "Noufalawad20@gmail.com";
-
-  // يحدّث هذا الرابط عند تزويدي برابط شيت العضوية
   let MEMBERSHIP_SHEET_URL = "";
 
-  /* ========== بيانات الهيكلة والتميز ========== */
   const LEADERS_COMMITTEES = [
     { committee: "لجنة الموارد البشرية", leader: "نورة سليمان القحطاني", deputy: "ريانه هزاع العنزي" },
     { committee: "اللجنة الإعلامية", leader: "منى محمد الصعب", deputy: "هنادي عوض الله الحربي" },
@@ -934,7 +877,6 @@
     distinguishedCommittee: "لجنة المحتوى والتصميم"
   };
 
-  /* ========== بيانات الفعاليات والورش ومجلة مدار والبرامج (بما فيها ملتقى مقام وخطة 1448هـ) ========== */
   let portalItems = {
     events: [
       { id: "riddle-wednesday", title: "لغز الربوع", desc: "قضية قانونية واستقصائية أسبوعية؛ اختبري ذكاءكِ القانوني ونافسي على الصدارة.", status: "open", type: "riddle" },
@@ -980,6 +922,25 @@
 
   let activeRegItem = null;
   let currentLang = 'ar';
+  let revealObserver = null;
+
+  /* تفعيل حركة ظهور الكلام والعناصر كل ما نزلتِ بالصفحة */
+  function initScrollReveal() {
+    if (revealObserver) revealObserver.disconnect();
+    const els = document.querySelectorAll('.reveal');
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    els.forEach(el => {
+      el.classList.remove('is-visible');
+      revealObserver.observe(el);
+    });
+  }
 
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -1005,11 +966,16 @@
     });
     document.getElementById(pageId).classList.remove('hidden');
 
+    initScrollReveal();
+
     if (scrollTargetId) {
       setTimeout(() => {
         const el = document.getElementById(scrollTargetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+        if (el) {
+          el.classList.add('is-visible');
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 70);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1094,15 +1060,11 @@
 
     list.forEach(item => {
       const isOpen = item.status === 'open';
-      let badgeHtml = '';
-
-      if (item.type === 'magazine') {
-        badgeHtml = `<span class="status-badge status-info">مجلة قانونية</span>`;
-      } else {
-        badgeHtml = isOpen
+      let badgeHtml = item.type === 'magazine'
+        ? `<span class="status-badge status-info">مجلة قانونية</span>`
+        : (isOpen
           ? `<span class="status-badge status-open">متاحة للتسجيل</span>`
-          : `<span class="status-badge status-ended">منتهية</span>`;
-      }
+          : `<span class="status-badge status-ended">منتهية</span>`);
 
       let actionHtml = '';
       if (item.type === 'riddle') {
@@ -1116,12 +1078,10 @@
       }
 
       const card = document.createElement('div');
-      card.className = 'item-card' + (item.type === 'riddle' ? ' featured-card' : '');
+      card.className = 'item-card reveal' + (item.type === 'riddle' ? ' featured-card' : '');
       card.innerHTML = `
         <div>
-          <div class="card-top-meta">
-            ${badgeHtml}
-          </div>
+          <div class="card-top-meta">${badgeHtml}</div>
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.desc)}</p>
         </div>
@@ -1132,9 +1092,7 @@
   }
 
   function renderOrgAndHonor() {
-    // قائدات ونائبات اللجان
-    const lGrid = document.getElementById('leadersCommitteesGrid');
-    lGrid.innerHTML = LEADERS_COMMITTEES.map(x => `
+    document.getElementById('leadersCommitteesGrid').innerHTML = LEADERS_COMMITTEES.map(x => `
       <div class="lead-chip">
         <div class="lead-role">${esc(x.committee)}</div>
         <div class="lead-name">القائدة: ${esc(x.leader)}</div>
@@ -1142,9 +1100,7 @@
       </div>
     `).join('');
 
-    // أعضاء اللجان بسهم خفيف
-    const accList = document.getElementById('membersAccordion');
-    accList.innerHTML = ORG_COMMITTEES.map((c, idx) => `
+    document.getElementById('membersAccordion').innerHTML = ORG_COMMITTEES.map((c, idx) => `
       <div class="acc-item" id="acc-${idx}">
         <button type="button" class="acc-header" onclick="toggleAccordion(${idx})">
           <span>${esc(c.name)}</span>
@@ -1158,9 +1114,7 @@
       </div>
     `).join('');
 
-    // التميز الشهري
-    const hGrid = document.getElementById('honorCardsGrid');
-    hGrid.innerHTML = `
+    document.getElementById('honorCardsGrid').innerHTML = `
       <div class="item-card featured-card">
         <div>
           <span class="status-badge status-info">القادة المتميزون</span>
@@ -1209,7 +1163,6 @@
     `).join('');
   }
 
-  /* جرس اشتراك مجلة مدار بالـ PDF عبر الإيميل */
   function openBellModal() { document.getElementById('bellModal').classList.add('active'); }
   function closeBellModal() { document.getElementById('bellModal').classList.remove('active'); document.getElementById('bellForm').reset(); }
 
@@ -1227,7 +1180,6 @@
     closeBellModal();
   }
 
-  /* التسجيل المباشر للفعاليات والورش والبرامج */
   function openRegModal(id, title, desc) {
     activeRegItem = { id, title };
     document.getElementById('regModalTitle').textContent = title;
@@ -1243,7 +1195,6 @@
   async function submitEventRegistration(e) {
     e.preventDefault();
     if (!activeRegItem) return;
-
     const payload = {
       action: 'registerItem',
       itemId: activeRegItem.id,
@@ -1255,7 +1206,6 @@
       notifyEmail: MAIL_TO,
       ccEmail: MAIL_CC
     };
-
     try {
       await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -1263,12 +1213,10 @@
         body: JSON.stringify(payload)
       });
     } catch (err) {}
-
     showToast('تم تسجيل بياناتك بنجاح في «' + activeRegItem.title + '» ✅');
     closeRegModal();
   }
 
-  /* التحقق من اختلاف اللجنة الثانية عن الأولى في العضوية */
   function validateSecondCommittee() {
     const c1 = document.getElementById('joinCommittee1').value;
     const c2Select = document.getElementById('joinCommittee2');
@@ -1287,7 +1235,6 @@
       showToast('يجب اختيار لجنة ثانية مختلفة عن اللجنة الأولى ⚠️');
       return;
     }
-
     const payload = {
       action: 'membershipApply',
       sheetUrl: MEMBERSHIP_SHEET_URL,
@@ -1297,7 +1244,6 @@
       firstChoice: c1,
       secondChoice: c2
     };
-
     try {
       await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -1305,7 +1251,6 @@
         body: JSON.stringify(payload)
       });
     } catch (err) {}
-
     showToast('تم استلام طلب العضوية ✅');
     document.getElementById('joinForm').reset();
   }
@@ -1339,6 +1284,7 @@
     renderCategoryGrid('programsGrid', portalItems.programs);
     renderOrgAndHonor();
     renderMadarMagazine();
+    initScrollReveal();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('page') === 'join') navigatePage('joinPage');

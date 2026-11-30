@@ -40,9 +40,7 @@
       overflow-x: hidden;
     }
 
-    html[dir="ltr"] body {
-      font-family: 'Tajawal', 'Times New Roman', serif;
-    }
+    html[dir="ltr"] body { font-family: 'Tajawal', 'Times New Roman', serif; }
 
     /* ========== الشريط العلوي ========== */
     .navbar {
@@ -53,7 +51,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
-      background: rgba(26, 14, 32, 0.85);
+      background: rgba(26, 14, 32, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-glass);
@@ -74,16 +72,8 @@
       cursor: pointer;
       transition: 0.25s;
     }
-    .nav-btn-icon:hover {
-      background: var(--purple-mid);
-      border-color: var(--lavender-soft);
-    }
-    .nav-btn-icon span {
-      width: 1.15rem;
-      height: 2px;
-      background: var(--cream);
-      border-radius: 2px;
-    }
+    .nav-btn-icon:hover { background: var(--purple-mid); border-color: var(--lavender-soft); }
+    .nav-btn-icon span { width: 1.15rem; height: 2px; background: var(--cream); border-radius: 2px; }
 
     .nav-brand-mini {
       display: flex;
@@ -94,11 +84,7 @@
       color: var(--lavender-soft);
       cursor: pointer;
     }
-    .nav-brand-mini img {
-      height: 1.8rem;
-      width: auto;
-      filter: brightness(0) invert(1);
-    }
+    .nav-brand-mini img { height: 1.8rem; width: auto; filter: brightness(0) invert(1); }
 
     .lang-btn {
       padding: 0.45rem 1rem;
@@ -146,10 +132,8 @@
       box-shadow: -15px 0 40px rgba(0, 0, 0, 0.65);
     }
     html[dir="ltr"] .side-drawer {
-      right: auto;
-      left: 0;
-      border-left: none;
-      border-right: 1px solid var(--border-glass);
+      right: auto; left: 0;
+      border-left: none; border-right: 1px solid var(--border-glass);
       transform: translateX(-105%);
       box-shadow: 15px 0 40px rgba(0, 0, 0, 0.65);
     }
@@ -163,603 +147,308 @@
       border-bottom: 1px solid var(--border-glass);
     }
     .drawer-close {
-      width: 2.2rem;
-      height: 2.2rem;
-      border-radius: 0.6rem;
-      border: 1px solid var(--border-glass);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--cream);
-      font-size: 1.1rem;
-      cursor: pointer;
+      width: 2.2rem; height: 2.2rem; border-radius: 0.6rem;
+      border: 1px solid var(--border-glass); background: rgba(255, 255, 255, 0.06);
+      color: var(--cream); font-size: 1.1rem; cursor: pointer;
     }
 
-    .drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-top: 1.2rem;
-    }
+    .drawer-links { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.2rem; }
     .drawer-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.85rem 1rem;
-      border-radius: 0.9rem;
-      background: rgba(242, 231, 254, 0.05);
-      border: 1px solid transparent;
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: 0.2s;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 1rem; border-radius: 0.9rem;
+      background: rgba(242, 231, 254, 0.05); border: 1px solid transparent;
+      color: var(--cream); text-decoration: none; font-weight: 800; font-size: 0.94rem;
+      cursor: pointer; transition: 0.2s;
     }
-    .drawer-link:hover, .drawer-link.active-nav {
+    .drawer-link:hover {
       background: linear-gradient(135deg, rgba(136, 97, 159, 0.38), rgba(107, 55, 123, 0.55));
       border-color: rgba(242, 231, 254, 0.38);
     }
 
-    /* ========== الحاوية العامة ========== */
-    .container {
-      width: min(100%, 68rem);
-      margin: 0 auto;
-      padding: 0 clamp(1rem, 4vw, 2rem);
-    }
+    /* ========== الحاوية ========== */
+    .container { width: min(100%, 68rem); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 
-    /* ========== الصفحة الرئيسية الخفيفة (Hero) ========== */
-    .hero {
-      padding: clamp(2.6rem, 6.5vw, 4.8rem) 0 clamp(2rem, 5vw, 3.2rem);
-      text-align: center;
-    }
+    /* ========== الصفحة الرئيسية الخفيفة ========== */
+    .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.8rem, 4.5vw, 3rem); text-align: center; }
 
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.42rem 1.15rem;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.42rem 1.15rem; border-radius: 999px;
       background: linear-gradient(135deg, rgba(136, 97, 159, 0.24), rgba(107, 55, 123, 0.34));
-      border: 1px solid rgba(242, 231, 254, 0.3);
-      color: var(--lavender-soft);
-      font-size: 0.8rem;
-      font-weight: 800;
-      margin-bottom: 1.3rem;
+      border: 1px solid rgba(242, 231, 254, 0.3); color: var(--lavender-soft);
+      font-size: 0.8rem; font-weight: 800; margin-bottom: 1.25rem;
     }
 
     .hero-logo {
-      width: clamp(9.5rem, 24vw, 13.5rem);
-      height: auto;
+      width: clamp(9.5rem, 24vw, 13.5rem); height: auto;
       filter: brightness(0) invert(1) drop-shadow(0 10px 28px rgba(136, 97, 159, 0.5));
-      user-select: none;
-      margin: 0 auto 0.9rem;
-      display: block;
+      user-select: none; margin: 0 auto 0.85rem; display: block;
     }
 
     .hero-slogan {
-      font-size: clamp(1.6rem, 3.8vw, 2.45rem);
-      font-weight: 900;
+      font-size: clamp(1.6rem, 3.8vw, 2.45rem); font-weight: 900;
       margin: 0.2rem 0 0.7rem;
       background: linear-gradient(180deg, #FFFFFF 15%, #F2E7FE 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
       line-height: 1.35;
     }
 
     .hero-brief {
-      max-width: 38rem;
-      margin: 0 auto 1.8rem;
-      font-size: clamp(0.95rem, 1.8vw, 1.06rem);
-      line-height: 1.75;
-      color: rgba(249, 249, 243, 0.86);
-      font-weight: 500;
+      max-width: 37rem; margin: 0 auto 1.75rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem); line-height: 1.75;
+      color: rgba(249, 249, 243, 0.86); font-weight: 500;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem;
-      margin-bottom: 2.2rem;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2.2rem; }
 
     .cta-primary {
-      padding: 0.85rem 1.85rem;
-      border-radius: 0.95rem;
-      border: none;
+      padding: 0.85rem 1.85rem; border-radius: 0.95rem; border: none;
       background: linear-gradient(135deg, #88619F, #6B377B);
-      border-bottom: 3px solid var(--lavender-soft);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 900;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(107, 55, 123, 0.52);
-      transition: 0.25s;
+      border-bottom: 3px solid var(--lavender-soft); color: #fff;
+      font-family: inherit; font-size: 0.96rem; font-weight: 900;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 12px 28px rgba(107, 55, 123, 0.52); transition: 0.25s;
     }
     .cta-primary:hover { transform: translateY(-2px); }
 
     .cta-secondary {
-      padding: 0.85rem 1.65rem;
-      border-radius: 0.95rem;
+      padding: 0.85rem 1.65rem; border-radius: 0.95rem;
       border: 1.5px solid rgba(242, 231, 254, 0.36);
-      background: rgba(242, 231, 254, 0.08);
-      color: var(--lavender-soft);
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.25s;
+      background: rgba(242, 231, 254, 0.08); color: var(--lavender-soft);
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; transition: 0.25s;
     }
     .cta-secondary:hover { background: rgba(242, 231, 254, 0.16); color: #fff; }
 
     .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
-      max-width: 44rem;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem; max-width: 44rem; margin: 0 auto;
     }
     .stat-pill {
       background: linear-gradient(160deg, rgba(136, 97, 159, 0.16), rgba(34, 18, 42, 0.85));
-      border: 1px solid var(--border-glass);
-      border-radius: 1.1rem;
-      padding: 1rem 0.65rem;
-      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass); border-radius: 1.1rem;
+      padding: 1rem 0.65rem; backdrop-filter: blur(12px);
     }
-    .stat-num {
-      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.15;
-    }
-    .stat-lbl {
-      font-size: 0.76rem;
-      color: var(--lavender-soft);
-      font-weight: 700;
-      margin-top: 3px;
-    }
+    .stat-num { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 900; color: #fff; line-height: 1.15; }
+    .stat-lbl { font-size: 0.76rem; color: var(--lavender-soft); font-weight: 700; margin-top: 3px; }
 
     /* ========== الأقسام والكاردات ========== */
-    .section {
-      padding: clamp(2.1rem, 4.8vw, 3.3rem) 0;
-    }
+    .section { padding: clamp(2rem, 4.5vw, 3.2rem) 0; }
     .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.45rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.4rem;
     }
     .section-title-group .section-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: var(--lavender-soft);
-      background: rgba(136, 97, 159, 0.24);
-      border: 1px solid rgba(242, 231, 254, 0.25);
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 0.35rem;
+      display: inline-block; font-size: 0.72rem; font-weight: 900;
+      color: var(--lavender-soft); background: rgba(136, 97, 159, 0.24);
+      border: 1px solid rgba(242, 231, 254, 0.25); padding: 3px 12px;
+      border-radius: 999px; margin-bottom: 0.35rem;
     }
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-      font-weight: 900;
-      color: #fff;
-    }
-    .more-link-btn {
-      padding: 0.5rem 1.05rem;
-      border-radius: 999px;
-      border: 1px solid rgba(242, 231, 254, 0.35);
-      background: rgba(242, 231, 254, 0.08);
-      color: var(--lavender-soft);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .more-link-btn:hover { background: var(--purple-mid); color: #fff; }
+    .section-title { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 900; color: #fff; }
 
-    /* كاردات أفقية / شبكية بأسلوب نظيف */
+    .bell-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 0.5rem 1rem; border-radius: 999px;
+      border: 1px solid rgba(242, 231, 254, 0.38);
+      background: rgba(136, 97, 159, 0.22); color: var(--lavender-soft);
+      font-family: inherit; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; transition: 0.22s;
+    }
+    .bell-btn:hover { background: var(--purple-mid); color: #fff; transform: translateY(-1px); }
+
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 1.05rem;
     }
     .item-card {
-      background: var(--card-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: 1.25rem;
-      padding: 1.25rem 1.2rem;
-      backdrop-filter: blur(14px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.95rem;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--card-glass); border: 1px solid var(--border-glass);
+      border-radius: 1.25rem; padding: 1.25rem 1.2rem;
+      backdrop-filter: blur(14px); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 0.95rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .item-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(242, 231, 254, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
+    .item-card:hover { transform: translateY(-3px); border-color: rgba(242, 231, 254, 0.45); }
     .item-card.featured-card {
       background: linear-gradient(150deg, rgba(107, 55, 123, 0.68), rgba(29, 15, 36, 0.94));
       border: 1.5px solid var(--lavender-soft);
     }
 
-    .card-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 0.45rem;
-    }
-    .status-badge {
-      font-size: 0.7rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .status-open {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-    .status-ended {
-      background: rgba(248, 113, 113, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
-    .status-info {
-      background: rgba(242, 231, 254, 0.12);
-      color: var(--lavender-soft);
-      border: 1px solid rgba(242, 231, 254, 0.28);
-    }
+    .card-top-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 0.45rem; }
+    .status-badge { font-size: 0.7rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+    .status-open { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .status-ended { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+    .status-info { background: rgba(242, 231, 254, 0.12); color: var(--lavender-soft); border: 1px solid rgba(242, 231, 254, 0.28); }
 
-    .item-card h3 {
-      margin: 0.25rem 0 0.35rem;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #fff;
-    }
-    .item-card p {
-      margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.75;
-      color: rgba(249, 249, 243, 0.85);
-    }
+    .item-card h3 { margin: 0.25rem 0 0.35rem; font-size: 1.1rem; font-weight: 900; color: #fff; }
+    .item-card p { margin: 0; font-size: 0.84rem; line-height: 1.75; color: rgba(249, 249, 243, 0.86); }
 
     .card-btn {
-      width: 100%;
-      padding: 0.7rem 0.9rem;
-      border-radius: 0.8rem;
+      width: 100%; padding: 0.7rem 0.9rem; border-radius: 0.8rem;
       border: 1px solid rgba(242, 231, 254, 0.32);
       background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.55));
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      transition: 0.2s;
+      color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; text-decoration: none; text-align: center; transition: 0.2s;
     }
     .card-btn:hover { background: var(--purple-mid); }
     .card-btn.disabled-btn {
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(249, 249, 243, 0.45);
-      border-color: rgba(255, 255, 255, 0.12);
-      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.05); color: rgba(249, 249, 243, 0.45);
+      border-color: rgba(255, 255, 255, 0.12); cursor: not-allowed;
     }
 
-    /* ========== قسم من نحن الكامل (عند الضغط عليه) ========== */
+    /* ========== الهيكلة القيادية والأعضاء القابلون للطي بسهم خفيف ========== */
     .org-box {
-      background: var(--card-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: 1.25rem;
-      padding: 1.35rem 1.25rem;
-      margin-bottom: 1.2rem;
+      background: var(--card-glass); border: 1px solid var(--border-glass);
+      border-radius: 1.25rem; padding: 1.35rem 1.25rem; margin-bottom: 1.25rem;
     }
-    .org-box h3 {
-      margin: 0 0 0.8rem;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--lavender-soft);
-    }
-    .lead-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
+    .org-box h3 { margin: 0 0 0.9rem; font-size: 1.08rem; font-weight: 900; color: var(--lavender-soft); }
+
+    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
     .lead-chip {
-      background: rgba(242, 231, 254, 0.06);
-      border: 1px solid rgba(242, 231, 254, 0.18);
-      border-radius: 0.9rem;
-      padding: 0.75rem 0.85rem;
+      background: rgba(242, 231, 254, 0.06); border: 1px solid rgba(242, 231, 254, 0.18);
+      border-radius: 0.9rem; padding: 0.8rem 0.9rem;
     }
-    .lead-role {
-      font-size: 0.72rem;
-      color: var(--lavender-soft);
-      font-weight: 800;
+    .lead-role { font-size: 0.72rem; color: var(--lavender-soft); font-weight: 800; }
+    .lead-name { font-size: 0.92rem; color: #fff; font-weight: 900; margin-top: 3px; }
+
+    .accordion-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .acc-item {
+      background: rgba(25, 13, 31, 0.72); border: 1px solid rgba(242, 231, 254, 0.2);
+      border-radius: 0.95rem; overflow: hidden;
     }
-    .lead-name {
-      font-size: 0.92rem;
-      color: #fff;
-      font-weight: 900;
-      margin-top: 2px;
+    .acc-header {
+      width: 100%; background: none; border: none; color: #fff;
+      padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between;
+      font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: right;
+    }
+    .acc-header:hover { background: rgba(136, 97, 159, 0.14); }
+    .acc-arrow {
+      font-size: 0.85rem; color: var(--lavender-soft);
+      transition: transform 0.25s ease;
+    }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body {
+      display: none; padding: 0.2rem 1rem 0.95rem;
+      border-top: 1px solid rgba(242, 231, 254, 0.1);
+    }
+    .acc-item.open .acc-body { display: block; }
+    .members-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }
+    .member-pill {
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(136, 97, 159, 0.22); color: var(--cream); font-weight: 600;
     }
 
-    .committee-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.9rem;
+    /* ========== قارئ مجلة مدار الأسبوعية ========== */
+    .magazine-box {
+      background: linear-gradient(160deg, rgba(48, 25, 60, 0.88), rgba(24, 12, 30, 0.96));
+      border: 1.5px solid rgba(242, 231, 254, 0.35);
+      border-radius: 1.35rem; padding: 1.5rem 1.35rem;
     }
-    .committee-card {
-      background: rgba(26, 14, 32, 0.65);
-      border: 1px solid rgba(242, 231, 254, 0.2);
-      border-radius: 1rem;
-      padding: 0.95rem 1rem;
+    .mag-masthead {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem; padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(242, 231, 254, 0.22); margin-bottom: 1.15rem;
     }
-    .committee-card h4 {
-      margin: 0 0 0.4rem;
-      font-size: 0.96rem;
-      color: var(--lavender-soft);
-      font-weight: 900;
+    .mag-article {
+      background: rgba(242, 231, 254, 0.05); border: 1px solid rgba(242, 231, 254, 0.16);
+      border-radius: 1rem; padding: 1.05rem; margin-bottom: 0.85rem;
     }
-    .committee-meta {
-      font-size: 0.78rem;
-      color: #fff;
-      font-weight: 700;
-      margin-bottom: 0.55rem;
-      line-height: 1.6;
-    }
-    .members-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .member-tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(136, 97, 159, 0.22);
-      color: var(--cream);
-    }
+    .mag-article h4 { margin: 0 0 0.35rem; font-size: 0.98rem; color: var(--lavender-soft); font-weight: 900; }
+    .mag-article p { margin: 0; font-size: 0.85rem; line-height: 1.8; color: rgba(249,249,243,0.88); }
 
-    /* ========== نوافذ التسجيل والمودالات ========== */
+    /* ========== النوافذ والمودالات ========== */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 7, 18, 0.84);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
+      position: fixed; inset: 0; background: rgba(14, 7, 18, 0.84);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
     }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
     .modal-card {
       background: linear-gradient(145deg, rgba(107, 55, 123, 0.35), rgba(28, 15, 34, 0.98));
-      border: 1.5px solid var(--lavender-soft);
-      border-radius: 1.25rem;
-      padding: 1.5rem 1.3rem;
-      width: 100%;
-      max-width: 26rem;
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
+      border: 1.5px solid var(--lavender-soft); border-radius: 1.25rem;
+      padding: 1.5rem 1.3rem; width: 100%; max-width: 26rem;
+      position: relative; max-height: 90vh; overflow-y: auto;
     }
     .modal-close-x {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 0.6rem;
-      border: 1px solid var(--border-glass);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      cursor: pointer;
+      position: absolute; top: 12px; left: 12px; width: 2rem; height: 2rem;
+      border-radius: 0.6rem; border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.08); color: #fff; cursor: pointer;
     }
     html[dir="ltr"] .modal-close-x { left: auto; right: 12px; }
 
     .field { margin-bottom: 0.8rem; }
-    label {
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--lavender-soft);
-    }
+    label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 0.8rem; color: var(--lavender-soft); }
     input[type="text"], input[type="tel"], input[type="email"], select {
-      width: 100%;
-      padding: 0.68rem 0.8rem;
-      border-radius: 0.7rem;
-      border: 1.5px solid var(--border-glass);
-      background: rgba(20, 10, 26, 0.88);
-      color: #fff;
-      font-size: max(15px, 0.9rem);
-      font-family: inherit;
-      outline: none;
+      width: 100%; padding: 0.68rem 0.8rem; border-radius: 0.7rem;
+      border: 1.5px solid var(--border-glass); background: rgba(20, 10, 26, 0.88);
+      color: #fff; font-size: max(15px, 0.9rem); font-family: inherit; outline: none;
     }
     input:focus, select:focus { border-color: var(--lavender-soft); }
 
-    /* طبقة الضبابية لصفحة / قسم تسجيل العضوية */
-    .blur-wrapper {
-      position: relative;
-      border-radius: 1.25rem;
-      overflow: hidden;
-    }
-    .blur-content {
-      filter: blur(7px);
-      pointer-events: none;
-      user-select: none;
-      opacity: 0.55;
-    }
+    /* ضبابية تسجيل العضوية حتى 1 يناير */
+    .blur-wrapper { position: relative; border-radius: 1.25rem; overflow: hidden; }
+    .blur-content { filter: blur(7px); pointer-events: none; user-select: none; opacity: 0.55; }
     .blur-notice-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: rgba(20, 10, 26, 0.68);
-      backdrop-filter: blur(4px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
+      position: absolute; inset: 0; z-index: 5;
+      background: rgba(20, 10, 26, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 1.5rem;
     }
     .blur-notice-box {
-      background: linear-gradient(145deg, rgba(107, 55, 123, 0.75), rgba(34, 18, 42, 0.95));
-      border: 1.5px solid var(--lavender-soft);
-      border-radius: 1.15rem;
-      padding: 1.4rem 1.2rem;
-      max-width: 26rem;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      background: linear-gradient(145deg, rgba(107, 55, 123, 0.78), rgba(34, 18, 42, 0.96));
+      border: 1.5px solid var(--lavender-soft); border-radius: 1.15rem;
+      padding: 1.4rem 1.2rem; max-width: 26rem; box-shadow: 0 14px 36px rgba(0,0,0,0.6);
     }
 
-    /* ========== لغز الربوع التفاعلي ========== */
-    .riddle-view {
-      padding: 1.2rem 0 2.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .back-bar {
-      width: min(100%, 30rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-    }
+    /* لغز الربوع */
+    .riddle-view { padding: 1.2rem 0 2.5rem; display: flex; flex-direction: column; align-items: center; }
+    .back-bar { width: min(100%, 30rem); display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
     .back-btn {
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-glass);
-      background: rgba(242, 231, 254, 0.08);
-      color: var(--lavender-soft);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--border-glass);
+      background: rgba(242, 231, 254, 0.08); color: var(--lavender-soft);
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
-    .app-wrapper {
-      width: min(100%, 30rem);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .app-wrapper { width: min(100%, 30rem); display: flex; flex-direction: column; align-items: center; }
     .riddle-card {
       background: linear-gradient(180deg, rgba(136, 97, 159, 0.14) 0%, transparent 30%), rgba(36, 20, 44, 0.96);
-      border: 1.5px solid rgba(242, 231, 254, 0.32);
-      border-radius: 1.25rem;
-      padding: 1.2rem 1.25rem 1.4rem;
-      width: 100%;
+      border: 1.5px solid rgba(242, 231, 254, 0.32); border-radius: 1.25rem;
+      padding: 1.2rem 1.25rem 1.4rem; width: 100%;
     }
     .btn {
-      width: 100%;
-      padding: 0.75rem;
-      border: none;
-      border-radius: 0.75rem;
+      width: 100%; padding: 0.75rem; border: none; border-radius: 0.75rem;
       background: linear-gradient(135deg, #88619F, #6B377B);
-      border-bottom: 3px solid var(--lavender-soft);
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      margin-top: 4px;
+      border-bottom: 3px solid var(--lavender-soft); color: #fff;
+      font-size: 0.92rem; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 4px;
     }
     .opt-btn {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      padding: 0.72rem 0.8rem;
-      margin-bottom: 0.5rem;
-      border-radius: 0.7rem;
-      border: 1.5px solid rgba(242, 231, 254, 0.28);
-      background: rgba(136, 97, 159, 0.14);
-      color: #fff;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: right;
-      font-family: inherit;
+      width: 100%; display: flex; align-items: flex-start; gap: 0.6rem;
+      padding: 0.72rem 0.8rem; margin-bottom: 0.5rem; border-radius: 0.7rem;
+      border: 1.5px solid rgba(242, 231, 254, 0.28); background: rgba(136, 97, 159, 0.14);
+      color: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      text-align: right; font-family: inherit;
     }
     .magnifier-lens {
-      border: 1.5px solid rgba(242, 231, 254, 0.4);
-      border-right: 4px solid var(--lavender-soft);
-      border-radius: 0.8rem;
-      padding: 0.9rem;
-      background: rgba(43, 24, 52, 0.45);
-      margin-bottom: 0.75rem;
-      white-space: pre-wrap;
+      border: 1.5px solid rgba(242, 231, 254, 0.4); border-right: 4px solid var(--lavender-soft);
+      border-radius: 0.8rem; padding: 0.9rem; background: rgba(43, 24, 52, 0.45);
+      margin-bottom: 0.75rem; white-space: pre-wrap;
     }
 
-    /* ========== التذييل ========== */
-    .footer {
-      margin-top: 2.2rem;
-      padding: 1.8rem 1rem 2.5rem;
-      border-top: 1px solid var(--border-glass);
-      text-align: center;
-    }
-    .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
+    .footer { margin-top: 2.2rem; padding: 1.8rem 1rem 2.5rem; border-top: 1px solid var(--border-glass); text-align: center; }
+    .social-row { display: flex; justify-content: center; gap: 0.65rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .social-pill {
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      background: rgba(242, 231, 254, 0.08);
-      border: 1px solid var(--border-glass);
-      color: var(--lavender-soft);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-decoration: none;
-      direction: ltr;
+      padding: 0.4rem 0.95rem; border-radius: 999px; background: rgba(242, 231, 254, 0.08);
+      border: 1px solid var(--border-glass); color: var(--lavender-soft);
+      font-size: 0.76rem; font-weight: 800; text-decoration: none; direction: ltr;
     }
-    .signature {
-      font-size: 0.75rem;
-      color: rgba(249, 249, 243, 0.78);
-      line-height: 1.8;
-    }
-    .credit {
-      margin-top: 0.65rem;
-      font-size: 0.68rem;
-      letter-spacing: 0.6px;
-      color: rgba(249, 249, 243, 0.55);
-    }
+    .signature { font-size: 0.75rem; color: rgba(249, 249, 243, 0.78); line-height: 1.8; }
+    .credit { margin-top: 0.65rem; font-size: 0.68rem; letter-spacing: 0.6px; color: rgba(249, 249, 243, 0.55); }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 1.5rem;
-      transform: translateX(-50%) translateY(20px);
-      background: #1A0F20;
-      color: #fff;
-      border: 1.5px solid var(--lavender-soft);
-      padding: 0.625rem 1rem;
-      border-radius: 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      z-index: 1200;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.3s;
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(20px);
+      background: #1A0F20; color: #fff; border: 1.5px solid var(--lavender-soft);
+      padding: 0.625rem 1rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 700;
+      z-index: 1200; opacity: 0; pointer-events: none; transition: 0.3s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
@@ -792,13 +481,13 @@
         <button type="button" class="drawer-close" onclick="toggleDrawer(false)">✕</button>
       </div>
       <nav class="drawer-links">
-        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage')"><span data-i18n="navHome">الرئيسية</span></a>
-        <a class="drawer-link" data-nav="aboutPage" onclick="navigatePage('aboutPage')"><span data-i18n="navAbout">من نحن</span></a>
-        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'eventsSection')"><span data-i18n="navEvents">فعالياتنا</span></a>
-        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'workshopsSection')"><span data-i18n="navWorkshops">ورشنا</span></a>
-        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'madarSection')"><span data-i18n="navMadar">مجلتنا الأسبوعية مدار</span></a>
-        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'programsSection')"><span data-i18n="navPrograms">برامجنا وأنشطتنا</span></a>
-        <a class="drawer-link" data-nav="joinPage" onclick="navigatePage('joinPage')"><span data-i18n="navJoin">انضمي إلينا</span></a>
+        <a class="drawer-link" onclick="navigatePage('homePage')"><span data-i18n="navHome">الرئيسية</span></a>
+        <a class="drawer-link" onclick="navigatePage('aboutPage')"><span data-i18n="navAbout">من نحن</span></a>
+        <a class="drawer-link" onclick="navigatePage('homePage', 'eventsSection')"><span data-i18n="navEvents">فعالياتنا</span></a>
+        <a class="drawer-link" onclick="navigatePage('homePage', 'workshopsSection')"><span data-i18n="navWorkshops">ورشنا</span></a>
+        <a class="drawer-link" onclick="navigatePage('madarPage')"><span data-i18n="navMadar">مجلتنا الأسبوعية مدار</span></a>
+        <a class="drawer-link" onclick="navigatePage('homePage', 'programsSection')"><span data-i18n="navPrograms">برامجنا وأنشطتنا</span></a>
+        <a class="drawer-link" onclick="navigatePage('joinPage')"><span data-i18n="navJoin">انضمي إلينا</span></a>
       </nav>
     </div>
 
@@ -808,7 +497,7 @@
   </aside>
 
   <!-- =========================================================
-       1. الصفحة الرئيسية (Home Page) — خفيفة وكاردات متتالية
+       1. الصفحة الرئيسية (Home Page)
        ========================================================= -->
   <main id="homePage">
 
@@ -829,7 +518,7 @@
 
       <div class="hero-actions">
         <button type="button" class="cta-primary" onclick="navigatePage('joinPage')" data-i18n="btnJoin">✨ انضمي إلينا</button>
-        <button type="button" class="cta-secondary" onclick="navigatePage('aboutPage')" data-i18n="btnMoreAbout">من نحن — مزيد من التفاصيل</button>
+        <button type="button" class="cta-secondary" onclick="navigatePage('aboutPage')" data-i18n="btnMoreAbout">من نحن</button>
       </div>
 
       <div class="stats-strip">
@@ -848,7 +537,7 @@
       </div>
     </section>
 
-    <!-- فعالياتنا (ومن ضمنها لغز الربوع التفاعلي + الفعاليات السابقة والقادمة) -->
+    <!-- فعالياتنا -->
     <section class="section container" id="eventsSection">
       <div class="section-head">
         <div class="section-title-group">
@@ -874,9 +563,10 @@
     <section class="section container" id="madarSection">
       <div class="section-head">
         <div class="section-title-group">
-          <span class="section-tag" data-i18n="tagMadar">إصدار أسبوعي</span>
+          <span class="section-tag" data-i18n="tagMadar">مجلة قانونية أسبوعية</span>
           <h2 class="section-title" data-i18n="titleMadar">مجلتنا الأسبوعية مدار</h2>
         </div>
+        <button type="button" class="bell-btn" onclick="openBellModal()">🔔 اشتراك المجلة PDF</button>
       </div>
       <div class="cards-grid" id="madarGrid"></div>
     </section>
@@ -905,49 +595,45 @@
 
     <div class="section-head">
       <div class="section-title-group">
-        <span class="section-tag">منذ 2012م • 14 عاماً من العطاء</span>
+        <span class="section-tag">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
         <h2 class="section-title">وحدة الإرشاد الأكاديمي</h2>
       </div>
     </div>
 
-    <!-- الرؤية والرسالة والأهداف والريادة -->
-    <div class="cards-grid" style="margin-bottom: 1.5rem;">
+    <div class="cards-grid" style="margin-bottom: 1.35rem;">
       <div class="item-card featured-card">
         <div>
           <span class="status-badge status-info">14 عاماً من الخبرة</span>
-          <h3>الريادة والتأسيس منذ 2012م</h3>
-          <p>أول مصدر كان يساعد الطالبة وأقدم خبرة امتدت 14 عاماً في مجال الإرشاد القانوني والأكاديمي في كلية الحقوق والعلوم السياسية، لتكون حلقة الوصل الموثوقة لدعم الطالبات[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span).</p>
+          <h3>الريادة والتأسيس</h3>
+          <p>أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني والأكاديمي في كلية الحقوق والعلوم السياسية.</p>
         </div>
       </div>
-
       <div class="item-card">
         <div>
           <span class="status-badge status-info">رؤيتنا</span>
           <h3>مرجع موثوق</h3>
-          <p>أن تكون وحدة الإرشاد الأكاديمي مرجعاً موثوقاً في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span).</p>
+          <p>أن نكون مرجعاً موثوقاً في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً.</p>
         </div>
       </div>
-
       <div class="item-card">
         <div>
           <span class="status-badge status-info">رسالتنا</span>
           <h3>ربط المعرفة بالتطبيق</h3>
-          <p>تقديم إرشاد أكاديمي احترافي يسهم في تطوير تجربة الطالبة داخل الكلية، ويربط المعرفة بالتطبيق[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span).</p>
+          <p>تقديم إرشاد أكاديمي احترافي يسهم في تطوير تجربة الطالبة داخل الكلية، ويربط المعرفة بالتطبيق.</p>
         </div>
       </div>
-
       <div class="item-card">
         <div>
           <span class="status-badge status-info">أهدافنا</span>
-          <h3>تمكين ووعي أكاديمي</h3>
-          <p>توضيح الأنظمة والإجراءات الأكاديمية، التوجيه في الخطة والمسار، تنظيم اللقاءات والورش الإرشادية، وتعزيز مهارات التنظيم واتخاذ القرار[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).</p>
+          <h3>توجيه وتمكين</h3>
+          <p>توضيح الأنظمة والإجراءات، توجيه الخطط والمسارات، تنظيم اللقاءات والورش، وتعزيز مهارات التنظيم واتخاذ القرار.</p>
         </div>
       </div>
     </div>
 
-    <!-- الهيكلة القيادية والمشرف الأكاديمي واللجان -->
+    <!-- الهيكلة القيادية والمشرف الأكاديمي وقائدات اللجان -->
     <div class="org-box">
-      <h3>الهيكلة القيادية والمشرف الأكاديمي (الفصل الدراسي الأول 1448هـ)</h3>
+      <h3>الهيكلة القيادية والمشرف الأكاديمي</h3>
       <div class="lead-grid" style="margin-bottom: 1rem;">
         <div class="lead-chip">
           <div class="lead-role">المشرف الأكاديمي</div>
@@ -971,38 +657,64 @@
         </div>
       </div>
 
-      <div class="committee-grid" id="orgCommitteesGrid"></div>
+      <h3 style="margin-top: 1.1rem;">قائدات ونائبات اللجان</h3>
+      <div class="lead-grid" id="leadersCommitteesGrid"></div>
     </div>
 
-    <!-- التميز الشهري: القادة المتميزون والأعضاء المتميزون واللجنة المتميزة -->
+    <!-- أعضاء اللجان: اسم اللجنة فوق وبجانبه سهم خفيف لفتح الأسماء -->
     <div class="org-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.9rem;">
-        <h3 style="margin:0;">التميز الشهري — القادة والأعضاء واللجنة المتميزة</h3>
-        <span class="status-badge status-info" id="honorMonthLabel">سجل التميز الشهري</span>
-      </div>
+      <h3>أعضاء اللجان</h3>
+      <div class="accordion-list" id="membersAccordion"></div>
+    </div>
 
+    <!-- القادة المتميزون والأعضاء المتميزون واللجنة المتميزة -->
+    <div class="org-box">
+      <h3>التميز الشهري</h3>
       <div class="cards-grid" id="honorCardsGrid"></div>
     </div>
   </section>
 
   <!-- =========================================================
-       3. صفحة / قسم انضمي إلينا (Join Us Page — ضبابي حتى 1 يناير)
+       3. صفحة مجلة مدار القانونية الأسبوعية (Madar Magazine Page)
+       ========================================================= -->
+  <section id="madarPage" class="section container hidden">
+    <div class="back-bar" style="width: 100%;">
+      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
+      <button type="button" class="bell-btn" onclick="openBellModal()">🔔 اشتراك المجلة PDF</button>
+    </div>
+
+    <div class="magazine-box">
+      <div class="mag-masthead">
+        <div>
+          <span class="status-badge status-info">مجلة قانونية أسبوعية</span>
+          <h2 id="madarIssueTitle" style="margin:0.35rem 0 0.2rem; font-size:1.55rem; font-weight:900;">مجلة مدار — العدد الأسبوعي</h2>
+          <p id="madarIssueSub" style="margin:0; font-size:0.82rem; color:rgba(249,249,243,0.78);">قراءات ومقالات ونشرات قانونية وأكاديمية بأسلوب صحيفة متخصصة</p>
+        </div>
+        <a id="madarPdfLink" href="#" target="_blank" rel="noopener" class="cta-secondary hidden">📄 تحميل نسخة PDF</a>
+      </div>
+
+      <div id="madarArticlesContainer"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. صفحة انضمي إلينا (Join Us Page — ضبابية حتى 1 يناير)
        ========================================================= -->
   <section id="joinPage" class="section container hidden">
     <div class="back-bar" style="width: 100%;">
       <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
-      <button type="button" class="more-link-btn" onclick="copyJoinLink()">🔗 نسخ رابط التسجيل</button>
+      <button type="button" class="bell-btn" onclick="copyJoinLink()">🔗 نسخ رابط التسجيل</button>
     </div>
 
     <div class="blur-wrapper">
-      <div class="blur-notice-overlay" id="joinBlurOverlay">
+      <div class="blur-notice-overlay">
         <div class="blur-notice-box">
           <div style="font-size: 1.6rem; margin-bottom: 0.4rem;">⏳</div>
-          <h3 style="margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 900; color: #fff;">
+          <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem; font-weight: 900; color: #fff;">
             فتح تسجيل العضوية لدينا لم يحن وقته سيكون التسجيل متاح في تاريخ 1 يناير باذن الله
           </h3>
           <p style="margin: 0; font-size: 0.8rem; color: var(--lavender-soft); line-height: 1.7;">
-            رابط التسجيل جاهز للنشر وسيربط مباشرة بجدول قوقل شيت فور فتح التسجيل.
+            الرابط مخصص لنشر طلبات العضوية وسيتم ربط ردوده بقوقل شيت مباشرة.
           </p>
         </div>
       </div>
@@ -1051,7 +763,7 @@
   </section>
 
   <!-- =========================================================
-       4. واجهة فعالية لغز الربوع التفاعلية
+       5. فعالية لغز الربوع التفاعلية
        ========================================================= -->
   <section id="riddleGameView" class="riddle-view container hidden">
     <div class="back-bar">
@@ -1095,13 +807,13 @@
   </section>
 
   <!-- =========================================================
-       5. نافذة التسجيل المباشر للفعاليات والورش والبرامج (بدون فورم)
+       6. نافذة التسجيل المباشر للفعاليات والورش والبرامج
        ========================================================= -->
   <div class="modal-overlay" id="regModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button type="button" class="modal-close-x" onclick="closeRegModal()">✕</button>
-      <span class="status-badge status-open" id="regModalBadge">متاحة للتسجيل</span>
-      <h3 id="regModalTitle" style="margin:0.55rem 0 0.25rem; font-size:1.15rem; font-weight:900;">التسجيل في الفعالية</h3>
+      <span class="status-badge status-open">متاحة للتسجيل</span>
+      <h3 id="regModalTitle" style="margin:0.55rem 0 0.25rem; font-size:1.15rem; font-weight:900;">التسجيل</h3>
       <p id="regModalDesc" style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8); line-height:1.65;"></p>
 
       <form id="eventRegForm" onsubmit="submitEventRegistration(event)">
@@ -1130,6 +842,28 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       7. نافذة جرس مجلة مدار (الاشتراك الدوري بالـ PDF عبر الإيميل)
+       ========================================================= -->
+  <div class="modal-overlay" id="bellModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close-x" onclick="closeBellModal()">✕</button>
+      <div style="font-size:1.5rem; margin-bottom:0.35rem;">🔔</div>
+      <h3 style="margin:0 0 0.4rem; font-size:1.1rem; font-weight:900;">مجلة مدار الأسبوعية (PDF)</h3>
+      <p style="margin:0 0 1rem; font-size:0.84rem; color:rgba(249,249,243,0.86); line-height:1.75;">
+        هل ترغبي أن تصلكِ المجلة بشكل دوري عن طريق الإيميل؟ إذا سجلتِ إيميلكِ سيتم إرسال نسخة PDF تلقائياً عند إضافة عدد جديد.
+      </p>
+
+      <form id="bellForm" onsubmit="submitBellSubscription(event)">
+        <div class="field">
+          <label>البريد الإلكتروني:</label>
+          <input type="email" id="bellEmail" required placeholder="example@ksu.edu.sa">
+        </div>
+        <button type="submit" class="btn">نعم، اشترك في وصول المجلة</button>
+      </form>
+    </div>
+  </div>
+
   <!-- التذييل -->
   <footer class="footer container">
     <div class="social-row">
@@ -1148,40 +882,42 @@
   const MAIL_TO = "Academicadv7@gmail.com";
   const MAIL_CC = "Noufalawad20@gmail.com";
 
-  // يُحدَّث هذا الرابط لاحقاً عند تزويدي برابط قوقل شيت الخاص بتسجيل العضوية
+  // يحدّث هذا الرابط عند تزويدي برابط شيت العضوية
   let MEMBERSHIP_SHEET_URL = "";
 
-  /* ========== بيانات الهيكلة والتميز (من الصور المرفقة) ========== */
+  /* ========== بيانات الهيكلة والتميز ========== */
+  const LEADERS_COMMITTEES = [
+    { committee: "لجنة الموارد البشرية", leader: "نورة سليمان القحطاني", deputy: "ريانه هزاع العنزي" },
+    { committee: "اللجنة الإعلامية", leader: "منى محمد الصعب", deputy: "هنادي عوض الله الحربي" },
+    { committee: "لجنة الجودة والتطوير", leader: "عائشه عبدالعزيز السويد", deputy: "فاطمة محمد سفياني" },
+    { committee: "لجنة إدارة المحتوى والتصميم", leader: "لينا مطلق المطيري", deputy: "يارا مشرف الرشيد" },
+    { committee: "لجنة العلاقات العامة والدعم اللوجستي", leader: "في خالد بن دخيل", deputy: "شجون سعد العنزي" }
+  ];
+
   const ORG_COMMITTEES = [
     {
       name: "لجنة الموارد البشرية",
-      lead: "قائدة: نورة سليمان القحطاني • نائبة: ريانه هزاع العنزي",
       members: ["وجدان صالح الصويلح", "رسيل سامي الهويدي", "غادة أحمد اللحيدان", "جود محمد آل فهيد", "جنا عبدالعزيز آل بشر", "بشرى عبدالعزيز الثنيان", "أريام فهيد", "ليان منصور المطيري", "أروى حسين القحطاني", "ريوف عبدالله العتيبي", "ريماس خالد التميمي", "ساره خالد الخرفي"]
     },
     {
       name: "اللجنة الإعلامية",
-      lead: "قائدة: منى محمد الصعب • نائبة: هنادي عوض الله الحربي",
       members: ["حصه محمد العجمي", "غزيرة خالد الحافي", "غلا فهد الداود", "غلا بدر ابودجين", "هنادي محمد ثابت", "مضاوي القحطاني", "بشرى عبدالله الغامدي", "ريم دعيج العتيبي", "نسرين حوفان الشمراني", "جمانه حسن المكرمي", "لميس القحطاني", "غدير العويس"]
     },
     {
       name: "لجنة الجودة والتطوير",
-      lead: "قائدة: عائشه عبدالعزيز السويد • نائبة: فاطمة محمد سفياني",
       members: ["وعد سليمان العبد اللطيف", "شهد جبريل القريشي", "رهام زهير القرني", "ليان سالم الحربي", "نوف عبدالله آل عواض", "سديم عبدالله العتيبي", "لانا عبد المجيد الشدي", "الجوهره فهد الجنوبي", "الاء نايف العتيبي", "لجين بندر البليهي", "هيا عبدالله العتيبي"]
     },
     {
       name: "لجنة إدارة المحتوى والتصميم",
-      lead: "قائدة: لينا مطلق المطيري • نائبة: يارا مشرف الرشيد",
       members: ["جنى عبدالله القويزاني", "شذى عيد آل رشيد", "تذكار مرزوق العتيبي", "هيفاء سعيد المطوع", "رتاج عبدالعزيز التميمي", "ليان سعود آل حموض", "مها عصام الذواد", "فاطمة صالح الكربي", "أديم ماجد المطيري", "نوره ابراهيم الضويحي"]
     },
     {
       name: "لجنة العلاقات العامة والدعم اللوجستي",
-      lead: "قائدة: في خالد بن دخيل • نائبة: شجون سعد العنزي",
       members: ["مشاعل ناصر الدوسري", "حنين السلمي", "نجد العنزي", "ديم عبدالحميد البشر", "شهد عمر بن مخاشن", "غلا معيض الرزقي", "مضاوي فهد القحطاني", "سارة مصعب النفيعي", "اريام عبدالرحمن اليوسف", "جنى مبارك آل سليمان", "حميده حميد الغديني", "سارة خالد القحطاني"]
     }
   ];
 
   const HONOR_DATA = {
-    monthTitle: "متميزو الشهر الماضي (قابل للإضافة للشهور السابقة والقادمة)",
     distinguishedLeaders: [
       "لجنة الموارد البشرية: القائدة نورة القحطاني",
       "لجنة التصميم والمحتوى: القائدة لينا المطيري • النائبة يارا الرشيد",
@@ -1198,10 +934,13 @@
     distinguishedCommittee: "لجنة المحتوى والتصميم"
   };
 
-  /* ========== بيانات الفعاليات والورش ومجلة مدار والبرامج (قابلة للتحديث من السكربت) ========== */
+  /* ========== بيانات الفعاليات والورش ومجلة مدار والبرامج (بما فيها ملتقى مقام وخطة 1448هـ) ========== */
   let portalItems = {
     events: [
       { id: "riddle-wednesday", title: "لغز الربوع", desc: "قضية قانونية واستقصائية أسبوعية؛ اختبري ذكاءكِ القانوني ونافسي على الصدارة.", status: "open", type: "riddle" },
+      { id: "world-law-day", title: "اليوم العالمي للقانون", desc: "فعالية في بهو الكلية احتفاءً باليوم العالمي للقانون (الأسبوع الرابع • 13 سبتمبر).", status: "ended", type: "reg" },
+      { id: "national-day", title: "الاحتفال باليوم الوطني", desc: "ركن احتفائي في بهو الكلية بمناسبة اليوم الوطني (الأسبوع السادس).", status: "ended", type: "reg" },
+      { id: "world-teachers-day", title: "اليوم العالمي للمعلم", desc: "ركن تكريمي وتوعوي في بهو الكلية بمناسبة اليوم العالمي للمعلم (الأسبوع السابع • 5 أكتوبر).", status: "ended", type: "reg" },
       { id: "awareness-forum", title: "ملتقى التوعية (اعرف حقك في رمضان)", desc: "ملتقى توعوي ومسابقات قانونية تطبيقية لربط الأنظمة بالواقع العملي.", status: "ended", type: "reg" },
       { id: "jood-al-awwalin", title: "فعالية جود الأوّلين", desc: "فعالية احتفاءً بيوم التأسيس وتعزيزاً لقيم الكرم والهوية الوطنية.", status: "ended", type: "reg" }
     ],
@@ -1210,13 +949,32 @@
       { id: "bankruptcy-procedures", title: "دورة إجراءات الإفلاس", desc: "دورة عملية في إجراءات نظام الإفلاس وتطبيقاته النظامية.", status: "ended", type: "reg" }
     ],
     madar: [
-      { id: "madar-weekly", title: "مجلة مدار الأسبوعية", desc: "نشرة ومجلة أسبوعية إرشادية وقانونية وتنظيمية للطالبات.", status: "open", type: "info", link: "" }
+      { id: "madar-issue", title: "مجلة مدار الأسبوعية", desc: "مجلة قانونية وأكاديمية أسبوعية بأسلوب صحيفة متخصصة — اضغطي لتصفح الأعداد والمقالات.", status: "open", type: "magazine" }
     ],
     programs: [
-      { id: "taqneen", title: "مسابقة تقنين", desc: "مسابقة قانونية تنافسية لتطوير مهارات صياغة العقود القانونية.", status: "ended", type: "reg" },
-      { id: "tamakkun", title: "ملتقى تمكّن", desc: "ملتقى قانوني سياسي أكاديمي يجمع نخبة من الأكاديميات والمستشارات.", status: "ended", type: "reg" },
-      { id: "sayr-rafd", title: "مبادرة سير وبرنامج رفد", desc: "تأهيل مهني لسوق العمل (سير) وجلسات شرح مبسطة للمقررات الدراسية (رفد).", status: "open", type: "reg" },
-      { id: "freshmen-meet", title: "اللقاء التعريفي للمستجدات", desc: "لقاء تعريفي بالأنظمة واللوائح وخدمات الإرشاد للطالبات الجدد.", status: "ended", type: "reg" }
+      { id: "maqam-forum", title: "ملتقى مَقَام", desc: "ملتقى أكاديمي يجمع بين جلسات حوارية، ورشة عمل، ومعرض مصاحب لمناقشة القضايا القانونية والسياسية المعاصرة وتنمية مهارات التحليل وصناعة القرار (11 نوفمبر 2026م — مركز سرد الثقافي).", status: "ended", type: "reg" },
+      { id: "mizan-program", title: "برنامج ميزان", desc: "برنامج يجمع بين القانون والمال ويربط المعرفة القانونية بمجال المال عبر دراسة الحالات والمعاملات المالية (الأسبوع التاسع).", status: "ended", type: "reg" },
+      { id: "tamakkun", title: "ملتقى تمكّن", desc: "دورات ومواضيع مبتكرة تقدمها الدكتورات في مدرج الكلية والمحاميات عن بعد (الأسبوع العاشر).", status: "ended", type: "reg" },
+      { id: "taqneen", title: "هاكاثون تقنين", desc: "مسابقة قانونية عن بعد لتطوير الطالبات في صياغة العقود والمهارات القانونية (الأسبوع الثاني عشر).", status: "ended", type: "reg" },
+      { id: "sayr-rafd", title: "مبادرة سير وبرنامج رفد", desc: "مبادرات تأهيل وتدريب ومساندة أكاديمية لطالبات الكلية.", status: "open", type: "reg" },
+      { id: "freshmen-meet", title: "اللقاء التعريفي للمستجدات", desc: "لقاء تعريفي بالأنظمة واللوائح وخدمات الإرشاد للطالبات الجدد (الأسبوع الثاني).", status: "ended", type: "reg" },
+      { id: "finals-motivation", title: "التحفيز للاختبارات النهائية", desc: "توزيع منشورات تحفيزية بأنحاء الكلية لدعم الطالبات وتقليل التوتر (الأسبوع السادس عشر والسابع عشر).", status: "open", type: "reg" }
+    ]
+  };
+
+  let madarData = {
+    issueTitle: "مجلة مدار الأسبوعية",
+    issueSub: "قراءات ومقالات ونشرات قانونية وأكاديمية بأسلوب صحيفة متخصصة",
+    pdfUrl: "",
+    articles: [
+      {
+        title: "الافتتاحية القانونية: قراءة في الأنظمة واللوائح الجامعية",
+        body: "تستعرض مجلة مدار الأسبوعية أبرز التوجيهات الأكاديمية والقانونية للطالبة، وكيفية قراءة النصوص النظامية وتطبيقها بوعي في مسيرتها الدراسية والمهنية."
+      },
+      {
+        title: "زاوية الفكر والتحليل: المهارات القانونية بين التأصيل والممارسة",
+        body: "تحليل عملي لأهمية الربط بين الفهم النظري والمنهجية القانونية في صياغة الحجج والقرارات."
+      }
     ]
   };
 
@@ -1240,10 +998,9 @@
     document.getElementById('drawerBackdrop').classList.toggle('open', open);
   }
 
-  /* التنقل بين الصفحات والأقسام */
   function navigatePage(pageId, scrollTargetId = null) {
     toggleDrawer(false);
-    ['homePage', 'aboutPage', 'joinPage', 'riddleGameView'].forEach(id => {
+    ['homePage', 'aboutPage', 'joinPage', 'madarPage', 'riddleGameView'].forEach(id => {
       document.getElementById(id).classList.add('hidden');
     });
     document.getElementById(pageId).classList.remove('hidden');
@@ -1280,7 +1037,7 @@
         heroSlogan: "إرشاد يُمكّن وأثر يُلهم",
         heroBrief: "أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني منذ 2012م. للمزيد من التفاصيل زوري صفحة من نحن.",
         btnJoin: "✨ انضمي إلينا",
-        btnMoreAbout: "من نحن — مزيد من التفاصيل",
+        btnMoreAbout: "من نحن",
         statYears: "عاماً في الإرشاد القانوني",
         statBeneficiaries: "طالبة مستفيدة",
         statCommittees: "لجان متخصصة",
@@ -1288,7 +1045,7 @@
         titleEvents: "فعالياتنا",
         tagWorkshops: "التأهيل والتدريب",
         titleWorkshops: "ورشنا",
-        tagMadar: "إصدار أسبوعي",
+        tagMadar: "مجلة قانونية أسبوعية",
         titleMadar: "مجلتنا الأسبوعية مدار",
         tagPrograms: "مبادرات وأنشطة",
         titlePrograms: "برامجنا وأنشطتنا",
@@ -1309,7 +1066,7 @@
         heroSlogan: "Guidance That Empowers, Impact That Inspires",
         heroBrief: "The first supporting source for students and oldest expertise spanning 14 years in legal advising since 2012. Visit About Us for full details.",
         btnJoin: "✨ Join Us",
-        btnMoreAbout: "About Us — More Details",
+        btnMoreAbout: "About Us",
         statYears: "Years in Legal Advising",
         statBeneficiaries: "Student Beneficiaries",
         statCommittees: "Specialized Committees",
@@ -1317,7 +1074,7 @@
         titleEvents: "Our Events",
         tagWorkshops: "Training & Workshops",
         titleWorkshops: "Our Workshops",
-        tagMadar: "Weekly Publication",
+        tagMadar: "Weekly Legal Magazine",
         titleMadar: "Madar Weekly Magazine",
         tagPrograms: "Initiatives & Activities",
         titlePrograms: "Programs & Activities",
@@ -1331,22 +1088,27 @@
     });
   }
 
-  /* بناء الكاردات لكل قسم مع حالة "متاحة للتسجيل" أو "منتهية" */
   function renderCategoryGrid(containerId, list) {
     const grid = document.getElementById(containerId);
     grid.innerHTML = '';
 
     list.forEach(item => {
       const isOpen = item.status === 'open';
-      const badgeHtml = isOpen
-        ? `<span class="status-badge status-open">متاحة للتسجيل</span>`
-        : `<span class="status-badge status-ended">منتهية</span>`;
+      let badgeHtml = '';
+
+      if (item.type === 'magazine') {
+        badgeHtml = `<span class="status-badge status-info">مجلة قانونية</span>`;
+      } else {
+        badgeHtml = isOpen
+          ? `<span class="status-badge status-open">متاحة للتسجيل</span>`
+          : `<span class="status-badge status-ended">منتهية</span>`;
+      }
 
       let actionHtml = '';
       if (item.type === 'riddle') {
         actionHtml = `<button type="button" class="card-btn" onclick="openRiddleGame()">🕵️‍♀️ دخول اللغز والمشاركة</button>`;
-      } else if (item.type === 'info' && item.link) {
-        actionHtml = `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="card-btn">📖 تصفح العدد</a>`;
+      } else if (item.type === 'magazine') {
+        actionHtml = `<button type="button" class="card-btn" onclick="navigatePage('madarPage')">📰 قراءة مجلة مدار</button>`;
       } else if (isOpen) {
         actionHtml = `<button type="button" class="card-btn" onclick="openRegModal('${esc(item.id)}', '${esc(item.title)}', '${esc(item.desc)}')">✍️ التسجيل المباشر</button>`;
       } else {
@@ -1359,7 +1121,6 @@
         <div>
           <div class="card-top-meta">
             ${badgeHtml}
-            <span style="font-size:0.68rem; color:rgba(249,249,243,0.55);">#${esc(item.id)}</span>
           </div>
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.desc)}</p>
@@ -1371,18 +1132,33 @@
   }
 
   function renderOrgAndHonor() {
-    const cGrid = document.getElementById('orgCommitteesGrid');
-    cGrid.innerHTML = ORG_COMMITTEES.map(c => `
-      <div class="committee-card">
-        <h4>${esc(c.name)}</h4>
-        <div class="committee-meta">${esc(c.lead)}</div>
-        <div class="members-list">
-          ${c.members.map(m => `<span class="member-tag">${esc(m)}</span>`).join('')}
+    // قائدات ونائبات اللجان
+    const lGrid = document.getElementById('leadersCommitteesGrid');
+    lGrid.innerHTML = LEADERS_COMMITTEES.map(x => `
+      <div class="lead-chip">
+        <div class="lead-role">${esc(x.committee)}</div>
+        <div class="lead-name">القائدة: ${esc(x.leader)}</div>
+        <div style="font-size:0.78rem; color:rgba(249,249,243,0.8); margin-top:2px;">النائبة: ${esc(x.deputy)}</div>
+      </div>
+    `).join('');
+
+    // أعضاء اللجان بسهم خفيف
+    const accList = document.getElementById('membersAccordion');
+    accList.innerHTML = ORG_COMMITTEES.map((c, idx) => `
+      <div class="acc-item" id="acc-${idx}">
+        <button type="button" class="acc-header" onclick="toggleAccordion(${idx})">
+          <span>${esc(c.name)}</span>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="members-wrap">
+            ${c.members.map(m => `<span class="member-pill">${esc(m)}</span>`).join('')}
+          </div>
         </div>
       </div>
     `).join('');
 
-    document.getElementById('honorMonthLabel').textContent = HONOR_DATA.monthTitle;
+    // التميز الشهري
     const hGrid = document.getElementById('honorCardsGrid');
     hGrid.innerHTML = `
       <div class="item-card featured-card">
@@ -1409,7 +1185,49 @@
     `;
   }
 
-  /* التسجيل المباشر للفعاليات والورش والبرامج (يرسل للسكربت + إشعار إيميل + شيت خاص) */
+  function toggleAccordion(idx) {
+    const el = document.getElementById('acc-' + idx);
+    if (el) el.classList.toggle('open');
+  }
+
+  function renderMadarMagazine() {
+    document.getElementById('madarIssueTitle').textContent = madarData.issueTitle;
+    document.getElementById('madarIssueSub').textContent = madarData.issueSub;
+    const pdfBtn = document.getElementById('madarPdfLink');
+    if (madarData.pdfUrl) {
+      pdfBtn.href = madarData.pdfUrl;
+      pdfBtn.classList.remove('hidden');
+    } else {
+      pdfBtn.classList.add('hidden');
+    }
+
+    document.getElementById('madarArticlesContainer').innerHTML = madarData.articles.map(a => `
+      <article class="mag-article">
+        <h4>${esc(a.title)}</h4>
+        <p>${esc(a.body)}</p>
+      </article>
+    `).join('');
+  }
+
+  /* جرس اشتراك مجلة مدار بالـ PDF عبر الإيميل */
+  function openBellModal() { document.getElementById('bellModal').classList.add('active'); }
+  function closeBellModal() { document.getElementById('bellModal').classList.remove('active'); document.getElementById('bellForm').reset(); }
+
+  async function submitBellSubscription(e) {
+    e.preventDefault();
+    const email = document.getElementById('bellEmail').value.trim();
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'subscribeMadarPdf', email, notifyEmail: MAIL_TO })
+      });
+    } catch (err) {}
+    showToast('تم تسجيل إيميلكِ؛ ستصلكِ نسخة PDF من مجلة مدار تلقائياً 🔔✅');
+    closeBellModal();
+  }
+
+  /* التسجيل المباشر للفعاليات والورش والبرامج */
   function openRegModal(id, title, desc) {
     activeRegItem = { id, title };
     document.getElementById('regModalTitle').textContent = title;
@@ -1450,7 +1268,7 @@
     closeRegModal();
   }
 
-  /* التحقق من اختلاف اللجنة الثانية عن الأولى في طلب العضوية */
+  /* التحقق من اختلاف اللجنة الثانية عن الأولى في العضوية */
   function validateSecondCommittee() {
     const c1 = document.getElementById('joinCommittee1').value;
     const c2Select = document.getElementById('joinCommittee2');
@@ -1499,22 +1317,20 @@
     showToast('تم نسخ رابط تسجيل العضوية: ' + joinUrl);
   }
 
-  /* فتح لغز الربوع */
   function openRiddleGame() {
     toggleDrawer(false);
-    ['homePage', 'aboutPage', 'joinPage'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['homePage', 'aboutPage', 'joinPage', 'madarPage'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('riddleGameView').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* تحميل الإعدادات من السكربت والروابط المباشرة (?item= أو ?page=join) */
   async function loadPortalConfig() {
     try {
       const res = await fetch(SCRIPT_URL + '?action=portalConfig&t=' + Date.now(), { cache: 'no-store' });
       const data = await res.json();
-      if (data && data.items) {
-        portalItems = Object.assign({}, portalItems, data.items);
-      }
+      if (data && data.items) portalItems = Object.assign({}, portalItems, data.items);
+      if (data && data.madar) madarData = Object.assign({}, madarData, data.madar);
+      if (data && data.membershipSheetUrl) MEMBERSHIP_SHEET_URL = data.membershipSheetUrl;
     } catch (e) {}
 
     renderCategoryGrid('eventsGrid', portalItems.events);
@@ -1522,16 +1338,18 @@
     renderCategoryGrid('madarGrid', portalItems.madar);
     renderCategoryGrid('programsGrid', portalItems.programs);
     renderOrgAndHonor();
+    renderMadarMagazine();
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('page') === 'join') {
-      navigatePage('joinPage');
-    } else if (params.get('item')) {
+    if (params.get('page') === 'join') navigatePage('joinPage');
+    else if (params.get('page') === 'madar') navigatePage('madarPage');
+    else if (params.get('item')) {
       const targetId = params.get('item');
       const all = [...portalItems.events, ...portalItems.workshops, ...portalItems.madar, ...portalItems.programs];
       const found = all.find(x => x.id === targetId);
       if (found) {
         if (found.type === 'riddle') openRiddleGame();
+        else if (found.type === 'magazine') navigatePage('madarPage');
         else openRegModal(found.id, found.title, found.desc);
       }
     }

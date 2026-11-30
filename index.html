@@ -32,9 +32,9 @@
       font-family: 'Tajawal', sans-serif;
       color: var(--cream);
       background:
-        radial-gradient(ellipse 80% 50% at 50% -8%, rgba(136, 97, 159, 0.38) 0%, transparent 70%),
-        radial-gradient(circle at 88% 28%, rgba(107, 55, 123, 0.32) 0%, transparent 52%),
-        radial-gradient(circle at 12% 72%, rgba(136, 97, 159, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 50% at 50% -8%, rgba(136, 97, 159, 0.36) 0%, transparent 70%),
+        radial-gradient(circle at 88% 28%, rgba(107, 55, 123, 0.3) 0%, transparent 52%),
+        radial-gradient(circle at 12% 72%, rgba(136, 97, 159, 0.2) 0%, transparent 55%),
         linear-gradient(180deg, #1A0E20 0%, #24132C 52%, #170C1C 100%);
       min-height: 100vh;
       overflow-x: hidden;
@@ -53,7 +53,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
-      background: rgba(26, 14, 32, 0.84);
+      background: rgba(26, 14, 32, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-glass);
@@ -77,7 +77,6 @@
     .nav-btn-icon:hover {
       background: var(--purple-mid);
       border-color: var(--lavender-soft);
-      transform: scale(1.03);
     }
     .nav-btn-icon span {
       width: 1.15rem;
@@ -93,6 +92,7 @@
       font-weight: 800;
       font-size: 0.88rem;
       color: var(--lavender-soft);
+      cursor: pointer;
     }
     .nav-brand-mini img {
       height: 1.8rem;
@@ -113,10 +113,7 @@
       cursor: pointer;
       transition: 0.25s;
     }
-    .lang-btn:hover {
-      background: var(--purple-mid);
-      transform: translateY(-1px);
-    }
+    .lang-btn:hover { background: var(--purple-mid); }
 
     /* ========== القائمة الجانبية (الثلاث خطوط) ========== */
     .drawer-backdrop {
@@ -129,10 +126,7 @@
       pointer-events: none;
       transition: opacity 0.3s ease;
     }
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .side-drawer {
       position: fixed;
@@ -182,7 +176,7 @@
     .drawer-links {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
       margin-top: 1.2rem;
     }
     .drawer-link {
@@ -196,33 +190,25 @@
       color: var(--cream);
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       transition: 0.2s;
     }
-    .drawer-link:hover, .drawer-link.highlight {
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.5));
-      border-color: rgba(242, 231, 254, 0.35);
-    }
-    .drawer-badge {
-      font-size: 0.68rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--lavender-soft);
-      color: var(--purple-deep);
-      font-weight: 900;
+    .drawer-link:hover, .drawer-link.active-nav {
+      background: linear-gradient(135deg, rgba(136, 97, 159, 0.38), rgba(107, 55, 123, 0.55));
+      border-color: rgba(242, 231, 254, 0.38);
     }
 
     /* ========== الحاوية العامة ========== */
     .container {
-      width: min(100%, 66rem);
+      width: min(100%, 68rem);
       margin: 0 auto;
       padding: 0 clamp(1rem, 4vw, 2rem);
     }
 
-    /* ========== الواجهة الرئيسية (Hero) ========== */
+    /* ========== الصفحة الرئيسية الخفيفة (Hero) ========== */
     .hero {
-      padding: clamp(2.4rem, 6vw, 4.4rem) 0 clamp(2rem, 5vw, 3.5rem);
+      padding: clamp(2.6rem, 6.5vw, 4.8rem) 0 clamp(2rem, 5vw, 3.2rem);
       text-align: center;
     }
 
@@ -232,32 +218,27 @@
       gap: 8px;
       padding: 0.42rem 1.15rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.25), rgba(107, 55, 123, 0.35));
-      border: 1px solid rgba(242, 231, 254, 0.32);
+      background: linear-gradient(135deg, rgba(136, 97, 159, 0.24), rgba(107, 55, 123, 0.34));
+      border: 1px solid rgba(242, 231, 254, 0.3);
       color: var(--lavender-soft);
       font-size: 0.8rem;
       font-weight: 800;
-      margin-bottom: 1.35rem;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      margin-bottom: 1.3rem;
     }
 
-    .hero-logo-box {
-      margin: 0 auto 0.85rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
     .hero-logo {
       width: clamp(9.5rem, 24vw, 13.5rem);
       height: auto;
       filter: brightness(0) invert(1) drop-shadow(0 10px 28px rgba(136, 97, 159, 0.5));
       user-select: none;
+      margin: 0 auto 0.9rem;
+      display: block;
     }
 
     .hero-slogan {
       font-size: clamp(1.6rem, 3.8vw, 2.45rem);
       font-weight: 900;
-      margin: 0.3rem 0 0.8rem;
+      margin: 0.2rem 0 0.7rem;
       background: linear-gradient(180deg, #FFFFFF 15%, #F2E7FE 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -265,282 +246,470 @@
       line-height: 1.35;
     }
 
-    .hero-subtitle {
-      max-width: 40rem;
-      margin: 0 auto 1.9rem;
-      font-size: clamp(0.96rem, 1.85vw, 1.1rem);
-      line-height: 1.85;
-      color: rgba(249, 249, 243, 0.88);
+    .hero-brief {
+      max-width: 38rem;
+      margin: 0 auto 1.8rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+      line-height: 1.75;
+      color: rgba(249, 249, 243, 0.86);
       font-weight: 500;
-    }
-    .hero-subtitle strong.num-hl {
-      color: var(--lavender-soft);
-      font-weight: 900;
-      font-size: 1.12em;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.9rem;
-      margin-bottom: 2.5rem;
+      gap: 0.85rem;
+      margin-bottom: 2.2rem;
     }
 
     .cta-primary {
-      padding: 0.88rem 1.9rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 0.95rem;
       border: none;
       background: linear-gradient(135deg, #88619F, #6B377B);
       border-bottom: 3px solid var(--lavender-soft);
       color: #fff;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 12px 30px rgba(107, 55, 123, 0.55);
+      box-shadow: 0 12px 28px rgba(107, 55, 123, 0.52);
       transition: 0.25s;
     }
-    .cta-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(136, 97, 159, 0.7);
-    }
+    .cta-primary:hover { transform: translateY(-2px); }
 
     .cta-secondary {
-      padding: 0.88rem 1.7rem;
+      padding: 0.85rem 1.65rem;
       border-radius: 0.95rem;
-      border: 1.5px solid rgba(242, 231, 254, 0.38);
+      border: 1.5px solid rgba(242, 231, 254, 0.36);
       background: rgba(242, 231, 254, 0.08);
       color: var(--lavender-soft);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
-      text-decoration: none;
       transition: 0.25s;
     }
-    .cta-secondary:hover {
-      background: rgba(242, 231, 254, 0.18);
-      color: #fff;
-      transform: translateY(-1px);
-    }
+    .cta-secondary:hover { background: rgba(242, 231, 254, 0.16); color: #fff; }
 
-    /* شريط الأرقام الإبداعية */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      max-width: 46rem;
+      gap: 0.8rem;
+      max-width: 44rem;
       margin: 0 auto;
     }
     .stat-pill {
       background: linear-gradient(160deg, rgba(136, 97, 159, 0.16), rgba(34, 18, 42, 0.85));
       border: 1px solid var(--border-glass);
-      border-radius: 1.15rem;
-      padding: 1.1rem 0.7rem;
-      backdrop-filter: blur(14px);
-      transition: 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
-    .stat-pill::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 15%; right: 15%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--lavender-soft), transparent);
-      opacity: 0.65;
-    }
-    .stat-pill:hover {
-      transform: translateY(-3px);
-      border-color: rgba(242, 231, 254, 0.45);
+      border-radius: 1.1rem;
+      padding: 1rem 0.65rem;
+      backdrop-filter: blur(12px);
     }
     .stat-num {
-      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
       font-weight: 900;
-      color: #FFFFFF;
+      color: #fff;
       line-height: 1.15;
-      text-shadow: 0 0 18px rgba(242, 231, 254, 0.35);
     }
     .stat-lbl {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--lavender-soft);
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* ========== الأقسام ========== */
+    /* ========== الأقسام والكاردات ========== */
     .section {
-      padding: clamp(2.2rem, 5vw, 3.6rem) 0;
+      padding: clamp(2.1rem, 4.8vw, 3.3rem) 0;
     }
     .section-head {
-      text-align: center;
-      margin-bottom: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.45rem;
     }
-    .section-tag {
+    .section-title-group .section-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 900;
       color: var(--lavender-soft);
-      background: rgba(136, 97, 159, 0.25);
+      background: rgba(136, 97, 159, 0.24);
       border: 1px solid rgba(242, 231, 254, 0.25);
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.35rem;
     }
     .section-title {
       margin: 0;
-      font-size: clamp(1.4rem, 3vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
       font-weight: 900;
       color: #fff;
     }
+    .more-link-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 231, 254, 0.35);
+      background: rgba(242, 231, 254, 0.08);
+      color: var(--lavender-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .more-link-btn:hover { background: var(--purple-mid); color: #fff; }
 
-    /* ========== من نحن (تصميم إبداعي متكامل) ========== */
-    .about-grid {
+    /* كاردات أفقية / شبكية بأسلوب نظيف */
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 1.1rem;
+      gap: 1.05rem;
     }
-    .about-card {
+    .item-card {
       background: var(--card-glass);
       border: 1px solid var(--border-glass);
       border-radius: 1.25rem;
-      padding: 1.4rem 1.3rem;
+      padding: 1.25rem 1.2rem;
       backdrop-filter: blur(14px);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .about-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(242, 231, 254, 0.48);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-    .about-card.featured {
-      background: linear-gradient(145deg, rgba(107, 55, 123, 0.65), rgba(38, 20, 48, 0.92));
-      border: 1.5px solid rgba(242, 231, 254, 0.42);
-    }
-    .about-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.85rem;
-    }
-    .about-icon {
-      width: 2.6rem;
-      height: 2.6rem;
-      border-radius: 0.8rem;
-      background: rgba(242, 231, 254, 0.12);
-      border: 1px solid rgba(242, 231, 254, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-    }
-    .years-pill {
-      background: var(--lavender-soft);
-      color: var(--purple-deep);
-      font-weight: 900;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .about-card h3 {
-      margin: 0 0 0.45rem;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--lavender-soft);
-    }
-    .about-card p {
-      margin: 0;
-      font-size: 0.87rem;
-      line-height: 1.8;
-      color: rgba(249, 249, 243, 0.88);
-    }
-
-    /* ========== قسم فعالياتنا ========== */
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.1rem;
-    }
-    .event-card {
-      background: var(--card-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: 1.25rem;
-      padding: 1.35rem 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.1rem;
-      transition: 0.25s;
+      gap: 0.95rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .event-card:hover {
+    .item-card:hover {
       transform: translateY(-4px);
       border-color: rgba(242, 231, 254, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
-    .event-card.riddle-highlight {
-      background: linear-gradient(150deg, rgba(107, 55, 123, 0.72), rgba(29, 15, 36, 0.95));
+    .item-card.featured-card {
+      background: linear-gradient(150deg, rgba(107, 55, 123, 0.68), rgba(29, 15, 36, 0.94));
       border: 1.5px solid var(--lavender-soft);
-      box-shadow: 0 14px 36px rgba(107, 55, 123, 0.45);
     }
-    .event-top {
+
+    .card-top-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 0.45rem;
     }
-    .event-status {
+    .status-badge {
       font-size: 0.7rem;
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.18);
+    }
+    .status-open {
+      background: rgba(34, 197, 94, 0.16);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.4);
     }
-    .event-status.archive {
-      background: rgba(242, 231, 254, 0.1);
-      color: var(--lavender-soft);
-      border-color: rgba(242, 231, 254, 0.25);
+    .status-ended {
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
-    .event-card h3 {
-      margin: 0.55rem 0 0.35rem;
-      font-size: 1.14rem;
+    .status-info {
+      background: rgba(242, 231, 254, 0.12);
+      color: var(--lavender-soft);
+      border: 1px solid rgba(242, 231, 254, 0.28);
+    }
+
+    .item-card h3 {
+      margin: 0.25rem 0 0.35rem;
+      font-size: 1.1rem;
       font-weight: 900;
       color: #fff;
     }
-    .event-card p {
+    .item-card p {
       margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.78;
-      color: rgba(249, 249, 243, 0.86);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: rgba(249, 249, 243, 0.85);
     }
 
-    /* ========== قسم انضمي إلينا ========== */
-    .join-banner {
-      background: linear-gradient(135deg, rgba(107, 55, 123, 0.58), rgba(34, 18, 42, 0.92));
-      border: 1.5px solid rgba(242, 231, 254, 0.35);
-      border-radius: 1.5rem;
-      padding: clamp(1.8rem, 4vw, 2.6rem) 1.5rem;
+    .card-btn {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(242, 231, 254, 0.32);
+      background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.55));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
       text-align: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      transition: 0.2s;
     }
-    .join-banner h2 {
-      margin: 0.3rem 0 0.55rem;
-      font-size: clamp(1.35rem, 2.7vw, 1.8rem);
+    .card-btn:hover { background: var(--purple-mid); }
+    .card-btn.disabled-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(249, 249, 243, 0.45);
+      border-color: rgba(255, 255, 255, 0.12);
+      cursor: not-allowed;
+    }
+
+    /* ========== قسم من نحن الكامل (عند الضغط عليه) ========== */
+    .org-box {
+      background: var(--card-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 1.25rem;
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+    .org-box h3 {
+      margin: 0 0 0.8rem;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--lavender-soft);
+    }
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    .lead-chip {
+      background: rgba(242, 231, 254, 0.06);
+      border: 1px solid rgba(242, 231, 254, 0.18);
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.85rem;
+    }
+    .lead-role {
+      font-size: 0.72rem;
+      color: var(--lavender-soft);
+      font-weight: 800;
+    }
+    .lead-name {
+      font-size: 0.92rem;
+      color: #fff;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+    .committee-card {
+      background: rgba(26, 14, 32, 0.65);
+      border: 1px solid rgba(242, 231, 254, 0.2);
+      border-radius: 1rem;
+      padding: 0.95rem 1rem;
+    }
+    .committee-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.96rem;
+      color: var(--lavender-soft);
       font-weight: 900;
     }
-    .join-banner p {
-      max-width: 35rem;
-      margin: 0 auto 1.4rem;
-      font-size: 0.92rem;
-      line-height: 1.8;
-      color: rgba(249, 249, 243, 0.88);
+    .committee-meta {
+      font-size: 0.78rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      line-height: 1.6;
+    }
+    .members-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .member-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(136, 97, 159, 0.22);
+      color: var(--cream);
     }
 
-    /* ========== التذييل الرسمي ========== */
+    /* ========== نوافذ التسجيل والمودالات ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 7, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-card {
+      background: linear-gradient(145deg, rgba(107, 55, 123, 0.35), rgba(28, 15, 34, 0.98));
+      border: 1.5px solid var(--lavender-soft);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.3rem;
+      width: 100%;
+      max-width: 26rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+    }
+    html[dir="ltr"] .modal-close-x { left: auto; right: 12px; }
+
+    .field { margin-bottom: 0.8rem; }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--lavender-soft);
+    }
+    input[type="text"], input[type="tel"], input[type="email"], select {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border-radius: 0.7rem;
+      border: 1.5px solid var(--border-glass);
+      background: rgba(20, 10, 26, 0.88);
+      color: #fff;
+      font-size: max(15px, 0.9rem);
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--lavender-soft); }
+
+    /* طبقة الضبابية لصفحة / قسم تسجيل العضوية */
+    .blur-wrapper {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .blur-content {
+      filter: blur(7px);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.55;
+    }
+    .blur-notice-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(20, 10, 26, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .blur-notice-box {
+      background: linear-gradient(145deg, rgba(107, 55, 123, 0.75), rgba(34, 18, 42, 0.95));
+      border: 1.5px solid var(--lavender-soft);
+      border-radius: 1.15rem;
+      padding: 1.4rem 1.2rem;
+      max-width: 26rem;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+    }
+
+    /* ========== لغز الربوع التفاعلي ========== */
+    .riddle-view {
+      padding: 1.2rem 0 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .back-bar {
+      width: min(100%, 30rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .back-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(242, 231, 254, 0.08);
+      color: var(--lavender-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .app-wrapper {
+      width: min(100%, 30rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .riddle-card {
+      background: linear-gradient(180deg, rgba(136, 97, 159, 0.14) 0%, transparent 30%), rgba(36, 20, 44, 0.96);
+      border: 1.5px solid rgba(242, 231, 254, 0.32);
+      border-radius: 1.25rem;
+      padding: 1.2rem 1.25rem 1.4rem;
+      width: 100%;
+    }
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #88619F, #6B377B);
+      border-bottom: 3px solid var(--lavender-soft);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.72rem 0.8rem;
+      margin-bottom: 0.5rem;
+      border-radius: 0.7rem;
+      border: 1.5px solid rgba(242, 231, 254, 0.28);
+      background: rgba(136, 97, 159, 0.14);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+    }
+    .magnifier-lens {
+      border: 1.5px solid rgba(242, 231, 254, 0.4);
+      border-right: 4px solid var(--lavender-soft);
+      border-radius: 0.8rem;
+      padding: 0.9rem;
+      background: rgba(43, 24, 52, 0.45);
+      margin-bottom: 0.75rem;
+      white-space: pre-wrap;
+    }
+
+    /* ========== التذييل ========== */
     .footer {
-      margin-top: 2rem;
+      margin-top: 2.2rem;
       padding: 1.8rem 1rem 2.5rem;
       border-top: 1px solid var(--border-glass);
       text-align: center;
@@ -568,27 +737,6 @@
       color: rgba(249, 249, 243, 0.78);
       line-height: 1.8;
     }
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 0.65rem;
-      padding: 0.45rem 1.3rem;
-      border-radius: 999px;
-      border: 1px solid rgba(242, 231, 254, 0.3);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--lavender-soft);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .contact-btn:hover {
-      background: rgba(136, 97, 159, 0.3);
-      color: #fff;
-    }
     .credit {
       margin-top: 0.65rem;
       font-size: 0.68rem;
@@ -596,210 +744,22 @@
       color: rgba(249, 249, 243, 0.55);
     }
 
-    /* ========== نافذة فعالية لغز الربوع التفاعلية ========== */
-    .riddle-view {
-      padding: 1.2rem 0 2.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .back-portal-bar {
-      width: min(100%, 30rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-    }
-    .back-portal-btn {
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-glass);
-      background: rgba(242, 231, 254, 0.08);
-      color: var(--lavender-soft);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .back-portal-btn:hover {
-      background: var(--purple-mid);
-      color: #fff;
-    }
-
-    .app-wrapper {
-      position: relative;
-      width: min(100%, 30rem);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .card {
-      background: linear-gradient(180deg, rgba(136, 97, 159, 0.14) 0%, transparent 30%), rgba(36, 20, 44, 0.96);
-      border: 1.5px solid rgba(242, 231, 254, 0.32);
-      backdrop-filter: blur(16px);
-      border-radius: 1.25rem;
-      padding: 1.2rem 1.25rem 1.4rem;
-      width: 100%;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.65);
-      position: relative;
-      overflow: hidden;
-    }
-    .corner { position: absolute; width: 1rem; height: 1rem; border: 2.5px solid var(--purple-mid); pointer-events: none; z-index: 2; }
-    .corner.tl { top: 10px; right: 10px; border-left: none; border-bottom: none; border-top-right-radius: 4px; }
-    .corner.tr { top: 10px; left: 10px; border-right: none; border-bottom: none; border-top-left-radius: 4px; }
-    .corner.bl { bottom: 10px; right: 10px; border-left: none; border-top: none; border-bottom-right-radius: 4px; }
-    .corner.br { bottom: 10px; left: 10px; border-right: none; border-top: none; border-bottom-left-radius: 4px; }
-
-    .club-logo-container {
-      text-align: center; margin: 0 auto; width: 100%;
-      display: flex; justify-content: center; align-items: center;
-      padding: 0.5rem 0;
-    }
-    .real-logo {
-      width: 100%; max-width: var(--logo-max-width); height: auto; display: block; margin: 0 auto;
-      filter: brightness(0) invert(1); user-select: none;
-    }
-    .divider {
-      height: 1.5px; margin: 8px auto; width: 75%;
-      background: linear-gradient(90deg, transparent, var(--lavender-soft), transparent);
-      opacity: 0.5;
-    }
-    h1.main-title {
-      margin: 4px 0; text-align: center; font-size: 1.4rem; font-weight: 900;
-      background: linear-gradient(180deg, #fff 30%, var(--lavender-soft) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    p.sub { text-align: center; color: rgba(249,249,243,0.8); margin: 0 0 1rem; font-size: 0.78rem; }
-    .field { margin-bottom: 0.75rem; }
-    label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 0.78rem; color: var(--lavender-soft); }
-    input[type="text"], input[type="tel"] {
-      width: 100%; padding: 0.65rem 0.8rem; border-radius: 0.65rem; border: 1.5px solid var(--border-glass);
-      background: rgba(22, 12, 28, 0.85); color: #fff; font-size: max(16px, 0.95rem); font-family: inherit;
-      outline: none; transition: 0.25s;
-    }
-    input:focus { border-color: var(--purple-mid); box-shadow: 0 0 12px rgba(136, 97, 159, 0.4); }
-    .form-error { color: #fca5a5; font-size: 0.76rem; text-align: center; min-height: 1rem; margin: 3px 0; }
-    .btn {
-      width: 100%; padding: 0.75rem; border: none; border-radius: 0.7rem;
-      background: linear-gradient(135deg, #88619F, #6B377B);
-      border-bottom: 3px solid var(--lavender-soft);
-      color: #fff; font-size: 0.94rem; font-weight: 800; font-family: inherit;
-      cursor: pointer; margin-top: 4px; transition: 0.25s;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-violet { background: linear-gradient(135deg, var(--purple-mid), #4d2659); }
-
-    .status-bar {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      font-size: 0.74rem; font-weight: 800; color: var(--lavender-soft); margin: 6px 0 10px;
-    }
-    .status-bar i {
-      width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
-      box-shadow: 0 0 8px #ef4444; animation: blink 1.2s infinite;
-    }
-    @keyframes blink { 50% { opacity: 0.25; } }
-
-    .magnifier-lens, .question-box {
-      border: 1.5px solid rgba(242, 231, 254, 0.4); border-right: 4px solid var(--lavender-soft);
-      border-radius: 0.8rem; padding: 0.95rem 0.85rem 0.85rem;
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.2), rgba(43, 24, 52, 0.45));
-      margin: 6px 0 0.8rem; position: relative; min-height: 4.2rem;
-    }
-    .magnifier-lens::before {
-      content: attr(data-label); position: absolute; top: -9px; right: 14px;
-      background: var(--purple-deep); color: var(--lavender-soft); font-size: 0.65rem; font-weight: 900;
-      padding: 1px 9px; border-radius: 4px; border: 1px solid rgba(242,231,254,0.3);
-    }
-    .question-zoom { font-size: 0.92rem; font-weight: 700; line-height: 1.75; color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .question-box { position: relative; padding-left: 2.5rem !important; }
-    .question-box .q-tag {
-      position: absolute; top: -9px; right: 14px;
-      background: var(--purple-deep); color: var(--lavender-soft); font-size: 0.65rem; font-weight: 900;
-      padding: 1px 9px; border-radius: 4px; border: 1px solid rgba(242,231,254,0.3);
-    }
-    .question-box .q-body { font-size: 0.92rem; font-weight: 800; line-height: 1.7; color: #fff; white-space: pre-wrap; }
-    .bulb-inline-icon {
-      position: absolute; left: 12px; bottom: 12px;
-      width: 1.6rem; height: 1.6rem; cursor: pointer; color: var(--lavender-soft);
-      animation: violetBulbGlow 1.8s infinite ease-in-out; z-index: 5;
-    }
-    .bulb-inline-icon svg { width: 100%; height: 100%; fill: currentColor; }
-    @keyframes violetBulbGlow {
-      0%, 100% { opacity: 0.75; }
-      50% { filter: drop-shadow(0 0 10px rgba(242, 231, 254, 0.95)); opacity: 1; }
-    }
-
-    .opt-btn {
-      width: 100%; display: flex; align-items: flex-start; gap: 0.6rem;
-      padding: 0.75rem 0.8rem; margin-bottom: 0.56rem; border-radius: 0.7rem;
-      border: 1.5px solid rgba(242, 231, 254, 0.28); background: rgba(136, 97, 159, 0.14);
-      color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-align: right;
-      font-family: inherit; line-height: 1.7; transition: 0.2s;
-    }
-    .opt-btn:hover { background: rgba(136, 97, 159, 0.32); border-color: var(--lavender-soft); }
-    .opt-letter {
-      flex: 0 0 auto; width: 1.55rem; height: 1.55rem; margin-top: 0.1rem; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(107, 55, 123, 0.65); border: 1px solid var(--lavender-soft);
-      color: #fff; font-size: 0.78rem; font-weight: 900;
-    }
-    .opt-text { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(16, 8, 20, 0.82);
-      backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center; z-index: 1000;
-      padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    .modal-card {
-      background: linear-gradient(135deg, rgba(107, 55, 123, 0.35), rgba(30, 17, 36, 0.98));
-      border: 1.5px solid var(--lavender-soft); border-radius: 1.1rem;
-      padding: 1.5rem 1.2rem; width: 100%; max-width: 22rem; text-align: center;
-    }
-    .modal-title { font-size: 1.05rem; font-weight: 900; color: #fff; margin-bottom: 0.4rem; }
-    .modal-desc { font-size: 0.82rem; font-weight: 600; color: rgba(249,249,243,0.88); line-height: 1.7; margin-bottom: 1.2rem; }
-    .modal-actions { display: flex; gap: 8px; }
-    .modal-btn { flex: 1; padding: 0.65rem; border-radius: 0.6rem; font-family: inherit; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-    .modal-btn.cancel { background: rgba(255,255,255,0.08); border: 1px solid var(--border-glass); color: var(--lavender-soft); }
-    .modal-btn.confirm { background: var(--purple-deep); border: 1px solid var(--lavender-soft); color: #fff; }
-
-    .result-box { margin-top: 0.875rem; padding: 1rem 0.75rem; border-radius: 0.625rem; text-align: center; }
-    .res-card { width: 100%; display: flex; flex-direction: column; gap: 0.85rem; text-align: center; transition: opacity 0.7s ease, transform 0.7s ease; }
-    .res-card.pending { opacity: 0; transform: translateY(14px); }
-    .res-title { margin: 0; font-size: 1.1rem; font-weight: 900; line-height: 1.7; color: #fff; }
-    .ticket {
-      position: relative; width: 100%; padding: 1.5rem 1.1rem 1.1rem; border-radius: 1.1rem;
-      background: #FFFFFF; color: #2B1B2C; border: 1.5px solid var(--purple-mid); text-align: center;
-    }
-    .code-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #2B1B2C; border-radius: 0.75rem; padding: 0.45rem 0.6rem; margin-top: 0.7rem;
-    }
-    .code-text { flex: 1; text-align: center; font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; color: #fff; user-select: all; }
-    .code-copy-icon-btn {
-      width: 2rem; height: 2rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.14); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .info-card { position: relative; border: 1.5px solid rgba(242,231,254,0.35); background: rgba(136,97,159,0.15); border-radius: 1rem; padding: 1.35rem 1rem 0.9rem; }
-    .info-tag { position: absolute; top: -0.8rem; right: 50%; transform: translateX(50%); background: var(--bg-dark); border: 1px solid var(--lavender-soft); color: var(--lavender-soft); border-radius: 999px; padding: 2px 12px; font-size: 0.74rem; font-weight: 800; }
-    .info-card p { margin: 0; font-size: 0.86rem; line-height: 1.85; color: #fff; white-space: pre-wrap; }
-
-    .rank-box {
-      background: rgba(136, 97, 159, 0.16); border: 1.5px solid rgba(242,231,254,0.3);
-      border-radius: 0.8rem; padding: 0.75rem 0.5rem; margin-bottom: 0.75rem;
-      display: flex; justify-content: space-around; align-items: center;
-    }
-    .rank-label { font-size: 0.72rem; color: var(--lavender-soft); font-weight: 700; }
-    .rank-number { font-size: 1.25rem; font-weight: 900; color: #fff; }
-    .poster-img { width: 100%; border-radius: 0.8rem; border: 1.5px solid var(--lavender-soft); margin-bottom: 0.6rem; }
-
     .toast {
-      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(20px);
-      background: #1A0F20; color: #fff; border: 1.5px solid var(--lavender-soft);
-      padding: 0.625rem 1rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 700;
-      z-index: 1100; opacity: 0; pointer-events: none; transition: 0.3s;
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%) translateY(20px);
+      background: #1A0F20;
+      color: #fff;
+      border: 1.5px solid var(--lavender-soft);
+      padding: 0.625rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
@@ -815,7 +775,7 @@
       <span></span><span></span><span></span>
     </button>
 
-    <div class="nav-brand-mini">
+    <div class="nav-brand-mini" onclick="navigatePage('homePage')">
       <img src="Logo22.png" alt="وحدة الإرشاد الأكاديمي">
       <span data-i18n="navBrand">وحدة الإرشاد الأكاديمي</span>
     </div>
@@ -828,18 +788,17 @@
   <aside class="side-drawer" id="sideDrawer">
     <div>
       <div class="drawer-header">
-        <strong style="color: var(--lavender-soft); font-size: 0.95rem;" data-i18n="menuTitle">أقسام الوحدة</strong>
+        <strong style="color: var(--lavender-soft); font-size: 0.95rem;" data-i18n="menuTitle">التنقل السريع</strong>
         <button type="button" class="drawer-close" onclick="toggleDrawer(false)">✕</button>
       </div>
       <nav class="drawer-links">
-        <a class="drawer-link" onclick="goPortalSection('homeSection')"><span data-i18n="navHome">الرئيسية</span></a>
-        <a class="drawer-link" onclick="goPortalSection('aboutSection')"><span data-i18n="navAbout">من نحن</span></a>
-        <a class="drawer-link highlight" onclick="goPortalSection('eventsSection')">
-          <span data-i18n="navEvents">فعالياتنا</span>
-          <span class="drawer-badge" data-i18n="badgeRiddle">لغز الربوع</span>
-        </a>
-        <a class="drawer-link" onclick="goPortalSection('joinSection')"><span data-i18n="navJoin">انضمي إلينا</span></a>
-        <a class="drawer-link" onclick="openMail(event)"><span data-i18n="navContact">تواصل معنا</span></a>
+        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage')"><span data-i18n="navHome">الرئيسية</span></a>
+        <a class="drawer-link" data-nav="aboutPage" onclick="navigatePage('aboutPage')"><span data-i18n="navAbout">من نحن</span></a>
+        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'eventsSection')"><span data-i18n="navEvents">فعالياتنا</span></a>
+        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'workshopsSection')"><span data-i18n="navWorkshops">ورشنا</span></a>
+        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'madarSection')"><span data-i18n="navMadar">مجلتنا الأسبوعية مدار</span></a>
+        <a class="drawer-link" data-nav="homePage" onclick="navigatePage('homePage', 'programsSection')"><span data-i18n="navPrograms">برامجنا وأنشطتنا</span></a>
+        <a class="drawer-link" data-nav="joinPage" onclick="navigatePage('joinPage')"><span data-i18n="navJoin">انضمي إلينا</span></a>
       </nav>
     </div>
 
@@ -849,30 +808,28 @@
   </aside>
 
   <!-- =========================================================
-       1. بوابة النادي الرئيسية (Portal View)
+       1. الصفحة الرئيسية (Home Page) — خفيفة وكاردات متتالية
        ========================================================= -->
-  <main id="portalView">
+  <main id="homePage">
 
-    <!-- الواجهة الرئيسية -->
-    <section class="hero container" id="homeSection">
+    <!-- الواجهة الرئيسية: لوقو + شعار إرشاد + نبذة لا تتعدى سطرين + انضمي إلينا -->
+    <section class="hero container">
       <div class="hero-pill">
         <span>⚖️</span>
-        <span data-i18n="heroBadge">14 عاماً في الإرشاد القانوني • أول مصدر داعم للطالبات</span>
+        <span data-i18n="heroBadge">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
       </div>
 
-      <div class="hero-logo-box">
-        <img src="Logo22.png" alt="شعار وحدة الإرشاد الأكاديمي" class="hero-logo">
-      </div>
+      <img src="Logo22.png" alt="شعار وحدة الإرشاد الأكاديمي" class="hero-logo">
 
       <h1 class="hero-slogan" data-i18n="heroSlogan">إرشاد يُمكّن وأثر يُلهم</h1>
 
-      <p class="hero-subtitle" id="heroSubtitleEl">
-        أول مصدر إرشادي وأكاديمي احتضن طالبات كلية الحقوق والعلوم السياسية منذ <strong class="num-hl">2012</strong>م، وأقدم بيت خبرة امتد أثره وعطاؤه <strong class="num-hl">14</strong> عاماً في مجال الإرشاد القانوني ليصنع تجربة جامعية واعية ومتميزة.
+      <p class="hero-brief" data-i18n="heroBrief">
+        أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني منذ 2012م. للمزيد من التفاصيل زوري صفحة من نحن.
       </p>
 
       <div class="hero-actions">
-        <a href="#joinSection" class="cta-primary" data-i18n="btnJoinHero">✨ انضمي إلينا</a>
-        <button type="button" class="cta-secondary" onclick="openRiddleGame()" data-i18n="btnRiddleHero">🕵️‍♀️ لغز الربوع</button>
+        <button type="button" class="cta-primary" onclick="navigatePage('joinPage')" data-i18n="btnJoin">✨ انضمي إلينا</button>
+        <button type="button" class="cta-secondary" onclick="navigatePage('aboutPage')" data-i18n="btnMoreAbout">من نحن — مزيد من التفاصيل</button>
       </div>
 
       <div class="stats-strip">
@@ -891,249 +848,297 @@
       </div>
     </section>
 
-    <!-- قسم من نحن -->
-    <section class="section container" id="aboutSection">
-      <div class="section-head">
-        <span class="section-tag" data-i18n="aboutTag">هويتنا وريادتنا</span>
-        <h2 class="section-title" data-i18n="aboutTitle">من نحن</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-card featured">
-          <div class="about-top-row">
-            <div class="about-icon">🏛️</div>
-            <span class="years-pill" data-i18n="yearsPill">14 عاماً من الخبرة</span>
-          </div>
-          <h3 data-i18n="aboutOriginTitle">أول مرجع وأقدم خبرة منذ 2012م</h3>
-          <p data-i18n="aboutOriginText">
-            نحن حلقة الوصل الأولى بين الطالبة والبيئة الأكاديمية في كلية الحقوق والعلوم السياسية؛ امتد عطاؤنا 14 عاماً في مجال الإرشاد القانوني لنكون المرجع الأقدم والأكثر رسوخاً في دعم الطالبة.
-          </p>
-        </div>
-
-        <div class="about-card">
-          <div class="about-top-row">
-            <div class="about-icon">🔭</div>
-          </div>
-          <h3 data-i18n="visionTitle">رؤيتنا</h3>
-          <p data-i18n="visionText">
-            أن نكون المرجع الأول والأكثر موثوقية في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً وتميزاً.
-          </p>
-        </div>
-
-        <div class="about-card">
-          <div class="about-top-row">
-            <div class="about-icon">🎯</div>
-          </div>
-          <h3 data-i18n="missionTitle">رسالتنا</h3>
-          <p data-i18n="missionText">
-            تقديم إرشاد أكاديمي احترافي يُسهم في تطوير تجربة الطالبة داخل الكلية، ويربط التأصيل المعرفي بالتطبيق العملي وسوق العمل.
-          </p>
-        </div>
-
-        <div class="about-card">
-          <div class="about-top-row">
-            <div class="about-icon">⚖️</div>
-          </div>
-          <h3 data-i18n="roleTitle">ماذا نقدم لكِ؟</h3>
-          <p data-i18n="roleText">
-            توضيح الأنظمة واللوائح الأكاديمية، المساندة في اختيار المسار والتخصص، وتقديم مبادرات وورش نوعية تصقل مهاراتكِ وتدعم تفوقكِ.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم فعالياتنا -->
+    <!-- فعالياتنا (ومن ضمنها لغز الربوع التفاعلي + الفعاليات السابقة والقادمة) -->
     <section class="section container" id="eventsSection">
       <div class="section-head">
-        <span class="section-tag" data-i18n="eventsTag">برامجنا ومبادراتنا</span>
-        <h2 class="section-title" data-i18n="eventsTitle">فعالياتنا</h2>
-      </div>
-
-      <div class="events-grid">
-        <!-- فعالية لغز الربوع التفاعلية -->
-        <div class="event-card riddle-highlight">
-          <div>
-            <div class="event-top">
-              <span class="event-status" data-i18n="statusLive">● متاحة أسبوعياً كل أربعاء</span>
-              <span style="font-size: 1.35rem;">🕵️‍♀️</span>
-            </div>
-            <h3 data-i18n="evRiddleTitle">لغز الربوع</h3>
-            <p data-i18n="evRiddleDesc">
-              قضية قانونية واستقصائية أسبوعية تحاكي الواقع العملي؛ اختبري ذكاءكِ القانوني، نافسي على الصدارة، واحصلي على هديتكِ الفورية!
-            </p>
-          </div>
-          <button type="button" class="btn" onclick="openRiddleGame()" data-i18n="btnPlayRiddle">🔍 ابدئي اللغز الآن</button>
-        </div>
-
-        <!-- بقية المبادرات النوعية للوحدة -->
-        <div class="event-card">
-          <div>
-            <div class="event-top">
-              <span class="event-status archive" data-i18n="statusProgram">مبادرة نوعية</span>
-              <span style="font-size: 1.25rem;">📜</span>
-            </div>
-            <h3 data-i18n="evTaqneenTitle">مسابقة تقنين</h3>
-            <p data-i18n="evTaqneenDesc">
-              مسابقة قانونية تنافسية لتطوير مهارات طالبات الكلية في صياغة العقود القانونية باحترافية وإتقان.
-            </p>
-          </div>
-        </div>
-
-        <div class="event-card">
-          <div>
-            <div class="event-top">
-              <span class="event-status archive" data-i18n="statusForum">ملتقى أكاديمي</span>
-              <span style="font-size: 1.25rem;">🎙️</span>
-            </div>
-            <h3 data-i18n="evTamakkunTitle">ملتقى تمكّن</h3>
-            <p data-i18n="evTamakkunDesc">
-              ملتقى يجمع نخبة من الأكاديميات والمستشارات القانونيات لمناقشة القضايا القانونية والسياسية المعاصرة.
-            </p>
-          </div>
-        </div>
-
-        <div class="event-card">
-          <div>
-            <div class="event-top">
-              <span class="event-status archive" data-i18n="statusTrack">تمكين وتأهيل</span>
-              <span style="font-size: 1.25rem;">🚀</span>
-            </div>
-            <h3 data-i18n="evSayrRafdTitle">مبادرة سير وبرنامج رفد</h3>
-            <p data-i18n="evSayrRafdDesc">
-              ورش عمل تطبيقية للتهيئة لسوق العمل (سير) وجلسات شرح مبسطة للمقررات الدراسية تقدمها طالبات متميزات (رفد).
-            </p>
-          </div>
+        <div class="section-title-group">
+          <span class="section-tag" data-i18n="tagEvents">الفعاليات</span>
+          <h2 class="section-title" data-i18n="titleEvents">فعالياتنا</h2>
         </div>
       </div>
+      <div class="cards-grid" id="eventsGrid"></div>
     </section>
 
-    <!-- قسم انضمي إلينا -->
-    <section class="section container" id="joinSection">
-      <div class="join-banner">
-        <span class="section-tag" data-i18n="joinTag">كوني جزءاً من الأثر</span>
-        <h2 data-i18n="joinTitle">انضمي إلى فريق وحدة الإرشاد الأكاديمي</h2>
-        <p data-i18n="joinDesc">
-          هل لديكِ شغف بالعطاء، التنظيم، التصميم، الإعلام، أو التطوير الأكاديمي؟ شاركينا صناعة الأثر في أقدم وحدة إرشادية بالكلية بخبرة تمتد 14 عاماً.
-        </p>
-        <button type="button" class="cta-primary" onclick="openJoinMail(event)" data-i18n="btnJoinNow">📩 قدّمي طلب الانضمام الآن</button>
+    <!-- ورشنا -->
+    <section class="section container" id="workshopsSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-tag" data-i18n="tagWorkshops">التأهيل والتدريب</span>
+          <h2 class="section-title" data-i18n="titleWorkshops">ورشنا</h2>
+        </div>
       </div>
+      <div class="cards-grid" id="workshopsGrid"></div>
+    </section>
+
+    <!-- مجلتنا الأسبوعية مدار -->
+    <section class="section container" id="madarSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-tag" data-i18n="tagMadar">إصدار أسبوعي</span>
+          <h2 class="section-title" data-i18n="titleMadar">مجلتنا الأسبوعية مدار</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="madarGrid"></div>
+    </section>
+
+    <!-- برامجنا وأنشطتنا -->
+    <section class="section container" id="programsSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-tag" data-i18n="tagPrograms">مبادرات وأنشطة</span>
+          <h2 class="section-title" data-i18n="titlePrograms">برامجنا وأنشطتنا</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="programsGrid"></div>
     </section>
 
   </main>
 
   <!-- =========================================================
-       2. واجهة فعالية لغز الربوع (تفتح عند الضغط عليها)
+       2. صفحة من نحن الكاملة (About Page)
        ========================================================= -->
-  <section id="riddleGameView" class="riddle-view container hidden">
-    <div class="back-portal-bar">
-      <button type="button" class="back-portal-btn" onclick="closeRiddleGame()">→ العودة لصفحة الوحدة</button>
-      <span style="font-size: 0.78rem; color: var(--lavender-soft); font-weight: 800;">فعالية لغز الربوع</span>
+  <section id="aboutPage" class="section container hidden">
+    <div class="back-bar" style="width: 100%;">
+      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
+      <span style="color: var(--lavender-soft); font-weight: 800; font-size: 0.85rem;">من نحن</span>
     </div>
 
-    <div class="modal-overlay" id="hintModal" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div class="modal-title" id="hintModalTitle">تنبيه قانوني استقصائي</div>
-        <div class="modal-desc" id="hintModalDesc">
-          هل أنتِ متأكدة من رغبتكِ في طلب التلميح؟<br>
-          <span style="color: var(--lavender-soft); font-size: 0.76rem; display: block; margin-top: 4px;">* تنبيه: استخدام التلميح سيجعل احتساب الإجابة الصحيحة (0.5 نقطة) فقط.</span>
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-tag">منذ 2012م • 14 عاماً من العطاء</span>
+        <h2 class="section-title">وحدة الإرشاد الأكاديمي</h2>
+      </div>
+    </div>
+
+    <!-- الرؤية والرسالة والأهداف والريادة -->
+    <div class="cards-grid" style="margin-bottom: 1.5rem;">
+      <div class="item-card featured-card">
+        <div>
+          <span class="status-badge status-info">14 عاماً من الخبرة</span>
+          <h3>الريادة والتأسيس منذ 2012م</h3>
+          <p>أول مصدر كان يساعد الطالبة وأقدم خبرة امتدت 14 عاماً في مجال الإرشاد القانوني والأكاديمي في كلية الحقوق والعلوم السياسية، لتكون حلقة الوصل الموثوقة لدعم الطالبات[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span).</p>
         </div>
-        <div class="modal-actions" id="hintModalActions">
-          <button type="button" class="modal-btn cancel" onclick="closeHintModal()">إلغاء</button>
-          <button type="button" class="modal-btn confirm" onclick="confirmShowHintInModal()">موافق، أظهر التلميح</button>
+      </div>
+
+      <div class="item-card">
+        <div>
+          <span class="status-badge status-info">رؤيتنا</span>
+          <h3>مرجع موثوق</h3>
+          <p>أن تكون وحدة الإرشاد الأكاديمي مرجعاً موثوقاً في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span).</p>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div>
+          <span class="status-badge status-info">رسالتنا</span>
+          <h3>ربط المعرفة بالتطبيق</h3>
+          <p>تقديم إرشاد أكاديمي احترافي يسهم في تطوير تجربة الطالبة داخل الكلية، ويربط المعرفة بالتطبيق[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span).</p>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div>
+          <span class="status-badge status-info">أهدافنا</span>
+          <h3>تمكين ووعي أكاديمي</h3>
+          <p>توضيح الأنظمة والإجراءات الأكاديمية، التوجيه في الخطة والمسار، تنظيم اللقاءات والورش الإرشادية، وتعزيز مهارات التنظيم واتخاذ القرار[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).</p>
         </div>
       </div>
     </div>
 
-    <div class="app-wrapper">
-      <div class="card" id="userInfoStep">
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <div class="club-logo-container">
-          <img src="Logo22.png" alt="وحدة الإرشاد الأكاديمي" class="real-logo">
+    <!-- الهيكلة القيادية والمشرف الأكاديمي واللجان -->
+    <div class="org-box">
+      <h3>الهيكلة القيادية والمشرف الأكاديمي (الفصل الدراسي الأول 1448هـ)</h3>
+      <div class="lead-grid" style="margin-bottom: 1rem;">
+        <div class="lead-chip">
+          <div class="lead-role">المشرف الأكاديمي</div>
+          <div class="lead-name">د. ود الخاطر</div>
         </div>
-        <div class="divider"></div>
-        <h1 class="main-title">لغز الربوع 🕵️‍♀️</h1>
-        <p class="sub">شاركي معنا حل لغز اليوم واحصلي على هديتك</p>
+        <div class="lead-chip">
+          <div class="lead-role">رئيسة وحدة الإرشاد الأكاديمي</div>
+          <div class="lead-name">مضاوي سعود الروقي</div>
+        </div>
+        <div class="lead-chip">
+          <div class="lead-role">نائبة رئيسة وحدة الإرشاد الأكاديمي</div>
+          <div class="lead-name">ساره عبداللطيف بن فارس</div>
+        </div>
+        <div class="lead-chip">
+          <div class="lead-role">نائبة رئيسة وحدة الإرشاد الأكاديمي</div>
+          <div class="lead-name">عهد محمد آل رشيد</div>
+        </div>
+        <div class="lead-chip">
+          <div class="lead-role">مستشارة وحدة الإرشاد الأكاديمي</div>
+          <div class="lead-name">داليا البلالي</div>
+        </div>
+      </div>
 
-        <div id="closedMsg" class="hidden" style="text-align: center; color: #fca5a5; padding: 0.75rem 0;">
-          <h3 id="closedTitleDisplay" style="font-weight: 900; font-size: 1rem; margin: 0 0 4px;">الفعالية مغلقة حالياً 🌸</h3>
-          <p id="closedTextDisplay" style="font-size: 0.78rem; margin: 0; opacity: 0.9;">انتظرونا الأربعاء القادم لفتح قضية جديدة!</p>
+      <div class="committee-grid" id="orgCommitteesGrid"></div>
+    </div>
+
+    <!-- التميز الشهري: القادة المتميزون والأعضاء المتميزون واللجنة المتميزة -->
+    <div class="org-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.9rem;">
+        <h3 style="margin:0;">التميز الشهري — القادة والأعضاء واللجنة المتميزة</h3>
+        <span class="status-badge status-info" id="honorMonthLabel">سجل التميز الشهري</span>
+      </div>
+
+      <div class="cards-grid" id="honorCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. صفحة / قسم انضمي إلينا (Join Us Page — ضبابي حتى 1 يناير)
+       ========================================================= -->
+  <section id="joinPage" class="section container hidden">
+    <div class="back-bar" style="width: 100%;">
+      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
+      <button type="button" class="more-link-btn" onclick="copyJoinLink()">🔗 نسخ رابط التسجيل</button>
+    </div>
+
+    <div class="blur-wrapper">
+      <div class="blur-notice-overlay" id="joinBlurOverlay">
+        <div class="blur-notice-box">
+          <div style="font-size: 1.6rem; margin-bottom: 0.4rem;">⏳</div>
+          <h3 style="margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 900; color: #fff;">
+            فتح تسجيل العضوية لدينا لم يحن وقته سيكون التسجيل متاح في تاريخ 1 يناير باذن الله
+          </h3>
+          <p style="margin: 0; font-size: 0.8rem; color: var(--lavender-soft); line-height: 1.7;">
+            رابط التسجيل جاهز للنشر وسيربط مباشرة بجدول قوقل شيت فور فتح التسجيل.
+          </p>
+        </div>
+      </div>
+
+      <div class="blur-content org-box" style="margin: 0;">
+        <h3>نموذج طلب الانضمام لوحدة الإرشاد الأكاديمي</h3>
+        <form id="joinForm" onsubmit="submitJoinForm(event)">
+          <div class="field">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" id="joinName" required placeholder="أدخلي اسمك الكامل">
+          </div>
+          <div class="field">
+            <label>البريد الإلكتروني:</label>
+            <input type="email" id="joinEmail" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label>رقم الجوال:</label>
+            <input type="tel" id="joinPhone" required placeholder="05xxxxxxxx">
+          </div>
+          <div class="field">
+            <label>اللجنة المرغوب الانتساب لها (الخيار الأول):</label>
+            <select id="joinCommittee1" required onchange="validateSecondCommittee()">
+              <option value="">اختاري اللجنة الأولى</option>
+              <option value="لجنة الموارد البشرية">لجنة الموارد البشرية</option>
+              <option value="لجنة الجودة والتطوير">لجنة الجودة والتطوير</option>
+              <option value="اللجنة الإعلامية">اللجنة الإعلامية</option>
+              <option value="لجنة إدارة المحتوى والتصميم">لجنة إدارة المحتوى والتصميم</option>
+              <option value="لجنة العلاقات العامة والدعم اللوجستي">لجنة العلاقات العامة والدعم اللوجستي</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>الخيار الثاني (لجنة ثانية — يشترط أن تختلف عن الأولى):</label>
+            <select id="joinCommittee2" required>
+              <option value="">اختاري اللجنة الثانية</option>
+              <option value="لجنة الموارد البشرية">لجنة الموارد البشرية</option>
+              <option value="لجنة الجودة والتطوير">لجنة الجودة والتطوير</option>
+              <option value="اللجنة الإعلامية">اللجنة الإعلامية</option>
+              <option value="لجنة إدارة المحتوى والتصميم">لجنة إدارة المحتوى والتصميم</option>
+              <option value="لجنة العلاقات العامة والدعم اللوجستي">لجنة العلاقات العامة والدعم اللوجستي</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">إرسال طلب العضوية</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. واجهة فعالية لغز الربوع التفاعلية
+       ========================================================= -->
+  <section id="riddleGameView" class="riddle-view container hidden">
+    <div class="back-bar">
+      <button type="button" class="back-btn" onclick="navigatePage('homePage', 'eventsSection')">→ العودة لفعالياتنا</button>
+      <span style="font-size: 0.78rem; color: var(--lavender-soft); font-weight: 800;">فعالية لغز الربوع</span>
+    </div>
+
+    <div class="app-wrapper">
+      <div class="riddle-card" id="userInfoStep">
+        <div style="text-align:center;">
+          <img src="Logo22.png" alt="شعار الوحدة" style="width:7.5rem; filter:brightness(0) invert(1); margin:0 auto 0.5rem; display:block;">
+          <h2 style="margin:0 0 0.25rem; font-size:1.35rem; font-weight:900;">لغز الربوع 🕵️‍♀️</h2>
+          <p style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8);">شاركي معنا حل لغز اليوم واحصلي على هديتك</p>
+        </div>
+
+        <div id="closedMsg" class="hidden" style="text-align:center; color:#fca5a5; padding:0.75rem 0;">
+          <h3 id="closedTitleDisplay" style="font-weight:900; font-size:1rem; margin:0 0 4px;">الفعالية مغلقة حالياً 🌸</h3>
+          <p id="closedTextDisplay" style="font-size:0.78rem; margin:0;">انتظرونا الأربعاء القادم لفتح قضية جديدة!</p>
         </div>
 
         <div id="formFields">
           <div class="field">
             <label>الاسم الثلاثي:</label>
-            <input type="text" id="userName" placeholder="أدخلي اسمك الكامل" autocomplete="name">
+            <input type="text" id="userName" placeholder="أدخلي اسمك الكامل">
           </div>
           <div class="field">
             <label>رقم الجوال:</label>
-            <input type="tel" id="userPhone" placeholder="05xxxxxxxx" inputmode="numeric" maxlength="10" autocomplete="tel">
+            <input type="tel" id="userPhone" placeholder="05xxxxxxxx" inputmode="numeric" maxlength="10">
           </div>
-          <div class="form-error" id="formError"></div>
-          <button class="btn" onclick="startQuiz()">🔍 فتح ملف القضية</button>
+          <div id="formError" style="color:#fca5a5; font-size:0.76rem; text-align:center; min-height:1rem; margin-bottom:4px;"></div>
+          <button type="button" class="btn" onclick="startQuiz()">🔍 فتح ملف القضية</button>
         </div>
       </div>
 
-      <div class="card hidden" id="quizStep">
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <div class="status-bar" id="statusBar"><i></i> <span>قيد التحقيق</span></div>
-
-        <div id="caseBody">
-          <div class="magnifier-lens" id="lens" data-label="الوقائع">
-            <div class="question-zoom" id="qText"></div>
-          </div>
-
-          <div class="question-box hidden" id="questionBox">
-            <span class="q-tag">السؤال</span>
-            <div class="q-body" id="qQuestion"></div>
-            <div class="bulb-inline-icon hidden" id="bulbHintBtn" title="تلميح القضية" onclick="openHintModal()">
-              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1m4-13.91V6h-2v1.09A5.002 5.002 0 0 0 7 12c0 1.66.83 3.12 2.1 4h5.8A4.99 4.99 0 0 0 17 12a5.002 5.002 0 0 0-4-4.91z"/></svg>
-            </div>
-          </div>
-
-          <div id="options" style="margin-top: 0.6rem;"></div>
-        </div>
-
-        <div id="result" class="result-box hidden"></div>
-        <button id="nextStepBtn" class="btn btn-violet hidden" style="margin-top: 0.75rem;" onclick="proceedAfterAnswer()">التالي ➡️</button>
-      </div>
-
-      <div class="card hidden" id="leaderboardStep" style="text-align: center;">
-        <h2 style="font-size: 1.02rem; font-weight: 800; margin-bottom: 0.75rem;">نافسي على المراكز الثلاثة الأولى.. الهدية أكبر بكثيرررر 😉🔥</h2>
-        <div class="rank-box">
-          <div>
-            <div class="rank-label">نقاطك الحالية:</div>
-            <div class="rank-number" id="userPointsText">...</div>
-          </div>
-          <div>
-            <div class="rank-label">ترتيبك في الصدارة:</div>
-            <div class="rank-number" id="userRankText">...</div>
-          </div>
-        </div>
-        <button class="btn btn-violet" onclick="navigateToStep('posterStep')">📸 عرض بوستر التحدي والإنجاز</button>
-      </div>
-
-      <div class="card hidden" id="posterStep" style="text-align: center;">
-        <img src="IMG_2042.png" alt="بوستر لغز الربوع" class="poster-img">
-        <div id="posterUserName" style="font-weight: 800; font-size: 0.85rem; margin-bottom: 0.6rem;">المحققة: </div>
-        <button class="btn btn-violet" onclick="sharePosterFile()">🔗 مشاركة أو حفظ البوستر</button>
-        <button class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border-glass); margin-top: 6px;" onclick="closeRiddleGame()">↩️ العودة لصفحة الوحدة</button>
+      <div class="riddle-card hidden" id="quizStep">
+        <div class="magnifier-lens" id="qText"></div>
+        <div id="options"></div>
+        <div id="result" style="margin-top:0.8rem; text-align:center;"></div>
       </div>
     </div>
   </section>
 
-  <!-- التذييل الرسمي -->
+  <!-- =========================================================
+       5. نافذة التسجيل المباشر للفعاليات والورش والبرامج (بدون فورم)
+       ========================================================= -->
+  <div class="modal-overlay" id="regModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close-x" onclick="closeRegModal()">✕</button>
+      <span class="status-badge status-open" id="regModalBadge">متاحة للتسجيل</span>
+      <h3 id="regModalTitle" style="margin:0.55rem 0 0.25rem; font-size:1.15rem; font-weight:900;">التسجيل في الفعالية</h3>
+      <p id="regModalDesc" style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8); line-height:1.65;"></p>
+
+      <form id="eventRegForm" onsubmit="submitEventRegistration(event)">
+        <div class="field">
+          <label>الاسم الكامل:</label>
+          <input type="text" id="regName" required placeholder="أدخلي اسمك الكامل">
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني:</label>
+          <input type="email" id="regEmail" required placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label>رقم الجوال:</label>
+          <input type="tel" id="regPhone" required placeholder="05xxxxxxxx">
+        </div>
+        <div class="field">
+          <label>هل أنتِ منتسبة للنادي / الوحدة؟</label>
+          <select id="regMember" required>
+            <option value="">اختاري</option>
+            <option value="نعم (منتسبة)">نعم (منتسبة)</option>
+            <option value="لا (غير منتسبة)">لا (غير منتسبة)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">تأكيد التسجيل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- التذييل -->
   <footer class="footer container">
     <div class="social-row">
       <a class="social-pill" href="https://x.com/AcademicADV" target="_blank" rel="noopener">X @AcademicADV</a>
       <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">in @AcademicADV</a>
       <a class="social-pill" href="https://www.tiktok.com/@academicadv" target="_blank" rel="noopener">TikTok @academicadv</a>
     </div>
-
     <div class="signature">
       &copy; 2026 <span data-i18n="footerOrg">وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية</span>
-      <div>
-        <button type="button" class="contact-btn" onclick="openMail(event)" data-i18n="btnContact">✉️ للتواصل والاقتراحات</button>
-      </div>
       <div class="credit" dir="ltr">Designed &amp; Developed by Nouf Alawad</div>
     </div>
   </footer>
@@ -1142,133 +1147,92 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
   const MAIL_TO = "Academicadv7@gmail.com";
   const MAIL_CC = "Noufalawad20@gmail.com";
-  const OPT_LETTERS = ['أ', 'ب', 'ج', 'د'];
-  const CONFETTI_MS = 2200;
 
-  const I18N = {
-    ar: {
-      navBrand: "وحدة الإرشاد الأكاديمي",
-      menuTitle: "أقسام الوحدة",
-      navHome: "الرئيسية",
-      navAbout: "من نحن",
-      navEvents: "فعالياتنا",
-      badgeRiddle: "لغز الربوع",
-      navJoin: "انضمي إلينا",
-      navContact: "تواصل معنا",
-      drawerFooter: "كلية الحقوق والعلوم السياسية — جامعة الملك سعود",
-      heroBadge: "14 عاماً في الإرشاد القانوني • أول مصدر داعم للطالبات",
-      heroSlogan: "إرشاد يُمكّن وأثر يُلهم",
-      heroSubtitleHTML: 'أول مصدر إرشادي وأكاديمي احتضن طالبات كلية الحقوق والعلوم السياسية منذ <strong class="num-hl">2012</strong>م، وأقدم بيت خبرة امتد أثره وعطاؤه <strong class="num-hl">14</strong> عاماً في مجال الإرشاد القانوني ليصنع تجربة جامعية واعية ومتميزة.',
-      btnJoinHero: "✨ انضمي إلينا",
-      btnRiddleHero: "🕵️‍♀️ لغز الربوع",
-      statYears: "عاماً في الإرشاد القانوني",
-      statBeneficiaries: "طالبة مستفيدة",
-      statCommittees: "لجان متخصصة",
-      aboutTag: "هويتنا وريادتنا",
-      aboutTitle: "من نحن",
-      yearsPill: "14 عاماً من الخبرة",
-      aboutOriginTitle: "أول مرجع وأقدم خبرة منذ 2012م",
-      aboutOriginText: "نحن حلقة الوصل الأولى بين الطالبة والبيئة الأكاديمية في كلية الحقوق والعلوم السياسية؛ امتد عطاؤنا 14 عاماً في مجال الإرشاد القانوني لنكون المرجع الأقدم والأكثر رسوخاً في دعم الطالبة.",
-      visionTitle: "رؤيتنا",
-      visionText: "أن نكون المرجع الأول والأكثر موثوقية في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً وتميزاً.",
-      missionTitle: "رسالتنا",
-      missionText: "تقديم إرشاد أكاديمي احترافي يُسهم في تطوير تجربة الطالبة داخل الكلية، ويربط التأصيل المعرفي بالتطبيق العملي وسوق العمل.",
-      roleTitle: "ماذا نقدم لكِ؟",
-      roleText: "توضيح الأنظمة واللوائح الأكاديمية، المساندة في اختيار المسار والتخصص، وتقديم مبادرات وورش نوعية تصقل مهاراتكِ وتدعم تفوقكِ.",
-      eventsTag: "برامجنا ومبادراتنا",
-      eventsTitle: "فعالياتنا",
-      statusLive: "● متاحة أسبوعياً كل أربعاء",
-      evRiddleTitle: "لغز الربوع",
-      evRiddleDesc: "قضية قانونية واستقصائية أسبوعية تحاكي الواقع العملي؛ اختبري ذكاءكِ القانوني، نافسي على الصدارة، واحصلي على هديتكِ الفورية!",
-      btnPlayRiddle: "🔍 ابدئي اللغز الآن",
-      statusProgram: "مبادرة نوعية",
-      evTaqneenTitle: "مسابقة تقنين",
-      evTaqneenDesc: "مسابقة قانونية تنافسية لتطوير مهارات طالبات الكلية في صياغة العقود القانونية باحترافية وإتقان.",
-      statusForum: "ملتقى أكاديمي",
-      evTamakkunTitle: "ملتقى تمكّن",
-      evTamakkunDesc: "ملتقى يجمع نخبة من الأكاديميات والمستشارات القانونيات لمناقشة القضايا القانونية والسياسية المعاصرة.",
-      statusTrack: "تمكين وتأهيل",
-      evSayrRafdTitle: "مبادرة سير وبرنامج رفد",
-      evSayrRafdDesc: "ورش عمل تطبيقية للتهيئة لسوق العمل (سير) وجلسات شرح مبسطة للمقررات الدراسية تقدمها طالبات متميزات (رفد).",
-      joinTag: "كوني جزءاً من الأثر",
-      joinTitle: "انضمي إلى فريق وحدة الإرشاد الأكاديمي",
-      joinDesc: "هل لديكِ شغف بالعطاء، التنظيم، التصميم، الإعلام، أو التطوير الأكاديمي؟ شاركينا صناعة الأثر في أقدم وحدة إرشادية بالكلية بخبرة تمتد 14 عاماً.",
-      btnJoinNow: "📩 قدّمي طلب الانضمام الآن",
-      footerOrg: "وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية",
-      btnContact: "✉️ للتواصل والاقتراحات"
+  // يُحدَّث هذا الرابط لاحقاً عند تزويدي برابط قوقل شيت الخاص بتسجيل العضوية
+  let MEMBERSHIP_SHEET_URL = "";
+
+  /* ========== بيانات الهيكلة والتميز (من الصور المرفقة) ========== */
+  const ORG_COMMITTEES = [
+    {
+      name: "لجنة الموارد البشرية",
+      lead: "قائدة: نورة سليمان القحطاني • نائبة: ريانه هزاع العنزي",
+      members: ["وجدان صالح الصويلح", "رسيل سامي الهويدي", "غادة أحمد اللحيدان", "جود محمد آل فهيد", "جنا عبدالعزيز آل بشر", "بشرى عبدالعزيز الثنيان", "أريام فهيد", "ليان منصور المطيري", "أروى حسين القحطاني", "ريوف عبدالله العتيبي", "ريماس خالد التميمي", "ساره خالد الخرفي"]
     },
-    en: {
-      navBrand: "Academic Advising Unit",
-      menuTitle: "Unit Sections",
-      navHome: "Home",
-      navAbout: "About Us",
-      navEvents: "Our Events",
-      badgeRiddle: "Wednesday Riddle",
-      navJoin: "Join Us",
-      navContact: "Contact Us",
-      drawerFooter: "College of Law and Political Science — King Saud University",
-      heroBadge: "14 Years in Legal Advising • First Supporting Reference",
-      heroSlogan: "Guidance That Empowers, Impact That Inspires",
-      heroSubtitleHTML: 'The very first academic and legal advising source supporting female students of the College of Law and Political Science since <strong class="num-hl">2012</strong>—bringing <strong class="num-hl">14</strong> years of legal advising expertise to shape a confident academic journey.',
-      btnJoinHero: "✨ Join Us",
-      btnRiddleHero: "🕵️‍♀️ Wednesday Riddle",
-      statYears: "Years in Legal Advising",
-      statBeneficiaries: "Student Beneficiaries",
-      statCommittees: "Specialized Committees",
-      aboutTag: "Our Identity & Legacy",
-      aboutTitle: "About Us",
-      yearsPill: "14 Years of Expertise",
-      aboutOriginTitle: "First Reference & Oldest Expertise Since 2012",
-      aboutOriginText: "We are the primary bridge between students and the academic environment at the College of Law and Political Science, with 14 years of legal advising experience empowering students at every step.",
-      visionTitle: "Our Vision",
-      visionText: "To be the premier and most trusted reference in supporting students and building a more conscious, organized, and distinguished university journey.",
-      missionTitle: "Our Mission",
-      missionText: "Delivering professional academic advising that elevates the student experience and bridges theoretical knowledge with practical application.",
-      roleTitle: "What We Offer",
-      roleText: "Clarifying academic regulations, assisting in track selection, and launching impactful initiatives and workshops that sharpen your skills.",
-      eventsTag: "Programs & Initiatives",
-      eventsTitle: "Our Events",
-      statusLive: "● Live Every Wednesday",
-      evRiddleTitle: "Wednesday Riddle",
-      evRiddleDesc: "A weekly investigative legal case simulating real-world practice. Test your legal acumen, climb the leaderboard, and win instant rewards!",
-      btnPlayRiddle: "🔍 Start the Riddle",
-      statusProgram: "Signature Competition",
-      evTaqneenTitle: "Taqneen Competition",
-      evTaqneenDesc: "A competitive legal drafting challenge designed to elevate students' mastery in drafting precise legal contracts.",
-      statusForum: "Academic Forum",
-      evTamakkunTitle: "Tamakkun Forum",
-      evTamakkunDesc: "An academic forum bringing together distinguished scholars and legal consultants to discuss contemporary legal and political issues.",
-      statusTrack: "Career & Peer Support",
-      evSayrRafdTitle: "Sayr & Rafd Initiatives",
-      evSayrRafdDesc: "Practical career-readiness workshops (Sayr) alongside peer-led simplified academic course reviews (Rafd).",
-      joinTag: "Be Part of the Impact",
-      joinTitle: "Join the Academic Advising Unit Team",
-      joinDesc: "Passionate about student empowerment, organization, design, media, or quality development? Join the oldest advising unit in the college with 14 years of impact.",
-      btnJoinNow: "📩 Apply to Join Now",
-      footerOrg: "Academic Advising Unit — College of Law and Political Science",
-      btnContact: "✉️ Contact & Suggestions"
+    {
+      name: "اللجنة الإعلامية",
+      lead: "قائدة: منى محمد الصعب • نائبة: هنادي عوض الله الحربي",
+      members: ["حصه محمد العجمي", "غزيرة خالد الحافي", "غلا فهد الداود", "غلا بدر ابودجين", "هنادي محمد ثابت", "مضاوي القحطاني", "بشرى عبدالله الغامدي", "ريم دعيج العتيبي", "نسرين حوفان الشمراني", "جمانه حسن المكرمي", "لميس القحطاني", "غدير العويس"]
+    },
+    {
+      name: "لجنة الجودة والتطوير",
+      lead: "قائدة: عائشه عبدالعزيز السويد • نائبة: فاطمة محمد سفياني",
+      members: ["وعد سليمان العبد اللطيف", "شهد جبريل القريشي", "رهام زهير القرني", "ليان سالم الحربي", "نوف عبدالله آل عواض", "سديم عبدالله العتيبي", "لانا عبد المجيد الشدي", "الجوهره فهد الجنوبي", "الاء نايف العتيبي", "لجين بندر البليهي", "هيا عبدالله العتيبي"]
+    },
+    {
+      name: "لجنة إدارة المحتوى والتصميم",
+      lead: "قائدة: لينا مطلق المطيري • نائبة: يارا مشرف الرشيد",
+      members: ["جنى عبدالله القويزاني", "شذى عيد آل رشيد", "تذكار مرزوق العتيبي", "هيفاء سعيد المطوع", "رتاج عبدالعزيز التميمي", "ليان سعود آل حموض", "مها عصام الذواد", "فاطمة صالح الكربي", "أديم ماجد المطيري", "نوره ابراهيم الضويحي"]
+    },
+    {
+      name: "لجنة العلاقات العامة والدعم اللوجستي",
+      lead: "قائدة: في خالد بن دخيل • نائبة: شجون سعد العنزي",
+      members: ["مشاعل ناصر الدوسري", "حنين السلمي", "نجد العنزي", "ديم عبدالحميد البشر", "شهد عمر بن مخاشن", "غلا معيض الرزقي", "مضاوي فهد القحطاني", "سارة مصعب النفيعي", "اريام عبدالرحمن اليوسف", "جنى مبارك آل سليمان", "حميده حميد الغديني", "سارة خالد القحطاني"]
     }
+  ];
+
+  const HONOR_DATA = {
+    monthTitle: "متميزو الشهر الماضي (قابل للإضافة للشهور السابقة والقادمة)",
+    distinguishedLeaders: [
+      "لجنة الموارد البشرية: القائدة نورة القحطاني",
+      "لجنة التصميم والمحتوى: القائدة لينا المطيري • النائبة يارا الرشيد",
+      "لجنة العلاقات العامة: القائدة في بن دخيل",
+      "لجنة الجودة والتطوير: القائدة عائشة السويد • النائبة فاطمه سفياني"
+    ],
+    distinguishedMembers: [
+      "الموارد البشرية: ليان المطيري، ريماس التميمي، بشرى الثنيان، جود آل فهيد، رسيل سامي",
+      "التصميم والمحتوى: رتاج التميمي، فاطمة الكربي، مها الذواد، ليان آل حموض، نوره الضويحي، جنى القويزاني",
+      "العلاقات العامة: مشاعل الدوسري، نجد العنزي، غلا الرزقي، ساره النفيعي، ديم البشر",
+      "الجودة والتطوير: نوف آل عواض، سديم العتيبي، آلاء العتيبي، ليان الحربي",
+      "الإعلامية: غلا أبو دجين، بشرى الغامدي، ريم العتيبي"
+    ],
+    distinguishedCommittee: "لجنة المحتوى والتصميم"
   };
 
+  /* ========== بيانات الفعاليات والورش ومجلة مدار والبرامج (قابلة للتحديث من السكربت) ========== */
+  let portalItems = {
+    events: [
+      { id: "riddle-wednesday", title: "لغز الربوع", desc: "قضية قانونية واستقصائية أسبوعية؛ اختبري ذكاءكِ القانوني ونافسي على الصدارة.", status: "open", type: "riddle" },
+      { id: "awareness-forum", title: "ملتقى التوعية (اعرف حقك في رمضان)", desc: "ملتقى توعوي ومسابقات قانونية تطبيقية لربط الأنظمة بالواقع العملي.", status: "ended", type: "reg" },
+      { id: "jood-al-awwalin", title: "فعالية جود الأوّلين", desc: "فعالية احتفاءً بيوم التأسيس وتعزيزاً لقيم الكرم والهوية الوطنية.", status: "ended", type: "reg" }
+    ],
+    workshops: [
+      { id: "legal-defenses", title: "ورشة الدفوع القانونية المؤثرة", desc: "ورشة تدريبية تخصصية لتعزيز مهارات المرافعة والدفوع القانونية.", status: "ended", type: "reg" },
+      { id: "bankruptcy-procedures", title: "دورة إجراءات الإفلاس", desc: "دورة عملية في إجراءات نظام الإفلاس وتطبيقاته النظامية.", status: "ended", type: "reg" }
+    ],
+    madar: [
+      { id: "madar-weekly", title: "مجلة مدار الأسبوعية", desc: "نشرة ومجلة أسبوعية إرشادية وقانونية وتنظيمية للطالبات.", status: "open", type: "info", link: "" }
+    ],
+    programs: [
+      { id: "taqneen", title: "مسابقة تقنين", desc: "مسابقة قانونية تنافسية لتطوير مهارات صياغة العقود القانونية.", status: "ended", type: "reg" },
+      { id: "tamakkun", title: "ملتقى تمكّن", desc: "ملتقى قانوني سياسي أكاديمي يجمع نخبة من الأكاديميات والمستشارات.", status: "ended", type: "reg" },
+      { id: "sayr-rafd", title: "مبادرة سير وبرنامج رفد", desc: "تأهيل مهني لسوق العمل (سير) وجلسات شرح مبسطة للمقررات الدراسية (رفد).", status: "open", type: "reg" },
+      { id: "freshmen-meet", title: "اللقاء التعريفي للمستجدات", desc: "لقاء تعريفي بالأنظمة واللوائح وخدمات الإرشاد للطالبات الجدد.", status: "ended", type: "reg" }
+    ]
+  };
+
+  let activeRegItem = null;
   let currentLang = 'ar';
 
-  function toggleLanguage() {
-    currentLang = currentLang === 'ar' ? 'en' : 'ar';
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => el.classList.remove('show'), 3400);
+  }
 
-    const subEl = document.getElementById('heroSubtitleEl');
-    if (subEl && I18N[currentLang].heroSubtitleHTML) {
-      subEl.innerHTML = I18N[currentLang].heroSubtitleHTML;
-    }
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (I18N[currentLang][key]) {
-        el.textContent = I18N[currentLang][key];
-      }
-    });
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
 
   function toggleDrawer(open) {
@@ -1276,269 +1240,304 @@
     document.getElementById('drawerBackdrop').classList.toggle('open', open);
   }
 
-  function goPortalSection(sectionId) {
+  /* التنقل بين الصفحات والأقسام */
+  function navigatePage(pageId, scrollTargetId = null) {
     toggleDrawer(false);
-    closeRiddleGame();
-    const target = document.getElementById(sectionId);
-    if (target) {
-      setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80);
+    ['homePage', 'aboutPage', 'joinPage', 'riddleGameView'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(pageId).classList.remove('hidden');
+
+    if (scrollTargetId) {
+      setTimeout(() => {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
-  function openRiddleGame() {
-    toggleDrawer(false);
-    document.getElementById('portalView').classList.add('hidden');
-    document.getElementById('riddleGameView').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+    const dict = {
+      ar: {
+        navBrand: "وحدة الإرشاد الأكاديمي",
+        menuTitle: "التنقل السريع",
+        navHome: "الرئيسية",
+        navAbout: "من نحن",
+        navEvents: "فعالياتنا",
+        navWorkshops: "ورشنا",
+        navMadar: "مجلتنا الأسبوعية مدار",
+        navPrograms: "برامجنا وأنشطتنا",
+        navJoin: "انضمي إلينا",
+        drawerFooter: "كلية الحقوق والعلوم السياسية — جامعة الملك سعود",
+        heroBadge: "14 عاماً في الإرشاد القانوني • منذ 2012م",
+        heroSlogan: "إرشاد يُمكّن وأثر يُلهم",
+        heroBrief: "أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني منذ 2012م. للمزيد من التفاصيل زوري صفحة من نحن.",
+        btnJoin: "✨ انضمي إلينا",
+        btnMoreAbout: "من نحن — مزيد من التفاصيل",
+        statYears: "عاماً في الإرشاد القانوني",
+        statBeneficiaries: "طالبة مستفيدة",
+        statCommittees: "لجان متخصصة",
+        tagEvents: "الفعاليات",
+        titleEvents: "فعالياتنا",
+        tagWorkshops: "التأهيل والتدريب",
+        titleWorkshops: "ورشنا",
+        tagMadar: "إصدار أسبوعي",
+        titleMadar: "مجلتنا الأسبوعية مدار",
+        tagPrograms: "مبادرات وأنشطة",
+        titlePrograms: "برامجنا وأنشطتنا",
+        footerOrg: "وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية"
+      },
+      en: {
+        navBrand: "Academic Advising Unit",
+        menuTitle: "Quick Navigation",
+        navHome: "Home",
+        navAbout: "About Us",
+        navEvents: "Our Events",
+        navWorkshops: "Our Workshops",
+        navMadar: "Madar Weekly Magazine",
+        navPrograms: "Programs & Activities",
+        navJoin: "Join Us",
+        drawerFooter: "College of Law and Political Science — King Saud University",
+        heroBadge: "14 Years in Legal Advising • Since 2012",
+        heroSlogan: "Guidance That Empowers, Impact That Inspires",
+        heroBrief: "The first supporting source for students and oldest expertise spanning 14 years in legal advising since 2012. Visit About Us for full details.",
+        btnJoin: "✨ Join Us",
+        btnMoreAbout: "About Us — More Details",
+        statYears: "Years in Legal Advising",
+        statBeneficiaries: "Student Beneficiaries",
+        statCommittees: "Specialized Committees",
+        tagEvents: "Events",
+        titleEvents: "Our Events",
+        tagWorkshops: "Training & Workshops",
+        titleWorkshops: "Our Workshops",
+        tagMadar: "Weekly Publication",
+        titleMadar: "Madar Weekly Magazine",
+        tagPrograms: "Initiatives & Activities",
+        titlePrograms: "Programs & Activities",
+        footerOrg: "Academic Advising Unit — College of Law and Political Science"
+      }
+    };
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[currentLang][k]) el.textContent = dict[currentLang][k];
+    });
   }
 
-  function closeRiddleGame() {
-    document.getElementById('riddleGameView').classList.add('hidden');
-    document.getElementById('portalView').classList.remove('hidden');
+  /* بناء الكاردات لكل قسم مع حالة "متاحة للتسجيل" أو "منتهية" */
+  function renderCategoryGrid(containerId, list) {
+    const grid = document.getElementById(containerId);
+    grid.innerHTML = '';
+
+    list.forEach(item => {
+      const isOpen = item.status === 'open';
+      const badgeHtml = isOpen
+        ? `<span class="status-badge status-open">متاحة للتسجيل</span>`
+        : `<span class="status-badge status-ended">منتهية</span>`;
+
+      let actionHtml = '';
+      if (item.type === 'riddle') {
+        actionHtml = `<button type="button" class="card-btn" onclick="openRiddleGame()">🕵️‍♀️ دخول اللغز والمشاركة</button>`;
+      } else if (item.type === 'info' && item.link) {
+        actionHtml = `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="card-btn">📖 تصفح العدد</a>`;
+      } else if (isOpen) {
+        actionHtml = `<button type="button" class="card-btn" onclick="openRegModal('${esc(item.id)}', '${esc(item.title)}', '${esc(item.desc)}')">✍️ التسجيل المباشر</button>`;
+      } else {
+        actionHtml = `<button type="button" class="card-btn disabled-btn" disabled>منتهية</button>`;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'item-card' + (item.type === 'riddle' ? ' featured-card' : '');
+      card.innerHTML = `
+        <div>
+          <div class="card-top-meta">
+            ${badgeHtml}
+            <span style="font-size:0.68rem; color:rgba(249,249,243,0.55);">#${esc(item.id)}</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.desc)}</p>
+        </div>
+        <div>${actionHtml}</div>
+      `;
+      grid.appendChild(card);
+    });
   }
 
-  function openMail(e) {
-    if (e) e.preventDefault();
-    const to = encodeURIComponent(MAIL_TO);
-    const cc = encodeURIComponent(MAIL_CC);
-    const sub = encodeURIComponent("بشأن | وحدة الإرشاد الأكاديمي");
-    window.location.href = `googlegmail:///co?to=${to}&cc=${cc}&subject=${sub}`;
-    setTimeout(() => {
-      if (!document.hidden) window.location.href = `mailto:${MAIL_TO}?cc=${cc}&subject=${sub}`;
-    }, 1500);
+  function renderOrgAndHonor() {
+    const cGrid = document.getElementById('orgCommitteesGrid');
+    cGrid.innerHTML = ORG_COMMITTEES.map(c => `
+      <div class="committee-card">
+        <h4>${esc(c.name)}</h4>
+        <div class="committee-meta">${esc(c.lead)}</div>
+        <div class="members-list">
+          ${c.members.map(m => `<span class="member-tag">${esc(m)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('honorMonthLabel').textContent = HONOR_DATA.monthTitle;
+    const hGrid = document.getElementById('honorCardsGrid');
+    hGrid.innerHTML = `
+      <div class="item-card featured-card">
+        <div>
+          <span class="status-badge status-info">القادة المتميزون</span>
+          <h3>تكريم القادة</h3>
+          ${HONOR_DATA.distinguishedLeaders.map(x => `<p style="margin-bottom:6px;">• ${esc(x)}</p>`).join('')}
+        </div>
+      </div>
+      <div class="item-card">
+        <div>
+          <span class="status-badge status-info">الأعضاء المتميزون</span>
+          <h3>تكريم الأعضاء</h3>
+          ${HONOR_DATA.distinguishedMembers.map(x => `<p style="margin-bottom:6px;">• ${esc(x)}</p>`).join('')}
+        </div>
+      </div>
+      <div class="item-card">
+        <div>
+          <span class="status-badge status-open">اللجنة المتميزة</span>
+          <h3>${esc(HONOR_DATA.distinguishedCommittee)}</h3>
+          <p>إشادة بالأداء الجماعي المتميز وإنتاج الهوية والمحتوى الإبداعي للوحدة.</p>
+        </div>
+      </div>
+    `;
   }
 
-  function openJoinMail(e) {
-    if (e) e.preventDefault();
-    const to = encodeURIComponent(MAIL_TO);
-    const cc = encodeURIComponent(MAIL_CC);
-    const sub = encodeURIComponent("طلب انضمام | وحدة الإرشاد الأكاديمي");
-    window.location.href = `googlegmail:///co?to=${to}&cc=${cc}&subject=${sub}`;
-    setTimeout(() => {
-      if (!document.hidden) window.location.href = `mailto:${MAIL_TO}?cc=${cc}&subject=${sub}`;
-    }, 1500);
+  /* التسجيل المباشر للفعاليات والورش والبرامج (يرسل للسكربت + إشعار إيميل + شيت خاص) */
+  function openRegModal(id, title, desc) {
+    activeRegItem = { id, title };
+    document.getElementById('regModalTitle').textContent = title;
+    document.getElementById('regModalDesc').textContent = desc;
+    document.getElementById('regModal').classList.add('active');
   }
 
-  /* ========== منطق فعالية لغز الربوع ========== */
-  let config = {
-    isOpen: true,
-    closedTitle: "الفعالية مغلقة حالياً 🌸",
-    closedText: "انتظرونا الأربعاء القادم لفتح قضية جديدة!",
-    leaderboardActive: false,
-    title: "",
-    fileLabel: "الوقائع",
-    facts: "",
-    question: "",
-    showHint: true,
-    hint: "",
-    opts: [],
-    successMsg: "عقل قانوني ما يطوفه شي! إجابتك في الصميم كفّو🔥",
-    wrongMsg: "ما عليكِ، حتى الأذكياء يمرون على لغز صعب..حاولي الربوع الجاي وبتحلّينها"
-  };
-
-  let userData = { name: "", phone: "", points: 0, rank: "--" };
-  let userUsedHint = false;
-  let answeredThisSession = false;
-  let toastTimer = null;
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  }
-  function normalizeDigits(s) { return String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg; el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+  function closeRegModal() {
+    document.getElementById('regModal').classList.remove('active');
+    document.getElementById('eventRegForm').reset();
   }
 
-  async function api(payload) {
+  async function submitEventRegistration(e) {
+    e.preventDefault();
+    if (!activeRegItem) return;
+
+    const payload = {
+      action: 'registerItem',
+      itemId: activeRegItem.id,
+      itemTitle: activeRegItem.title,
+      name: document.getElementById('regName').value.trim(),
+      email: document.getElementById('regEmail').value.trim(),
+      phone: document.getElementById('regPhone').value.trim(),
+      isMember: document.getElementById('regMember').value,
+      notifyEmail: MAIL_TO,
+      ccEmail: MAIL_CC
+    };
+
     try {
-      const res = await fetch(SCRIPT_URL, {
+      await fetch(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      return await res.json();
-    } catch (e) { return null; }
+    } catch (err) {}
+
+    showToast('تم تسجيل بياناتك بنجاح في «' + activeRegItem.title + '» ✅');
+    closeRegModal();
   }
 
-  async function loadRemoteConfig() {
-    try {
-      const res = await fetch(SCRIPT_URL + '?action=config&t=' + Date.now(), { cache: 'no-store' });
-      const data = await res.json();
-      if (data && (data.facts || data.text)) {
-        config = Object.assign({}, config, data);
-        config.facts = data.facts !== undefined ? data.facts : (data.text || "");
-        config.opts = Array.isArray(data.opts) ? data.opts.filter(o => String(o || '').trim() !== '') : [];
-        config.isOpen = data.isOpen === undefined ? true : (data.isOpen === true || data.isOpen === 'true');
-        config.leaderboardActive = data.leaderboardActive === true || data.leaderboardActive === 'true';
-        config.showHint = data.showHint === undefined ? true : (data.showHint === true || data.showHint === 'true');
-      }
-    } catch (e) {}
-    initRiddleUI();
-  }
-
-  function initRiddleUI() {
-    document.getElementById('closedTitleDisplay').textContent = config.closedTitle;
-    document.getElementById('closedTextDisplay').textContent = config.closedText;
-    if (!config.isOpen) {
-      document.getElementById('formFields').classList.add('hidden');
-      document.getElementById('closedMsg').classList.remove('hidden');
-    } else {
-      document.getElementById('formFields').classList.remove('hidden');
-      document.getElementById('closedMsg').classList.add('hidden');
-    }
-
-    document.getElementById('qText').textContent = config.facts;
-    document.getElementById('lens').setAttribute('data-label', config.fileLabel || 'الوقائع');
-    const hasQ = !!(config.question && config.question.trim());
-    document.getElementById('questionBox').classList.toggle('hidden', !hasQ);
-    document.getElementById('qQuestion').textContent = config.question || '';
-    document.getElementById('bulbHintBtn').classList.toggle('hidden', !config.showHint);
-
-    const box = document.getElementById('options');
-    box.innerHTML = '';
-    config.opts.forEach((text, i) => {
-      const b = document.createElement('button');
-      b.className = 'opt-btn';
-      b.addEventListener('click', () => submitAnswerInteractive(i));
-      b.innerHTML = `<span class="opt-letter">${OPT_LETTERS[i] || (i + 1)}</span><span class="opt-text">${esc(text)}</span>`;
-      box.appendChild(b);
+  /* التحقق من اختلاف اللجنة الثانية عن الأولى في طلب العضوية */
+  function validateSecondCommittee() {
+    const c1 = document.getElementById('joinCommittee1').value;
+    const c2Select = document.getElementById('joinCommittee2');
+    Array.from(c2Select.options).forEach(opt => {
+      if (!opt.value) return;
+      opt.disabled = (opt.value === c1);
+      if (opt.value === c1 && c2Select.value === c1) c2Select.value = '';
     });
   }
 
-  function openHintModal() {
-    if (!config.showHint) return;
-    const modal = document.getElementById('hintModal');
-    if (userUsedHint) {
-      document.getElementById('hintModalTitle').textContent = "تلميح استقصائي";
-      document.getElementById('hintModalDesc').innerHTML = `<div style="text-align:right;">${esc(config.hint || "لا يوجد تلميح متاح حالياً.")}</div>`;
-      document.getElementById('hintModalActions').innerHTML = `<button type="button" class="modal-btn confirm" onclick="closeHintModal()">حسناً</button>`;
-    }
-    modal.classList.add('active');
-  }
-  function closeHintModal() { document.getElementById('hintModal').classList.remove('active'); }
-  function confirmShowHintInModal() {
-    userUsedHint = true;
-    document.getElementById('hintModalTitle').textContent = "تلميح استقصائي";
-    document.getElementById('hintModalDesc').innerHTML = `<div style="text-align:right;">${esc(config.hint || "لا يوجد تلميح متاح حالياً.")}</div>`;
-    document.getElementById('hintModalActions').innerHTML = `<button type="button" class="modal-btn confirm" onclick="closeHintModal()">حسناً</button>`;
-    showToast('تم تفعيل التلميح (0.5 نقطة) 💡');
-  }
-
-  async function startQuiz() {
-    const name = document.getElementById('userName').value.trim().replace(/\s+/g, ' ');
-    const phone = normalizeDigits(document.getElementById('userPhone').value.trim());
-    const errEl = document.getElementById('formError');
-
-    if (name.split(' ').length < 2 || name.length < 5) { errEl.textContent = 'فضلاً اكتبي اسمك الثلاثي كاملاً'; return; }
-    if (!/^05\d{8}$/.test(phone)) { errEl.textContent = 'رقم الجوال لازم يبدأ بـ 05'; return; }
-    errEl.textContent = '';
-
-    try {
-      const res = await fetch(SCRIPT_URL + '?action=check&phone=' + encodeURIComponent(phone) + '&title=' + encodeURIComponent(config.title || 'القضية') + '&t=' + Date.now(), { cache: 'no-store' });
-      const st = await res.json();
-      if (st && st.answered) {
-        errEl.textContent = 'سبق وشاركتي في لغز هذا الأسبوع 🌸';
-        return;
-      }
-    } catch (e) {}
-
-    userData.name = name;
-    userData.phone = phone;
-    document.getElementById('userInfoStep').classList.add('hidden');
-    document.getElementById('quizStep').classList.remove('hidden');
-  }
-
-  function parsePromo(raw) {
-    const p = String(raw || '').split('|||');
-    if (p.length === 1) return { store: '', desc: '', code: raw.trim() };
-    return { store: (p[0] || '').trim(), desc: (p[1] || '').trim(), code: (p[2] || '').trim() };
-  }
-
-  async function submitAnswerInteractive(selectedIndex) {
-    if (answeredThisSession) return;
-    answeredThisSession = true;
-    const r = await api({
-      action: 'submitAnswer',
-      name: userData.name,
-      phone: userData.phone,
-      answerIndex: selectedIndex,
-      caseTitle: config.title || 'القضية',
-      usedHint: userUsedHint
-    });
-
-    if (!r || !r.ok) {
-      answeredThisSession = false;
-      showToast('تعذّر الاتصال بالسيرفر');
+  async function submitJoinForm(e) {
+    e.preventDefault();
+    const c1 = document.getElementById('joinCommittee1').value;
+    const c2 = document.getElementById('joinCommittee2').value;
+    if (!c1 || !c2 || c1 === c2) {
+      showToast('يجب اختيار لجنة ثانية مختلفة عن اللجنة الأولى ⚠️');
       return;
     }
 
-    const resultDiv = document.getElementById('result');
-    const nextBtn = document.getElementById('nextStepBtn');
-    document.getElementById('caseBody').classList.add('hidden');
-    document.getElementById('statusBar').classList.add('hidden');
-    resultDiv.classList.remove('hidden');
+    const payload = {
+      action: 'membershipApply',
+      sheetUrl: MEMBERSHIP_SHEET_URL,
+      name: document.getElementById('joinName').value.trim(),
+      email: document.getElementById('joinEmail').value.trim(),
+      phone: document.getElementById('joinPhone').value.trim(),
+      firstChoice: c1,
+      secondChoice: c2
+    };
 
-    if (r.correct) {
-      const promo = parsePromo(r.code);
-      resultDiv.innerHTML = `
-        <div class="res-card pending" id="winCardEl">
-          <h2 class="res-title">${esc(config.successMsg)}</h2>
-          ${promo.code ? `<div class="ticket"><div style="font-weight:900; font-size:1rem;">${esc(promo.store)}</div><div style="font-size:0.85rem; color:#5c4762; margin-top:4px;">${esc(promo.desc)}</div><div class="code-box"><div class="code-text" id="promoCodeText">${esc(promo.code)}</div><button type="button" class="code-copy-icon-btn" onclick="copyPromoCode()">📋</button></div></div>` : ''}
-        </div>`;
-      confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
-      setTimeout(() => {
-        const wc = document.getElementById('winCardEl');
-        if (wc) wc.classList.remove('pending');
-        nextBtn.textContent = config.leaderboardActive ? "🏆 عرض لوحة الصدارة" : "📸 عرض بوستر الإنجاز";
-        nextBtn.classList.remove('hidden');
-      }, CONFETTI_MS);
-      document.getElementById('posterUserName').textContent = "المحققة: " + userData.name;
-      userData.points = r.points;
-      userData.rank = r.rank;
-    } else {
-      resultDiv.innerHTML = `
-        <div class="res-card">
-          <h2 class="res-title" style="color:var(--lavender-soft);">${esc(config.wrongMsg)}</h2>
-          ${r.ruling ? `<div class="info-card"><span class="info-tag">التسبيب</span><p>${esc(r.ruling)}</p></div>` : ''}
-          <button class="btn" onclick="closeRiddleGame()">العودة لصفحة الوحدة</button>
-        </div>`;
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {}
+
+    showToast('تم استلام طلب العضوية ✅');
+    document.getElementById('joinForm').reset();
+  }
+
+  function copyJoinLink() {
+    const baseUrl = window.location.href.split('#')[0].split('?')[0];
+    const joinUrl = baseUrl + '?page=join';
+    navigator.clipboard?.writeText(joinUrl).catch(() => {});
+    showToast('تم نسخ رابط تسجيل العضوية: ' + joinUrl);
+  }
+
+  /* فتح لغز الربوع */
+  function openRiddleGame() {
+    toggleDrawer(false);
+    ['homePage', 'aboutPage', 'joinPage'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('riddleGameView').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* تحميل الإعدادات من السكربت والروابط المباشرة (?item= أو ?page=join) */
+  async function loadPortalConfig() {
+    try {
+      const res = await fetch(SCRIPT_URL + '?action=portalConfig&t=' + Date.now(), { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.items) {
+        portalItems = Object.assign({}, portalItems, data.items);
+      }
+    } catch (e) {}
+
+    renderCategoryGrid('eventsGrid', portalItems.events);
+    renderCategoryGrid('workshopsGrid', portalItems.workshops);
+    renderCategoryGrid('madarGrid', portalItems.madar);
+    renderCategoryGrid('programsGrid', portalItems.programs);
+    renderOrgAndHonor();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('page') === 'join') {
+      navigatePage('joinPage');
+    } else if (params.get('item')) {
+      const targetId = params.get('item');
+      const all = [...portalItems.events, ...portalItems.workshops, ...portalItems.madar, ...portalItems.programs];
+      const found = all.find(x => x.id === targetId);
+      if (found) {
+        if (found.type === 'riddle') openRiddleGame();
+        else openRegModal(found.id, found.title, found.desc);
+      }
     }
   }
 
-  async function copyPromoCode() {
-    const code = document.getElementById('promoCodeText')?.textContent.trim();
-    if (!code) return;
-    try { await navigator.clipboard.writeText(code); showToast('تم نسخ الكود بنجاح ✅'); } catch (e) {}
-  }
-
-  function navigateToStep(stepId) {
-    ['userInfoStep', 'quizStep', 'leaderboardStep', 'posterStep'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById(stepId).classList.remove('hidden');
-    if (stepId === 'leaderboardStep') {
-      document.getElementById('userPointsText').textContent = userData.points + " ن";
-      document.getElementById('userRankText').textContent = userData.rank ? ("#" + userData.rank) : "--";
-    }
-  }
-
-  function proceedAfterAnswer() {
-    navigateToStep(config.leaderboardActive ? 'leaderboardStep' : 'posterStep');
-  }
-
-  async function sharePosterFile() {
-    const link = document.createElement('a');
-    link.href = 'IMG_2042.png';
-    link.download = 'بوستر_لغز_الربوع.png';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    const r = await api({ action: 'sharePoster', phone: userData.phone, caseTitle: config.title || 'القضية' });
-    if (r && r.awarded) showToast('تم احتساب نقطتين إضافيتين للبوستر 🏆✨');
-  }
-
-  window.addEventListener('DOMContentLoaded', loadRemoteConfig);
+  window.addEventListener('DOMContentLoaded', loadPortalConfig);
 </script>
 </body>
 </html>

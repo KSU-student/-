@@ -18,91 +18,195 @@ body{margin:0;font-family:'Tajawal',sans-serif;background:var(--white);color:var
 .hidden{display:none!important}
 .container{width:min(100%,68rem);margin:0 auto;padding-inline:clamp(1rem,4vw,2rem)}
 button,input,select,textarea{font-family:inherit}
-h1,h2,h3,h4{margin:0;line-height:1.35}
+h1,h2,h3,h4,.num,.title-btn,.ticket h3,.orbit-core b,.marquee{font-family:'Tajawal',sans-serif;line-height:1.35;margin:0}
 p{margin:0}
 
 /* الشريط العلوي */
 .navbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding-block:.65rem}
-.brand{display:flex;align-items:center;gap:.45rem;font-weight:900;color:var(--purple);cursor:pointer;background:none;border:0;font-size:.88rem;padding:0}
+.brand{display:flex;align-items:center;gap:.45rem;font-weight:900;color:var(--purple);cursor:pointer;background:none;border:0;font-size:.86rem;padding:0;min-width:0;text-align:start}
+.logo{filter:brightness(0) saturate(100%) invert(23%) sepia(30%) saturate(1500%) hue-rotate(243deg) brightness(95%)}
+.brand img{height:2.5rem;width:auto;flex:none}
 .nav-links{display:none;gap:.3rem}
 .nav-links button{background:none;border:0;color:var(--ink);font-weight:700;padding:.45rem .8rem;border-radius:999px;cursor:pointer}
 .nav-links button:hover{background:var(--lavender);color:var(--purple)}
-.nav-ic{display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--purple);cursor:pointer;height:2.4rem;width:2.4rem;font-size:1.1rem}
-.menu-btn{width:2.4rem;height:2.4rem;border:0;background:none;color:var(--purple);font-size:1.5rem;cursor:pointer}
+.login{margin-inline-start:auto}
+.nav-ic{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--purple);cursor:pointer;flex:none;height:2.4rem;width:2.2rem;line-height:1}
+.nav-ic svg{width:1.55rem;height:1.55rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.menu-btn{width:2.2rem;height:2.4rem;border:0;background:none;color:var(--purple);font-size:1.5rem;cursor:pointer;padding:0;flex:none;display:flex;align-items:center;justify-content:center;line-height:1}
 .mobile-menu{display:none;flex-direction:column;padding-bottom:.8rem}
 .mobile-menu.open{display:flex}
 .mobile-menu button{background:none;border:0;border-top:1px solid var(--line);text-align:start;padding:.8rem 0;font-weight:800;color:var(--ink);cursor:pointer}
 @media(min-width:860px){.nav-links{display:flex}.menu-btn,.mobile-menu{display:none!important}}
 
 /* الأزرار */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.7rem 1.5rem;border-radius:999px;border:0;background:linear-gradient(120deg,#8a4fa0,#b48ccc);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.2s;box-shadow:0 8px 22px rgba(136,97,159,.28)}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.75rem 1.6rem;border-radius:999px;border:0;background:linear-gradient(120deg,#8a4fa0,#b48ccc);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;text-align:center;transition:.2s;box-shadow:0 8px 22px rgba(136,97,159,.32)}
+.btn:hover{background:linear-gradient(120deg,#7c4490,#a67bc0);transform:translateY(-2px)}
 .btn.outline{background:var(--lavender);color:var(--purple);box-shadow:none}
-.btn.small{padding:.4rem .9rem;font-size:.82rem}
+.btn.outline:hover{background:#e5d3fb}
+.btn.small{padding:.42rem .95rem;font-size:.82rem}
 .btn.block{width:100%}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 
 /* الواجهة */
-.hero{position:relative;text-align:center;padding-block:2.4rem 3.2rem}
-.seal{position:relative;width:13rem;height:13rem;margin:0 auto 1.2rem;cursor:pointer;user-select:none}
-.seal .core{position:absolute;inset:12%;border-radius:50%;background:linear-gradient(145deg,#6B377B,#a77cc0);display:grid;place-items:center;box-shadow:0 16px 35px rgba(107,55,123,.32);color:#fff}
-.seal .core svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:2.1}
-.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);color:var(--ink)}
+.hero{position:relative;text-align:center;padding-block:2rem 3rem}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(55px);z-index:-1;animation:drift 9s ease-in-out infinite alternate}
+.hero:before{width:18rem;height:18rem;background:#e4cdf7;top:-4rem;right:-5rem}
+.hero:after{width:14rem;height:14rem;background:#efe1fd;bottom:0;left:-4rem;animation-delay:-4s}
+@keyframes drift{to{transform:translate(3rem,2rem) scale(1.15)}}
+.seal{position:relative;width:16rem;height:16rem;margin:0 auto 1.4rem;cursor:pointer;user-select:none}
+.seal svg{width:100%;height:100%}
+.seal .ring{animation:spin 24s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal .core{position:absolute;inset:25%;border-radius:50%;background:linear-gradient(145deg,#6B377B,#a77cc0);display:grid;place-items:center;box-shadow:0 16px 35px rgba(107,55,123,.35)}
+.seal .core svg{width:62%;height:62%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.seal .core .scale{transform-origin:32px 14px;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.seal .core.has-logo{background:linear-gradient(145deg,#6B377B,#a77cc0);inset:17%}
+.seal .core.has-logo svg{display:none}
+.seal .core.has-logo img{width:78%;height:78%;object-fit:contain;filter:none}
+.hero h1{font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.8;color:var(--ink)}
 .hero h1 span{display:block;color:var(--purple)}
-.since{color:var(--muted);margin:.5rem 0 1.4rem}
+.hero .since{color:var(--muted);margin:.4rem 0 1.6rem}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 
-/* الأقسام والكروت */
-.section{padding-block:clamp(2rem,5vw,3.4rem)}
-.band{background:var(--soft)}
-.head{text-align:center;margin-bottom:1.6rem}
-.tag{display:inline-block;color:var(--purple-mid);font-weight:800;font-size:.8rem;margin-bottom:.35rem}
-.head h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;color:var(--purple)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.55rem}
-.card h3{font-size:1.12rem;font-weight:900;color:var(--purple)}
+/* الأقسام */
+.section{padding-block:clamp(2.4rem,6vw,4rem)}
+.band{background:var(--soft);border:0}
+.head{text-align:center;margin-bottom:1.8rem}
+.tag{display:inline-block;color:var(--purple-mid);font-weight:800;font-size:.78rem;letter-spacing:.02em;margin-bottom:.5rem}
+.head h2{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.35rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.55rem;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--purple-mid)}
+.card h3{font-size:1.15rem;font-weight:900}
 .card p{color:var(--muted);font-size:.93rem}
-.badge{display:inline-block;padding:.2rem .7rem;border-radius:999px;font-size:.78rem;font-weight:800}
-.badge.ok{background:var(--ok-bg);color:var(--ok)}
-.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.card .btn{margin-top:auto}
+.card .tag{align-self:flex-start;margin:0}
+#about .grid .card,#articles .card{box-shadow:none;border:0;border-inline-start:4px solid var(--purple-mid);border-radius:0;background:var(--soft)}
 
-/* وضع التحرير (أيقونة القلم) */
-.edit-pen{display:none;margin-inline-start:.4rem;border:0;background:var(--lavender);color:var(--purple);border-radius:50%;width:1.75rem;height:1.75rem;cursor:pointer;font-size:.85rem;align-items:center;justify-content:center}
+/* أيقونة القلم لوضع التعديل */
+.edit-pen{display:none;margin-inline-start:.35rem;border:0;background:var(--lavender);color:var(--purple);border-radius:50%;width:1.75rem;height:1.75rem;cursor:pointer;font-size:.85rem;align-items:center;justify-content:center;vertical-align:middle}
 body.admin-mode .edit-pen{display:inline-flex}
-.edit-bar{position:fixed;bottom:1rem;inset-inline-start:1rem;z-index:960;display:none;gap:.45rem;align-items:center;background:#2A1731;color:#fff;padding:.55rem .9rem;border-radius:999px;box-shadow:0 12px 28px rgba(42,23,49,.35)}
+.edit-bar{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:960;display:none;gap:.45rem;align-items:center;background:#2A1731;color:#fff;padding:.55rem .9rem;border-radius:999px;box-shadow:0 12px 28px rgba(42,23,49,.35)}
 body.admin-mode .edit-bar{display:flex}
+
+/* تذاكر البرامج */
+#openGrid{display:flex;flex-direction:column;gap:1.3rem;max-width:36rem;margin:0 auto;counter-reset:t}
+.ticket{counter-increment:t;display:flex;filter:drop-shadow(0 10px 18px rgba(107,55,123,.16));cursor:pointer;background:none;border:0;padding:0;text-align:start;color:inherit;width:100%;transition:transform .25s}
+.stub{width:5rem;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#6B377B,#a77cc0);border-start-start-radius:1.4rem;border-end-start-radius:1.4rem;font:700 2rem sans-serif}
+.stub:before{content:counter(t,decimal-leading-zero)}
+.body{flex:1;background:#fff;padding:1.2rem;border-inline-start:3px dashed #d8c0ea;border-start-end-radius:1.4rem;border-end-end-radius:1.4rem}
+.body small{display:block;color:var(--purple-mid);font-weight:800}
+.body h3{font-size:1.35rem;color:var(--ink)}
+.body p{color:var(--muted);font-size:.92rem}
+.go{display:block;margin-top:.6rem;color:var(--purple);font-weight:900}
+.go:after{content:" ←"}
+[dir=ltr] .go:after{content:" →"}
+
+/* المسارات */
+.layers{max-width:36rem;margin:0 auto}
+.layer{position:sticky;top:5rem;border-radius:2rem;padding:2rem 1.5rem;min-height:15rem;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 -8px 30px rgba(107,55,123,.14)}
+.layer:nth-child(1){background:#f2e7fe}
+.layer:nth-child(2){background:#d9bdf0;top:6.3rem}
+.layer:nth-child(3){background:#6B377B;color:#fff;top:7.6rem}
+.layer h3{font:700 2rem sans-serif;max-width:15rem}
+.layer p{max-width:17rem;margin-top:.5rem}
+.layer svg{position:absolute;bottom:-1rem;inset-inline-end:-1rem;width:9rem;height:9rem;fill:none;stroke:currentColor;stroke-width:1.3;opacity:.35}
+.layer .btn{margin-top:1rem;background:#fff;color:var(--purple);box-shadow:none}
+
+/* مدار القيادة */
+.orbit{position:relative;width:min(100%,23rem);aspect-ratio:1;margin:0 auto}
+.orbit:before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed #cfb2e4;animation:spin 60s linear infinite}
+.orbit-core{position:absolute;inset:18%;border-radius:50%;background:#fff;box-shadow:0 20px 50px rgba(107,55,123,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem}
+.orbit-core small{color:var(--purple-mid);font-weight:800}
+.orbit-core b{font-size:1.5rem;color:var(--purple);line-height:1.5}
+.orbit-core.pop{animation:pop .5s}
+@keyframes pop{from{transform:scale(.88);opacity:.3}}
+.planet{position:absolute;width:2.6rem;height:2.6rem;margin:-1.3rem;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.planet:after{content:"";width:1.1rem;height:1.1rem;border-radius:50%;background:#cfb2e4;transition:.3s}
+.planet.on:after{width:2rem;height:2rem;background:var(--purple);box-shadow:0 0 0 .5rem #6b377b26}
+
+/* الأرقام */
+.impact{padding-block:2.5rem 1rem;text-align:center}
+.impact h2{font-size:1.25rem;color:var(--purple);margin-bottom:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:34rem;margin:0 auto;background:var(--soft);border:1px solid var(--line);border-radius:1.6rem;padding:1.3rem .3rem;color:var(--muted);font-size:.74rem;font-weight:700;line-height:1.5}
+.stats>div{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding-inline:.2rem}
+.stats>div+div{border-inline-start:1px solid var(--line)}
+.stats b{color:var(--purple);font-size:1.6rem;font-weight:900;line-height:1.2}
+.ring-num:after{content:"";display:block;width:1.2rem;height:3px;margin:.2rem auto 0;border-radius:3px;background:#c9a6e0;transition:width 1s .3s}
+.impact.in .ring-num:after{width:2.2rem}
 
 /* مجلة مدار بنمط جريدة */
 .newspaper{column-count:1;column-gap:1.6rem}
 @media(min-width:760px){.newspaper{column-count:2}}
-.news-article{break-inside:avoid;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--purple);border-radius:.9rem;padding:1.15rem;margin-bottom:1rem}
-.news-article h3{font-size:1.15rem;margin-bottom:.35rem}
+.news-article{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-inline-start:4px solid var(--purple);border-radius:.9rem;padding:1.15rem;margin-bottom:1rem}
+.news-article h3{font-size:1.15rem;color:var(--purple);margin-bottom:.35rem}
 
 /* بوابة العضوة */
 .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-bottom:1.2rem}
+.badge{display:inline-block;padding:.2rem .75rem;border-radius:999px;font-size:.78rem;font-weight:800}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{padding:.65rem;border-bottom:1px solid var(--line);text-align:start}
 th{background:var(--soft);color:var(--purple);font-weight:800}
 
-/* النماذج والنوافذ */
+/* تفاصيل من نحن */
+.sub-title{color:var(--purple);font-weight:900;margin:2rem 0 .9rem}
+details{border:1px solid var(--line);border-radius:1rem;background:#fff;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1.1rem 1rem}
+.pills span{background:var(--lavender);border-radius:999px;padding:.15rem .75rem;font-size:.84rem}
+
+.back{margin-block:1rem 0;background:none;border:0;color:var(--purple);font-weight:800;cursor:pointer;padding:0}
 .panel{max-width:30rem;margin:0 auto}
 .field{margin-bottom:.85rem}
 label{display:block;font-weight:800;font-size:.85rem;margin-bottom:.25rem;color:var(--purple)}
-input,select,textarea{width:100%;padding:.7rem .85rem;border-radius:.8rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:.96rem}
+input,select,textarea{width:100%;padding:.75rem .85rem;border-radius:.8rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1rem}
 textarea{min-height:6rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple-mid);border-color:transparent}
+
+.locked{position:relative}
+.locked #joinBox{filter:blur(6px);opacity:.55;user-select:none}
+.lock-note{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:1rem}
+.lock-note .card:hover{transform:none}
+
 .modal{position:fixed;inset:0;z-index:1000;background:rgba(42,23,49,.55);display:none;place-items:center;padding:1rem}
 .modal.open{display:grid}
-.modal .card{width:min(100%,28rem);max-height:90vh;overflow-y:auto;position:relative}
+.modal .card{width:min(100%,26rem);max-height:90vh;overflow-y:auto;position:relative}
+.modal .card:hover{transform:none}
 .close{position:absolute;top:.8rem;inset-inline-end:.8rem;border:0;background:var(--lavender);color:var(--purple);border-radius:.6rem;width:2rem;height:2rem;cursor:pointer}
 
-/* زر المساعد الذكي العائم */
-.ai-fab{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:920;width:3.5rem;height:3.5rem;border-radius:50%;border:0;background:linear-gradient(135deg,#6B377B,#a77cc0);color:#fff;font-size:1.5rem;box-shadow:0 12px 26px rgba(107,55,123,.35);cursor:pointer}
+.bell{position:fixed;bottom:1rem;inset-inline-start:1rem;z-index:800;box-shadow:0 10px 25px rgba(107,55,123,.35);display:flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;padding:0;border-radius:50%}
+.bell svg{width:1.6rem;height:1.6rem;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;animation:ring 3s infinite;transform-origin:top center}
+@keyframes ring{0%,70%,100%{transform:none}75%,85%{transform:rotate(16deg)}80%,90%{transform:rotate(-16deg)}}
 
-.toast{position:fixed;bottom:5.2rem;left:50%;transform:translateX(-50%);z-index:1200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:.8rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+.ai-fab{position:fixed;bottom:4.9rem;inset-inline-start:1rem;z-index:800;width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:linear-gradient(135deg,#6B377B,#a77cc0);color:#fff;font-size:1.45rem;box-shadow:0 10px 25px rgba(107,55,123,.35);cursor:pointer}
+
+footer{background:var(--lavender);text-align:center;padding:2.2rem 1rem 5rem;margin-top:2rem;color:var(--purple)}
+footer a{color:var(--purple);font-weight:800;margin:0 .5rem;text-decoration:none;display:inline-block}
+
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:1200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:.8rem;font-weight:700;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:.3s}
 .toast.show{opacity:1}
-footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margin-top:2rem;color:var(--purple)}
+
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.deck{display:grid;max-width:26rem;margin:0 auto;padding-bottom:2rem}
+.deck .card{grid-area:1/1;min-height:14rem;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:0;color:#fff;background:linear-gradient(145deg,#6B377B,#a77cc0);border-radius:2rem;
+  transform:translateY(calc(var(--i)*13px)) scale(calc(1 - var(--i)*.045));transform-origin:bottom;z-index:calc(20 - var(--i));transition:transform .35s,opacity .35s}
+.deck .card:nth-child(even){background:linear-gradient(145deg,#efe1fd,#d9bdf0);color:var(--purple)}
+.deck .card:hover{transform:translateY(calc(var(--i)*13px)) scale(calc(1 - var(--i)*.045))}
+.deck .card .tag{align-self:center;color:inherit}
+.deck .card.back-card{visibility:hidden}
+.deck .card.flip{transform:translateX(110%) rotate(8deg);opacity:0}
+.deck .card.flip.to-left{transform:translateX(-110%) rotate(-8deg)}
+.title-btn{background:none;border:0;padding:0;color:inherit;font:900 2rem 'Tajawal',sans-serif;text-decoration:underline;text-underline-offset:6px;cursor:pointer}
+.deck-bar{display:flex;justify-content:center;align-items:center;gap:1rem}
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:1rem}
 </style>
 </head>
 <body>
@@ -110,116 +214,116 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
 <header class="navbar">
   <div class="container">
     <div class="nav-in">
-      <button class="brand" onclick="go('home')">وحدة الإرشاد الأكاديمي</button>
-      <nav class="nav-links">
-        <button onclick="go('home')">الرئيسية</button>
-        <button onclick="go('madar')">مجلة مدار</button>
-        <button onclick="go('join')">انضمي إلينا</button>
-        <button onclick="go('login')">بوابة المنتسبات</button>
-      </nav>
-      <button class="nav-ic" aria-label="دخول المنتسبات" onclick="go('login')">👤</button>
-      <button class="menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+      <button class="brand" onclick="go('home')"><img class="logo" data-logo alt="" onerror="this.remove()">وحدة الإرشاد الأكاديمي</button>
+      <nav class="nav-links" id="navLinks"></nav>
+      <button class="nav-ic login" aria-label="تسجيل الدخول" onclick="go('login')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M7.5 14C5 12 5.5 3 12 3s7 9 4.500 11M5 21c0-7 14-7 14 0"/></svg></button>
+      <button class="nav-ic" id="langBtn" data-no-tr aria-label="English" onclick="toggleLang()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></button>
+      <button class="menu-btn" aria-label="القائمة" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
     </div>
-    <nav class="mobile-menu" id="mobileMenu">
-      <button onclick="go('home')">الرئيسية</button>
-      <button onclick="go('madar')">مجلة مدار</button>
-      <button onclick="go('join')">انضمي إلينا</button>
-      <button onclick="go('login')">بوابة المنتسبات</button>
-    </nav>
+    <nav class="mobile-menu" id="mobileMenu"></nav>
   </div>
 </header>
 
 <!-- الرئيسية -->
 <main id="home" class="page">
-  <section class="hero container">
-    <!-- الزر المخفي ورا الشعار: اضغطي الشعار 5 مرات -->
-    <div class="seal" id="secretSeal" title="وحدة الإرشاد الأكاديمي">
-      <div class="core">
-        <svg viewBox="0 0 64 64"><path d="M32 10v44M20 55h24M12 16h40M12 16l-7 18h14zM52 16l-7 18h14z"/></svg>
-      </div>
-    </div>
-    <h1><span id="heroTitle">إرشاد يُمكّن وأثر يُلهم</span> <button class="edit-pen" onclick="editText('heroTitle')">✎</button></h1>
-    <p class="since"><span id="heroSince">14 عاماً في الإرشاد القانوني، منذ 2012م</span> <button class="edit-pen" onclick="editText('heroSince')">✎</button></p>
-    <div class="actions">
-      <button class="btn" onclick="go('join')">انضمي إلينا</button>
-      <button class="btn outline" onclick="go('madar')">مجلة مدار</button>
-      <button class="btn outline" onclick="go('login')">بوابة المنتسبات</button>
-    </div>
-  </section>
-
-  <section class="band section">
+  <section class="hero">
     <div class="container">
-      <div class="head"><span class="tag">نبذة سريعة</span><h2>خدماتنا</h2></div>
-      <div class="grid">
-        <div class="card"><h3>إرشاد أكاديمي</h3><p>دعم الطالبات وتوضيح الخطط والأنظمة واللوائح.</p></div>
-        <div class="card"><h3>مجلة مدار</h3><p>قراءات قانونية أسبوعية بنمط الجريدة أو PDF.</p><button class="btn small outline" onclick="go('madar')">تصفح المجلة</button></div>
-        <div class="card"><h3>بوابة المنتسبات</h3><p>تسجيل الساعات (الخميس إلى السبت)، البونس، والشهادات.</p><button class="btn small outline" onclick="go('login')">دخول العضوات</button></div>
+      <!-- زر مخفي ورا الشعار: 5 ضغطات تفتح الرقم السري Nouf2007 -->
+      <div class="seal" id="secretSeal" title="وحدة الإرشاد الأكاديمي">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#d8c0ea" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="68" fill="none" stroke="#d8c0ea" stroke-dasharray="2 7"/>
+          <circle cx="100" cy="12" r="7" fill="#6B377B"/><circle cx="176" cy="144" r="4.5" fill="#88619F"/><circle cx="24" cy="144" r="3" fill="#b48ccc"/>
+        </svg>
+        <div class="core has-logo">
+          <img class="logo" data-logo alt="شعار وحدة الإرشاد الأكاديمي" onerror="this.parentElement.classList.remove('has-logo');this.remove()">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v44M20 55h24"/><g class="scale"><path d="M12 16h40M12 16l-7 18h14zM52 16l-7 18h14zM5 34a7 7 0 0 0 14 0M45 34a7 7 0 0 0 14 0"/></g></svg>
+        </div>
+      </div>
+      <h1 id="heroTitle">إرشاد يُمكّن<span>وأثر يُلهم</span></h1>
+      <button class="edit-pen" onclick="editHeroTitle()">✎</button>
+      <p class="since"><span id="heroSince">14 عاماً في الإرشاد القانوني، منذ 2012م</span><button class="edit-pen" onclick="editText('heroSince')">✎</button></p>
+      <div class="actions">
+        <button class="btn" onclick="go('join')">انضمي إلينا</button>
+        <button class="btn outline" onclick="go('home','programs')">لغز الربوع</button>
       </div>
     </div>
   </section>
-</main>
 
-<!-- مجلة مدار بنمط الجريدة -->
-<main id="madar" class="page container hidden">
-  <section class="section">
-    <div class="head">
-      <span class="tag">مجلة قانونية أسبوعية</span>
-      <h2><span id="madarTitle">مجلة مدار الأسبوعية</span> <button class="edit-pen" onclick="editText('madarTitle')">✎</button></h2>
-      <p><span id="madarSub">قراءات قانونية وأكاديمية بأسلوب صحفي</span> <button class="edit-pen" onclick="editText('madarSub')">✎</button></p>
+  <section class="section reveal" id="programs">
+    <div class="container">
+      <div class="head"><span class="tag">متاح الآن</span><h2>تذكرتك للغز</h2></div>
+      <div id="openGrid"></div>
     </div>
-    <div class="actions" style="margin-bottom:1.4rem">
-      <a class="btn outline hidden" id="pdfLink" target="_blank" rel="noopener">تحميل نسخة PDF</a>
-      <button class="btn outline hidden" id="editPdfBtn" onclick="editMadarPdf()">تعديل رابط PDF</button>
-      <button class="btn outline hidden" id="addArticleBtn" onclick="openAddArticle()">+ إضافة مقال للجريدة</button>
-      <button class="btn" onclick="openModal('subModal')">اشتركي في المجلة</button>
-    </div>
-    <div class="newspaper" id="articles"></div>
   </section>
-</main>
 
-<!-- انضمي إلينا (يروح لشيت الفرز) -->
-<main id="join" class="page container hidden">
-  <section class="section">
-    <div class="head"><h2>طلب العضوية</h2><p>تُرسل بياناتك مباشرة إلى لجنة الموارد البشرية للفرز.</p></div>
-    <div class="panel card">
-      <form id="joinForm">
-        <div class="field"><label>الاسم الثلاثي</label><input name="name" required></div>
-        <div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" required></div>
-        <div class="field"><label>رقم الجوال</label><input name="phone" type="tel" placeholder="05xxxxxxxx" required></div>
-        <div class="field"><label>الخيار الأول</label>
-          <select name="firstChoice" required>
-            <option value="">اختاري</option>
-            <option>لجنة الموارد البشرية</option>
-            <option>اللجنة الإعلامية</option>
-            <option>لجنة الجودة والتطوير</option>
-            <option>لجنة إدارة المحتوى والتصميم</option>
-            <option>لجنة العلاقات العامة والدعم اللوجستي</option>
-          </select>
-        </div>
-        <div class="field"><label>الخيار الثاني</label>
-          <select name="secondChoice" required>
-            <option value="">اختاري</option>
-            <option>لجنة الموارد البشرية</option>
-            <option>اللجنة الإعلامية</option>
-            <option>لجنة الجودة والتطوير</option>
-            <option>لجنة إدارة المحتوى والتصميم</option>
-            <option>لجنة العلاقات العامة والدعم اللوجستي</option>
-          </select>
-        </div>
-        <button class="btn block">إرسال الطلب</button>
-      </form>
+  <section class="container section">
+    <div class="head"><span class="tag">ماذا نقدم</span><h2>مساراتنا</h2></div>
+    <div class="layers">
+      <div class="layer"><h3>ورش وملتقيات</h3><p>تدريب قانوني وحوارات مع المختصين.</p><svg viewBox="0 0 64 64"><circle cx="22" cy="24" r="10"/><circle cx="44" cy="24" r="10"/><path d="M6 54c0-22 32-22 32 0M28 54c0-22 32-22 32 0"/></svg></div>
+      <div class="layer"><h3>إرشاد أكاديمي</h3><p>توضيح الأنظمة والخطط والمسارات.</p><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M42 22l-6 14-14 6 6-14z"/></svg></div>
+      <div class="layer"><h3>مجلة مدار</h3><p>قراءات قانونية كل أسبوع.</p><button class="btn" onclick="go('madar')">تصفحي المجلة</button><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="8"/><ellipse cx="32" cy="32" rx="29" ry="12" transform="rotate(-25 32 32)"/><ellipse cx="32" cy="32" rx="29" ry="12" transform="rotate(35 32 32)"/></svg></div>
+    </div>
+  </section>
+
+  <section class="band section reveal">
+    <div class="container">
+      <div class="head"><span class="tag">اضغطي على النقاط</span><h2>مدار القيادة</h2></div>
+      <div class="orbit" id="orbit"><div class="orbit-core" id="core" data-no-tr><small></small><b></b></div></div>
+      <div class="actions" style="margin-top:1.4rem"><button class="btn outline" onclick="go('about')">تفاصيل الفريق</button></div>
+    </div>
+  </section>
+
+  <section class="band section reveal">
+    <div class="container">
+      <div class="head"><span class="tag">مسيرة حافلة</span><h2>إنجازاتنا</h2></div>
+      <p class="hint">اضغطي الكرت للتالي، والعنوان للتفاصيل</p>
+      <div class="deck" id="deck"></div>
+      <div class="deck-bar"><button class="btn outline" onclick="nextCard()">التالي</button><b id="deckCount" dir="ltr"></b></div>
+    </div>
+  </section>
+
+  <section class="impact container reveal">
+    <h2>أثرنا بالأرقام</h2>
+    <div class="stats">
+      <div><span class="ring-num"><b data-count="14">14</b></span><span>عاماً من الإرشاد</span></div>
+      <div><span class="ring-num"><b data-count="2000" data-prefix="+">+2000</b></span><span>مستفيدة</span></div>
+      <div><span class="ring-num"><b data-count="5">5</b></span><span>لجان متخصصة</span></div>
+      <div><span class="ring-num"><b data-count="40">40</b></span><span>شراكة</span></div>
     </div>
   </section>
 </main>
 
-<!-- تسجيل دخول المنتسبات -->
+<!-- من نحن -->
+<main id="about" class="page container hidden">
+  <button class="back" onclick="go('home')">→ الرئيسية</button>
+  <section class="section">
+    <div class="head"><span class="tag">منذ 2012م</span><h2>من نحن</h2></div>
+    <div class="grid">
+      <div class="card"><h3>رؤيتنا</h3><p>أن نكون مرجعاً موثوقاً يدعم الطالبات ويبني تجربة جامعية أكثر وعياً وتنظيماً.</p></div>
+      <div class="card"><h3>رسالتنا</h3><p>إرشاد أكاديمي احترافي يطوّر تجربة الطالبة ويربط المعرفة بالتطبيق.</p></div>
+      <div class="card"><h3>أهدافنا</h3><p>توضيح الأنظمة، توجيه المسارات، تنظيم الورش، وتعزيز مهارات اتخاذ القرار.</p></div>
+    </div>
+    <h3 class="sub-title">الهيكل القيادي</h3>
+    <div class="grid" id="allLeaders"></div>
+    <h3 class="sub-title">قائدات ونائبات اللجان</h3>
+    <div class="grid" id="committeeLeads"></div>
+    <h3 class="sub-title">أعضاء اللجان</h3>
+    <div id="members"></div>
+    <h3 class="sub-title">التميز الشهري</h3>
+    <div class="grid" id="honor"></div>
+  </section>
+</main>
+
+<!-- دخول المنتسبات -->
 <main id="login" class="page container hidden">
+  <button class="back" onclick="go('home')">→ الرئيسية</button>
   <section class="section">
-    <div class="head"><h2>دخول المنتسبات</h2><p>استخدمي اسم المستخدم والرقم السري المسلّم لكِ من الإدارة.</p></div>
+    <div class="head"><h2>دخول المنتسبات</h2><p>للمالك: اكتبي <b>owner</b> والرقم السري <b>Nouf2007</b></p></div>
     <div class="panel card">
       <form id="loginForm">
-        <div class="field"><label>اسم المستخدم</label><input name="username" required></div>
-        <div class="field"><label>الرقم السري</label><input name="password" type="password" required></div>
+        <div class="field"><label for="uName">اسم المستخدم</label><input id="uName" name="username" autocomplete="username" required></div>
+        <div class="field"><label for="uPass">كلمة المرور</label><input id="uPass" name="password" type="password" autocomplete="current-password" required></div>
         <button class="btn block">تسجيل الدخول</button>
       </form>
     </div>
@@ -228,26 +332,16 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
 
 <!-- صفحة العضوة الخاصة -->
 <main id="portal" class="page container hidden">
+  <button class="back" onclick="logout()">→ تسجيل خروج</button>
   <section class="section">
     <div class="head">
       <span class="tag" id="portalCommittee"></span>
       <h2 id="portalWelcome">أهلاً</h2>
-      <p id="portalStatus"></p>
     </div>
-
     <div class="portal-grid">
-      <div class="card">
-        <h3>بياناتي</h3>
-        <p id="myInfo"></p>
-      </div>
-      <div class="card">
-        <h3>ملخص الساعات والتميز</h3>
-        <p style="font-size:1.8rem;font-weight:900;color:var(--purple)" id="totalHours">0 ساعة</p>
-        <p id="myExcellence"></p>
-      </div>
+      <div class="card"><h3>بياناتي</h3><p id="myInfo"></p></div>
+      <div class="card"><h3>ملخص الساعات والتميز</h3><p style="font-size:1.8rem;font-weight:900;color:var(--purple)" id="totalHours">0 ساعة</p><p id="myExcellence"></p></div>
     </div>
-
-    <!-- تسجيل الساعات (الخميس إلى السبت) -->
     <div class="card" style="margin-bottom:1.2rem">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
         <h3>تسجيل الساعات الأسبوعي</h3>
@@ -267,15 +361,13 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
           <select id="taskSelect"></select>
         </div>
         <div id="extraFields" class="hidden">
-          <div class="field"><label id="detailLabel">التفاصيل</label><input id="logDetail" placeholder="اكتبي التفاصيل"></div>
-          <div class="field" id="fromWhoField"><label>البونس من مين؟</label><input id="logFromWho" placeholder="اسم القائدة / المشرفة"></div>
+          <div class="field"><label id="detailLabel">التفاصيل</label><input id="logDetail"></div>
+          <div class="field" id="fromWhoField"><label>البونس من مين؟</label><input id="logFromWho"></div>
           <div class="field"><label>عدد الساعات</label><input id="logHours" type="number" step="0.5" min="0.5"></div>
         </div>
         <button class="btn block" id="submitHoursBtn">تسجيل الساعات</button>
       </form>
     </div>
-
-    <!-- سجل الساعات -->
     <div class="card" style="margin-bottom:1.2rem">
       <h3>سجل ساعاتي</h3>
       <div class="table-wrap">
@@ -285,25 +377,61 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
         </table>
       </div>
     </div>
-
-    <!-- الشهادات -->
     <div class="card">
       <h3>شهاداتي</h3>
       <div class="grid" id="certsGrid"></div>
     </div>
+  </section>
+</main>
 
-    <div class="actions" style="margin-top:1.2rem">
-      <button class="btn outline" onclick="logout()">تسجيل خروج</button>
+<!-- مدار بنمط جريدة -->
+<main id="madar" class="page container hidden">
+  <button class="back" onclick="go('home')">→ الرئيسية</button>
+  <section class="section">
+    <div class="head">
+      <span class="tag">مجلة قانونية أسبوعية</span>
+      <h2><span id="madarTitle">مجلة مدار الأسبوعية</span><button class="edit-pen" onclick="editText('madarTitle')">✎</button></h2>
+      <p><span id="madarSub">قراءات قانونية وأكاديمية بأسلوب صحفي</span><button class="edit-pen" onclick="editText('madarSub')">✎</button></p>
+    </div>
+    <div class="actions" style="margin-bottom:1.5rem">
+      <a class="btn outline hidden" id="pdfLink" target="_blank" rel="noopener">تحميل PDF</a>
+      <button class="btn outline hidden" id="editPdfBtn" onclick="editMadarPdf()">تعديل رابط PDF</button>
+      <button class="btn outline hidden" id="addArticleBtn" onclick="openModal('articleModal')">+ إضافة مقال للجريدة</button>
+      <button class="btn" onclick="openModal('subModal')">اشتركي في المجلة</button>
+    </div>
+    <div class="newspaper" id="articles"></div>
+  </section>
+</main>
+
+<!-- انضمي -->
+<main id="join" class="page container hidden">
+  <button class="back" onclick="go('home')">→ الرئيسية</button>
+  <section class="section">
+    <div class="head"><h2>طلب العضوية</h2></div>
+    <div class="panel locked" id="joinWrap">
+      <div class="lock-note" id="lockNote">
+        <div class="card"><h3>التسجيل يفتح 10 يناير 2027</h3><p>ننتظرك بإذن الله.</p></div>
+      </div>
+      <div class="card" id="joinBox">
+        <form id="joinForm">
+          <div class="field"><label for="jName">الاسم الثلاثي</label><input id="jName" name="name" required></div>
+          <div class="field"><label for="jEmail">البريد الإلكتروني</label><input id="jEmail" name="email" type="email" required></div>
+          <div class="field"><label for="jPhone">رقم الجوال</label><input id="jPhone" name="phone" type="tel" placeholder="05xxxxxxxx" required></div>
+          <div class="field"><label for="c1">اللجنة: الخيار الأول</label><select id="c1" name="firstChoice" required></select></div>
+          <div class="field"><label for="c2">اللجنة: الخيار الثاني</label><select id="c2" name="secondChoice" required></select></div>
+          <button class="btn block">إرسال الطلب</button>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <!-- نافذة الرقم السري للإدارة -->
-<div class="modal" id="pinModal">
+<div class="modal" id="pinModal" role="dialog" aria-modal="true">
   <div class="card">
     <button class="close" onclick="closeModals()">✕</button>
-    <h3>دخول الإدارة</h3>
-    <p>أدخلي الرقم السري الخاص بتعديل الموقع.</p>
+    <h3>دخول الإدارة / المالك</h3>
+    <p>أدخلي الرقم السري لفتح أزرار التعديل.</p>
     <form id="pinForm">
       <div class="field"><label>الرقم السري</label><input id="pinInput" type="password" required></div>
       <button class="btn block">فتح وضع التعديل</button>
@@ -312,7 +440,7 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
 </div>
 
 <!-- نافذة إضافة مقال لمدار -->
-<div class="modal" id="articleModal">
+<div class="modal" id="articleModal" role="dialog" aria-modal="true">
   <div class="card">
     <button class="close" onclick="closeModals()">✕</button>
     <h3>مقال جديد في مجلة مدار</h3>
@@ -324,213 +452,403 @@ footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margi
   </div>
 </div>
 
-<!-- نافذة الاشتراك في مدار -->
-<div class="modal" id="subModal">
+<div class="modal" id="regModal" role="dialog" aria-modal="true">
   <div class="card">
-    <button class="close" onclick="closeModals()">✕</button>
-    <h3>مدار على إيميلك</h3>
+    <button class="close" aria-label="إغلاق" onclick="closeModals()">✕</button>
+    <h3 id="regTitle"></h3><p id="regDesc"></p>
+    <form id="regForm">
+      <div class="field"><label for="eName">الاسم الكامل</label><input id="eName" name="name" required></div>
+      <div class="field"><label for="eEmail">البريد الإلكتروني</label><input id="eEmail" name="email" type="email" required></div>
+      <div class="field"><label for="ePhone">رقم الجوال</label><input id="ePhone" name="phone" type="tel" placeholder="05xxxxxxxx" required></div>
+      <div class="field"><label for="eMember">هل أنتِ منتسبة للوحدة؟</label>
+        <select id="eMember" name="isMember" required><option value="">اختاري</option><option value="نعم (منتسبة)">نعم</option><option value="لا (غير منتسبة)">لا</option></select></div>
+      <button class="btn block">تأكيد التسجيل</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="doneModal" role="dialog" aria-modal="true">
+  <div class="card">
+    <button class="close" aria-label="إغلاق" onclick="closeModals()">✕</button>
+    <span class="tag" id="doneKind"></span><h3 id="doneTitle"></h3><p id="doneDesc"></p>
+  </div>
+</div>
+
+<div class="modal" id="subModal" role="dialog" aria-modal="true">
+  <div class="card">
+    <button class="close" aria-label="إغلاق" onclick="closeModals()">✕</button>
+    <h3>مدار على إيميلك</h3><p>تصلك نسخة PDF مع كل عدد جديد.</p>
     <form id="subForm">
-      <div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" required></div>
+      <div class="field"><label for="sEmail">البريد الإلكتروني</label><input id="sEmail" name="email" type="email" required></div>
       <button class="btn block">اشتراك</button>
     </form>
   </div>
 </div>
 
-<!-- نافذة المساعد الذكي -->
-<div class="modal" id="aiModal">
+<div class="modal" id="aiModal" role="dialog" aria-modal="true">
   <div class="card">
     <button class="close" onclick="closeModals()">✕</button>
     <h3>المساعد الذكي للوحدة 🤖</h3>
-    <p>قريباً سيتم ربطه بتفاصيل الوحدة والإرشاد الأكاديمي للرد على استفساراتكم.</p>
+    <p>جاهز للربط بالتفاصيل التي تحددينها لاحقاً.</p>
   </div>
 </div>
 
-<!-- شريط الإدارة عند التفعيل -->
 <div class="edit-bar">
   <span>وضع التحرير</span>
   <button class="btn small" onclick="savePortalState()">حفظ في الشيت</button>
   <button class="btn small outline" onclick="toggleAdmin(false)">خروج</button>
 </div>
 
+<button class="btn bell" id="bell" onclick="latest()" aria-label="جديدنا"><svg viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button>
 <button class="ai-fab" aria-label="المساعد الذكي" onclick="openModal('aiModal')">🤖</button>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <footer>
   <p><b>وحدة الإرشاد الأكاديمي</b><br>كلية الحقوق والعلوم السياسية، جامعة الملك سعود</p>
-  <small>© 2027 جميع الحقوق محفوظة</small>
+  <p style="margin-block:.8rem">
+    <a href="https://x.com/AcademicADV" target="_blank" rel="noopener">X</a>
+    <a href="https://www.tiktok.com/@academicadv" target="_blank" rel="noopener">TikTok</a>
+  </p>
+  <small>© <span id="year">2027</span> جميع الحقوق محفوظة<br><span dir="ltr">Designed &amp; Developed by Nouf Alawad</span></small>
 </footer>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
-const $ = id => document.getElementById(id);
+document.documentElement.classList.add('js');
 
-let state = {
-  heroTitle: "إرشاد يُمكّن وأثر يُلهم",
-  heroSince: "14 عاماً في الإرشاد القانوني، منذ 2012م",
-  madarTitle: "مجلة مدار الأسبوعية",
-  madarSub: "قراءات قانونية وأكاديمية بأسلوب صحفي",
-  pdfUrl: "",
-  articles: [
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx17XcCIQuRcPRcx3EK06cljgAbFwXGpGAWwowIBnk246inDg4qi1P5niVw8tpodgCC/exec";
+const MAIL_TO = "Academicadv7@gmail.com";
+const MAIL_CC = "Noufalawad20@gmail.com";
+const JOIN_OPENS = new Date("2027-01-10T00:00:00+03:00");
+const RIDDLE_URL = "https://ksu-student.github.io/logz-alrubua-Nouf/";
+let SHEET_URL = "";
+
+const LEADERS = [
+  ["المشرف الأكاديمي","د. ود الخاطر"],
+  ["رئيسة الوحدة","مضاوي سعود الروقي"],
+  ["نائبة الرئيسة","ساره عبداللطيف بن فارس"],
+  ["نائبة الرئيسة","عهد محمد آل رشيد"],
+  ["مستشارة الوحدة","داليا البلالي"]
+];
+
+const COMMITTEES = [
+  {name:"لجنة الموارد البشرية",leader:"نورة سليمان القحطاني",deputy:"ريانه هزاع العنزي",members:["وجدان صالح الصويلح","رسيل سامي الهويدي","غادة أحمد اللحيدان","جود محمد آل فهيد","جنا عبدالعزيز آل بشر","بشرى عبدالعزيز الثنيان","أريام فهيد","ليان منصور المطيري","أروى حسين القحطاني","ريوف عبدالله العتيبي","ريماس خالد التميمي","ساره خالد الخرفي"]},
+  {name:"اللجنة الإعلامية",leader:"منى محمد الصعب",deputy:"هنادي عوض الله الحربي",members:["حصه محمد العجمي","غزيرة خالد الحافي","غلا فهد الداود","غلا بدر ابودجين","هنادي محمد ثابت","مضاوي القحطاني","بشرى عبدالله الغامدي","ريم دعيج العتيبي","نسرين حوفان الشمراني","جمانه حسن المكرمي","لميس القحطاني","غدير العويس"]},
+  {name:"لجنة الجودة والتطوير",leader:"عائشه عبدالعزيز السويد",deputy:"فاطمة محمد سفياني",members:["وعد سليمان العبد اللطيف","شهد جبريل القريشي","رهام زهير القرني","ليان سالم الحربي","نوف عبدالله آل عواض","سديم عبدالله العتيبي","لانا عبد المجيد الشدي","الجوهره فهد الجنوبي","الاء نايف العتيبي","لجين بندر البليهي","هيا عبدالله العتيبي"]},
+  {name:"لجنة إدارة المحتوى والتصميم",leader:"لينا مطلق المطيري",deputy:"يارا مشرف الرشيد",members:["جنى عبدالله القويزاني","شذى عيد آل رشيد","تذكار مرزوق العتيبي","هيفاء سعيد المطوع","رتاج عبدالعزيز التميمي","ليان سعود آل حموض","مها عصام الذواد","فاطمة صالح الكربي","أديم ماجد المطيري","نوره ابراهيم الضويحي"]},
+  {name:"لجنة العلاقات العامة والدعم اللوجستي",leader:"في خالد بن دخيل",deputy:"شجون سعد العنزي",members:["مشاعل ناصر الدوسري","حنين السلمي","نجد العنزي","ديم عبدالحميد البشر","شهد عمر بن مخاشن","غلا معيض الرزقي","مضاوي فهد القحطاني","سارة مصعب النفيعي","اريام عبدالرحمن اليوسف","جنى مبارك آل سليمان","حميده حميد الغديني","سارة خالد القحطاني"]}
+];
+
+const HONOR = [
+  ["القادة المتميزون",["الموارد البشرية: القائدة نورة القحطاني","التصميم والمحتوى: القائدة لينا المطيري، النائبة يارا الرشيد","العلاقات العامة: القائدة في بن دخيل","الجودة والتطوير: القائدة عائشة السويد، النائبة فاطمه سفياني"]],
+  ["الأعضاء المتميزون",["الموارد البشرية: ليان المطيري، ريماس التميمي، بشرى الثنيان، جود آل فهيد، رسيل سامي","التصميم والمحتوى: رتاج التميمي، فاطمة الكربي، مها الذواد، ليان آل حموض، نوره الضويحي، جنى القويزاني","العلاقات العامة: مشاعل الدوسري، نجد العنزي، غلا الرزقي، ساره النفيعي، ديم البشر","الجودة والتطوير: نوف آل عواض، سديم العتيبي، آلاء العتيبي، ليان الحربي","الإعلامية: غلا أبو دجين، بشرى الغامدي، ريم العتيبي"]],
+  ["اللجنة المتميزة",["لجنة المحتوى والتصميم"]]
+];
+
+const done = (id,kind,title,desc) => ({id,kind,title,desc,status:"ended"});
+const DEFAULT_RIDDLE = {id:"riddle-wednesday",kind:"فعالية أسبوعية",title:"لغز الربوع",desc:"قضية قانونية كل أسبوع، اختبري ذكاءك ونافسي على الصدارة.",status:"open",type:"riddle",isNew:true};
+
+let items = [
+  DEFAULT_RIDDLE,
+  done("sayr-rafd","برنامج","مبادرة سير وبرنامج رفد","تأهيل وتدريب ومساندة أكاديمية لطالبات الكلية."),
+  done("finals-motivation","برنامج","التحفيز للاختبارات النهائية","منشورات تحفيزية في أنحاء الكلية لتخفيف التوتر."),
+  done("maqam-forum","ملتقى","ملتقى مَقَام","جلسات حوارية وورشة ومعرض حول القضايا القانونية والسياسية المعاصرة (11 نوفمبر 2026م، مركز سرد الثقافي)."),
+  done("mizan-program","برنامج","برنامج ميزان","يربط القانون بالمال عبر دراسة الحالات والمعاملات المالية."),
+  done("tamakkun","ملتقى","ملتقى تمكّن","دورات تقدمها الدكتورات في المدرج والمحاميات عن بعد."),
+  done("taqneen","هاكاثون","هاكاثون تقنين","مسابقة عن بعد في صياغة العقود والمهارات القانونية."),
+  done("legal-defenses","ورشة","الدفوع القانونية المؤثرة","تدريب على مهارات المرافعة والدفوع."),
+  done("bankruptcy-procedures","دورة","إجراءات الإفلاس","دورة عملية في نظام الإفلاس وتطبيقاته."),
+  done("world-law-day","فعالية","اليوم العالمي للقانون","فعالية احتفائية في بهو الكلية."),
+  done("national-day","فعالية","اليوم الوطني","ركن احتفائي في بهو الكلية."),
+  done("world-teachers-day","فعالية","اليوم العالمي للمعلم","ركن تكريمي وتوعوي في بهو الكلية."),
+  done("awareness-forum","ملتقى","اعرف حقك في رمضان","توعية ومسابقات قانونية تطبيقية."),
+  done("jood-al-awwalin","فعالية","جود الأوّلين","احتفاء بيوم التأسيس وقيم الكرم والهوية الوطنية."),
+  done("freshmen-meet","لقاء","لقاء المستجدات","تعريف بالأنظمة واللوائح وخدمات الإرشاد.")
+];
+
+let madar = {
+  issueTitle:"مجلة مدار الأسبوعية",
+  issueSub:"قراءات قانونية وأكاديمية بأسلوب صحفي",
+  pdfUrl:"",
+  articles:[
     {
-      title: "الرقابة على الموظف.. هل لمصلحة العمل حدود؟",
-      body: "يلزم نظام حماية البيانات الشخصية المنشأة بجمع الحد الأدنى من البيانات اللازمة للغرض المحدد فقط، ولا يجوز التوسع بما يتجاوز حاجة العمل أو استخدام البيانات لغرض آخر دون مسوغ نظامي، كما تلتزم المنشأة بإجراء تقييم موثق عند الاستناد للمصلحة المشروعة مع احترام حقوق الموظف في المعرفة والوصول والتصحيح والإتلاف."
-    }
+      title:"الرقابة على الموظف.. هل لمصلحة العمل حدود؟",
+      body:"يلزم نظام حماية البيانات الشخصية المنشأة بجمع الحد الأدنى من البيانات اللازمة للغرض المحدد فقط، ولا يجوز التوسع بما يتجاوز حاجة العمل أو استخدام البيانات لغرض آخر دون مسوغ نظامي، كما تلتزم المنشأة بإجراء تقييم موثق عند الاستناد للمصلحة المشروعة مع احترام حقوق الموظف في المعرفة والوصول والتصحيح والإتلاف."
+    },
+    {title:"قراءة في الأنظمة واللوائح الجامعية",body:"أبرز التوجيهات للطالبة، وكيف تقرئين النص النظامي وتطبقينه بوعي."},
+    {title:"المهارات القانونية بين التأصيل والممارسة",body:"أهمية ربط الفهم النظري بالمنهجية في صياغة الحجج والقرارات."}
   ]
 };
 
-let currentUser = null, currentTasks = [], hoursWindowOpen = false, sealClicks = 0, sealTimer = null;
+const EN = {
+  "الرقابة على الموظف.. هل لمصلحة العمل حدود؟":"Employee Monitoring: Are There Limits to Business Interests?",
+  "دخول المنتسبات":"Member Login","اسم المستخدم":"Username","كلمة المرور":"Password","تسجيل الدخول":"Log in",
+  "تذكرتك للغز":"Your Riddle Ticket","لحل اللغز":"Solve the riddle","للتسجيل":"Registration","جديدنا":"What's New",
+  "مدار القيادة":"Leadership Orbit","اضغطي على النقاط":"Tap the dots","التالي":"Next",
+  "وحدة الإرشاد الأكاديمي":"Academic Advising Unit","الرئيسية":"Home","من نحن":"About Us",
+  "مجلة مدار":"Madar Magazine","انضمي إلينا":"Join Us","إرشاد يُمكّن":"Guidance that empowers",
+  "وأثر يُلهم":"Impact that inspires","14 عاماً في الإرشاد القانوني، منذ 2012م":"14 years of legal advising, since 2012",
+  "متاح الآن":"Open Now","مساراتنا":"Our Tracks","تصفحي المجلة":"Read the Magazine","تفاصيل الفريق":"Meet the Team",
+  "أثرنا بالأرقام":"Our Impact in Numbers","عاماً من الإرشاد":"years of advising","مستفيدة":"beneficiaries",
+  "لجان متخصصة":"specialized committees","شراكة":"partnerships","إنجازاتنا":"Our Achievements",
+  "→ الرئيسية":"← Home","منذ 2012م":"Since 2012","رؤيتنا":"Our Vision","رسالتنا":"Our Mission","أهدافنا":"Our Goals",
+  "الهيكل القيادي":"Leadership Team","قائدات ونائبات اللجان":"Committee Leaders and Deputies",
+  "أعضاء اللجان":"Committee Members","التميز الشهري":"Monthly Excellence",
+  "طلب العضوية":"Membership Application","التسجيل يفتح 10 يناير 2027":"Registration opens 10 January 2027",
+  "إرسال الطلب":"Send Application","تأكيد التسجيل":"Confirm Registration","اشتركي في المجلة":"Subscribe",
+  "كلية الحقوق والعلوم السياسية، جامعة الملك سعود":"College of Law and Political Science, King Saud University",
+  "جميع الحقوق محفوظة":"All rights reserved"
+};
 
-function go(page){
+const $ = id => document.getElementById(id);
+const LOGO = "logo22.png"; // إذا حطيتي ملف الشعار باسم logo22.png بجانب الصفحة يظهر فوراً
+document.querySelectorAll("[data-logo]").forEach(img => img.src = LOGO);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let activeItem = null, lang = "ar", currentUser = null, currentTasks = [], hoursWindowOpen = false;
+let sealClicks = 0, sealTimer = null;
+
+const NAV = [["الرئيسية","home"],["من نحن","about"],["لغز الربوع","home","programs"],["مجلة مدار","madar"],["انضمي إلينا","join"]];
+$("navLinks").innerHTML = $("mobileMenu").innerHTML = NAV.map(([t,p,s]) => `<button onclick="go('${p}','${s||""}')">${t}</button>`).join("");
+
+function go(page, section){
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== page));
   $("mobileMenu").classList.remove("open");
-  window.scrollTo(0,0);
-}
-const openModal = id => $(id).classList.add("open");
-const closeModals = () => document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-function toast(msg){
-  $("toast").textContent = msg; $("toast").classList.add("show");
-  clearTimeout(window.tTimer);
-  window.tTimer = setTimeout(() => $("toast").classList.remove("show"), 3200);
+  $("bell").classList.toggle("hidden", page !== "home");
+  if (section) $(section).scrollIntoView(); else window.scrollTo(0,0);
 }
 
-// 1) الزر المخفي ورا الشعار (5 ضغطات)
-$("secretSeal").addEventListener("click", () => {
-  sealClicks++;
-  clearTimeout(sealTimer);
-  sealTimer = setTimeout(() => sealClicks = 0, 1800);
-  if (sealClicks >= 5) {
-    sealClicks = 0;
-    openModal("pinModal");
-  }
+const person = ([role,name]) => `<div class="card"><p>${esc(role)}</p><h3>${esc(name)}</h3></div>`;
+let leader = 1, orbitTouched = false;
+function showLeader(i){
+  leader = i;
+  const [role,name] = LEADERS[i], core = $("core");
+  core.querySelector("small").textContent = T(role);
+  core.querySelector("b").textContent = T(name);
+  core.classList.remove("pop"); void core.offsetWidth; core.classList.add("pop");
+  document.querySelectorAll(".planet").forEach((p,k) => p.classList.toggle("on", k === i));
+}
+LEADERS.forEach(([role,name],i) => {
+  const a = (i / LEADERS.length) * 2 * Math.PI - Math.PI / 2, p = document.createElement("button");
+  p.type = "button"; p.className = "planet"; p.setAttribute("aria-label", name);
+  p.style.left = 50 + 43 * Math.cos(a) + "%"; p.style.top = 50 + 43 * Math.sin(a) + "%";
+  p.onclick = () => { orbitTouched = true; showLeader(i); };
+  $("orbit").appendChild(p);
 });
+setInterval(() => { if (!orbitTouched) showLeader((leader + 1) % LEADERS.length); }, 3000);
 
-$("pinForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  try {
-    const res = await post({action:"adminPinLogin", pin:$("pinInput").value});
-    if (res.ok) {
-      closeModals(); $("pinInput").value = "";
-      toggleAdmin(true);
-      toast("تم فتح وضع التعديل");
-    } else toast("الرقم السري غير صحيح");
-  } catch { toast("تعذر التحقق حالياً"); }
-});
+function render(){
+  $("allLeaders").innerHTML = LEADERS.map(person).join("");
+  showLeader(leader);
+  const open = items.filter(x => x.status === "open");
+  const ended = items.filter(x => x.status !== "open");
+  $("openGrid").innerHTML = open.map(x =>
+    `<button type="button" class="ticket" data-item="${esc(x.id)}"><span class="stub"></span><span class="body"><small>${esc(x.kind)}</small><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="go">${x.type === "riddle" ? "لحل اللغز" : "للتسجيل"}</span></span></button>`
+  ).join("") || "<p>ترقبوا برامجنا القادمة.</p>";
+  renderDeck(ended);
 
-function toggleAdmin(on){
-  document.body.classList.toggle("admin-mode", on);
-  $("editPdfBtn").classList.toggle("hidden", !on);
-  $("addArticleBtn").classList.toggle("hidden", !on);
-}
-
-function editText(key){
-  const next = prompt("عدّلي النص:", state[key] || "");
-  if (next !== null) {
-    state[key] = next;
-    renderState();
-  }
-}
-
-function editMadarPdf(){
-  const next = prompt("أدخلي رابط PDF لمجلة مدار:", state.pdfUrl || "");
-  if (next !== null) { state.pdfUrl = next.trim(); renderState(); }
-}
-
-function openAddArticle(){ openModal("articleModal"); }
-$("articleForm").addEventListener("submit", e => {
-  e.preventDefault();
-  state.articles.unshift({title:$("artTitle").value.trim(), body:$("artBody").value.trim()});
-  $("articleForm").reset(); closeModals(); renderState();
-  toast("تمت إضافة المقال، اضغطي حفظ في الشيت");
-});
-
-function renderState(){
-  $("heroTitle").textContent = state.heroTitle;
-  $("heroSince").textContent = state.heroSince;
-  $("madarTitle").textContent = state.madarTitle;
-  $("madarSub").textContent = state.madarSub;
-  $("pdfLink").classList.toggle("hidden", !state.pdfUrl);
-  if (state.pdfUrl) $("pdfLink").href = state.pdfUrl;
-  $("articles").innerHTML = (state.articles || []).map((a,i) => `
+  $("madarTitle").textContent = madar.issueTitle;
+  $("madarSub").textContent = madar.issueSub;
+  $("pdfLink").classList.toggle("hidden", !madar.pdfUrl);
+  if (madar.pdfUrl) $("pdfLink").href = madar.pdfUrl;
+  $("articles").innerHTML = (madar.articles || []).map((a,i) => `
     <article class="news-article">
       <h3>${esc(a.title)} <button class="edit-pen" onclick="deleteArticle(${i})" title="حذف">🗑</button></h3>
       <p>${esc(a.body)}</p>
     </article>`).join("");
 }
-function deleteArticle(i){
-  if (confirm("حذف هذا المقال؟")) { state.articles.splice(i,1); renderState(); }
+
+let deckPos = 0, flipping = false, ended = [];
+function renderDeck(list){
+  ended = list;
+  if (!ended.length) { $("deck").innerHTML = ""; $("deckCount").textContent = ""; return; }
+  deckPos %= ended.length;
+  $("deck").innerHTML = ended.map((x,i) => {
+    const d = (i - deckPos + ended.length) % ended.length;
+    return `<div class="card ${d > 2 ? "back-card" : ""}" style="--i:${Math.min(d,2)}" ${d ? "inert" : ""}><span class="tag">${esc(x.kind)}</span><h3><button type="button" class="title-btn" data-done="${esc(x.id)}">${esc(x.title)}</button></h3></div>`;
+  }).join("");
+  $("deckCount").textContent = `${deckPos + 1} / ${ended.length}`;
+}
+function nextCard(){
+  if (flipping || ended.length < 2) return;
+  flipping = true;
+  const card = $("deck").children[deckPos];
+  card.classList.toggle("to-left", deckPos % 2 === 1);
+  card.classList.add("flip");
+  setTimeout(() => { deckPos = (deckPos + 1) % ended.length; flipping = false; renderDeck(ended); translate(); }, 330);
+}
+$("deck").addEventListener("click", e => {
+  const t = e.target.closest("[data-done]");
+  if (!t) return nextCard();
+  const x = ended.find(i => i.id === t.dataset.done);
+  if (!x) return;
+  $("doneKind").textContent = x.kind; $("doneTitle").textContent = x.title; $("doneDesc").textContent = x.desc;
+  translate(); openModal("doneModal");
+});
+
+$("committeeLeads").innerHTML = COMMITTEES.map(c => `<div class="card"><h3>${esc(c.name)}</h3><p>القائدة: ${esc(c.leader)}<br>النائبة: ${esc(c.deputy)}</p></div>`).join("");
+$("members").innerHTML = COMMITTEES.map(c => `<details><summary>${esc(c.name)}</summary><div class="pills">${c.members.map(m => `<span>${esc(m)}</span>`).join("")}</div></details>`).join("");
+$("honor").innerHTML = HONOR.map(([t,l]) => `<div class="card"><h3>${t}</h3>${l.map(x => `<p>${esc(x)}</p>`).join("")}</div>`).join("");
+
+const options = '<option value="">اختاري</option>' + COMMITTEES.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+$("c1").innerHTML = $("c2").innerHTML = options;
+$("c1").onchange = () => {
+  [...$("c2").options].forEach(o => o.disabled = !!o.value && o.value === $("c1").value);
+  if ($("c2").value === $("c1").value) $("c2").value = "";
+};
+
+function T(s){ return lang === "en" && Object.hasOwn(EN, s.trim()) ? EN[s.trim()] : s; }
+function translate(){
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    if (n.parentElement.closest("script,[data-no-tr],#toast")) continue;
+    if (n.ar === undefined || n.nodeValue !== n.shown) n.ar = n.nodeValue;
+    n.nodeValue = n.shown = T(n.ar);
+  }
+}
+function toggleLang(){ setLang(lang === "ar" ? "en" : "ar"); }
+function setLang(next){
+  lang = next;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  render(); translate();
 }
 
+function checkJoinLock(){
+  const locked = Date.now() < JOIN_OPENS;
+  $("joinWrap").classList.toggle("locked", locked);
+  $("lockNote").classList.toggle("hidden", !locked);
+  $("joinBox").inert = locked;
+}
+function toast(msg){
+  $("toast").textContent = msg; $("toast").classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3500);
+}
+const openModal = id => $(id).classList.add("open");
+const closeModals = () => document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
+
+// زر مخفي ورا الشعار (5 ضغطات)
+$("secretSeal").addEventListener("click", () => {
+  sealClicks++;
+  clearTimeout(sealTimer);
+  sealTimer = setTimeout(() => sealClicks = 0, 1800);
+  if (sealClicks >= 5) { sealClicks = 0; openModal("pinModal"); }
+});
+$("pinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const res = await post({action:"adminPinLogin", pin:$("pinInput").value});
+    if (res.ok) { closeModals(); $("pinInput").value = ""; toggleAdmin(true); toast("تم فتح وضع التعديل"); }
+    else toast("الرقم السري غير صحيح");
+  } catch { toast("تعذر التحقق"); }
+});
+function toggleAdmin(on){
+  document.body.classList.toggle("admin-mode", on);
+  $("editPdfBtn").classList.toggle("hidden", !on);
+  $("addArticleBtn").classList.toggle("hidden", !on);
+}
+function editHeroTitle(){
+  const t1 = prompt("السطر الأول للعنوان:", "إرشاد يُمكّن");
+  if (t1 === null) return;
+  const t2 = prompt("السطر الثاني للعنوان:", "وأثر يُلهم");
+  if (t2 === null) return;
+  $("heroTitle").innerHTML = `${esc(t1)}<span>${esc(t2)}</span>`;
+}
+function editText(id){
+  const el = $(id);
+  const next = prompt("عدّلي النص:", el.textContent);
+  if (next !== null) {
+    el.textContent = next;
+    if (id === "heroSince") $("heroSince").textContent = next;
+    if (id === "madarTitle") madar.issueTitle = next;
+    if (id === "madarSub") madar.issueSub = next;
+  }
+}
+function editMadarPdf(){
+  const next = prompt("رابط PDF لمجلة مدار:", madar.pdfUrl || "");
+  if (next !== null) { madar.pdfUrl = next.trim(); render(); }
+}
+$("articleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  madar.articles.unshift({title:$("artTitle").value.trim(), body:$("artBody").value.trim()});
+  $("articleForm").reset(); closeModals(); render();
+});
+function deleteArticle(i){ if (confirm("حذف المقال؟")) { madar.articles.splice(i,1); render(); } }
 async function savePortalState(){
-  try {
-    const res = await post({action:"saveFullPortalState", state});
-    toast(res.ok ? "تم حفظ كل التعديلات في الشيت" : "تعذر الحفظ");
-  } catch { toast("تعذر الاتصال بالشيت"); }
+  const payload = { heroHtml: $("heroTitle").innerHTML, heroSince: $("heroSince").textContent, madar, items };
+  try { await post({action:"saveFullPortalState", state:payload}); toast("تم الحفظ في الشيت"); }
+  catch { toast("تعذر الحفظ"); }
 }
 
-// 2) طلب العضوية -> شيت الفرز
-$("joinForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
-  try {
-    const res = await post({action:"membershipApply", ...data});
-    if (res.ok) { e.target.reset(); toast("تم إرسال طلبك بنجاح للفرز"); }
-    else toast("تعذر الإرسال");
-  } catch { toast("تعذر الاتصال"); }
-});
+function openItem(id){
+  const x = items.find(i => i.id === id);
+  if (!x) return;
+  if (x.type === "riddle") { location.href = RIDDLE_URL; return; }
+  activeItem = x;
+  $("regTitle").textContent = x.title; $("regDesc").textContent = x.desc;
+  openModal("regModal");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-item]"); if (b) openItem(b.dataset.item); });
+function latest(){ const open = items.filter(x => x.status === "open"); const x = open.find(i => i.isNew) || open[0]; if (x) openItem(x.id); }
 
-// 3) الاشتراك في مدار
-$("subForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
-  try {
-    await post({action:"subscribeMadarPdf", ...data});
-    e.target.reset(); closeModals(); toast("تم اشتراكك في مدار");
-  } catch { toast("تعذر الاشتراك"); }
-});
+const toEnglish = s => s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+async function post(payload){
+  const res = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+  return res.json();
+}
+function handle(formId, build, success){
+  $(formId).addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, data = Object.fromEntries(new FormData(form));
+    if (data.phone !== undefined) {
+      data.phone = toEnglish(data.phone).replace(/\s/g,"");
+      if (!/^05\d{8}$/.test(data.phone)) { toast("رقم الجوال لازم 10 أرقام ويبدأ بـ 05"); return; }
+    }
+    const btn = form.querySelector("button"); btn.disabled = true;
+    try { await post(build(data)); toast(success); form.reset(); closeModals(); }
+    catch { toast("ما انرسل الطلب"); }
+    finally { btn.disabled = false; }
+  });
+}
+handle("joinForm", d => ({action:"membershipApply", sheetUrl:SHEET_URL, ...d}), "تم استلام طلب العضوية");
+handle("regForm", d => ({action:"registerItem", itemId:activeItem.id, itemTitle:activeItem.title, notifyEmail:MAIL_TO, ccEmail:MAIL_CC, ...d}), "تم تسجيلك بنجاح");
+handle("subForm", d => ({action:"subscribeMadarPdf", notifyEmail:MAIL_TO, ...d}), "تم اشتراكك في مدار");
 
-// 4) دخول المنتسبات
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
+  const form = e.target, btn = form.querySelector("button"); btn.disabled = true;
   try {
-    const res = await post({action:"memberLogin", ...data});
-    if (!res.ok) return toast("اسم المستخدم أو الرقم السري غير صحيح");
-    currentUser = res.user;
-    currentTasks = res.tasks || [];
-    hoursWindowOpen = !!res.hoursWindowOpen;
+    const out = await post({action:"memberLogin", ...Object.fromEntries(new FormData(form))});
+    if (!out.ok) return toast("اسم المستخدم أو كلمة المرور غير صحيحة");
+    currentUser = out.user; currentTasks = out.tasks || []; hoursWindowOpen = !!out.hoursWindowOpen;
     if (currentUser.isAdmin) toggleAdmin(true);
-    renderPortal(res.hoursLog || [], res.certificates || []);
-    e.target.reset();
-    go("portal");
+    renderPortal(out.hoursLog || [], out.certificates || []);
+    form.reset(); go("portal");
   } catch { toast("تعذر تسجيل الدخول"); }
+  finally { btn.disabled = false; }
 });
-
 function renderPortal(hoursLog, certs){
   $("portalWelcome").textContent = "أهلاً " + currentUser.name;
   $("portalCommittee").textContent = currentUser.committee + (currentUser.role ? " | " + currentUser.role : "");
   $("myInfo").innerHTML = `الاسم: <b>${esc(currentUser.name)}</b><br>البريد: ${esc(currentUser.email)}<br>الجوال: ${esc(currentUser.phone)}`;
   const total = hoursLog.reduce((s,x) => s + (Number(x.hours)||0), 0);
   $("totalHours").textContent = total + " ساعة";
-  $("myExcellence").innerHTML = `حالة التميز: <span class="badge ${currentUser.excellence === "نعم" ? "ok" : "warn"}">${esc(currentUser.excellence || "لا")}</span>`;
-
+  $("myExcellence").innerHTML = `التميز: <span class="badge ${currentUser.excellence === "نعم" ? "ok" : "warn"}">${esc(currentUser.excellence || "لا")}</span>`;
   const canLog = hoursWindowOpen || currentUser.isAdmin;
-  $("hoursWindowBadge").textContent = hoursWindowOpen ? "مفتوح (الخميس إلى السبت)" : "مغلق (يفتح الخميس)";
+  $("hoursWindowBadge").textContent = hoursWindowOpen ? "مفتوح (الخميس–السبت)" : "مغلق (يفتح الخميس)";
   $("hoursWindowBadge").className = "badge " + (hoursWindowOpen ? "ok" : "warn");
   $("submitHoursBtn").disabled = !canLog;
-
   $("taskSelect").innerHTML = currentTasks.length
     ? currentTasks.map(t => `<option value="${esc(t.title)}" data-hours="${t.hours}">${esc(t.title)} (${t.hours} ساعة)</option>`).join("")
-    : `<option value="">لا توجد مهام مضافة للجنة حالياً</option>`;
-
+    : `<option value="">لا توجد مهام مضافة للجنة</option>`;
   $("hoursTable").innerHTML = hoursLog.length
     ? hoursLog.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.type)}</td><td>${esc(h.detail)}</td><td>${esc(h.fromWho)}</td><td>${esc(h.hours)}</td><td>${esc(h.status)}</td></tr>`).join("")
     : `<tr><td colspan="6">لا توجد ساعات مسجلة بعد.</td></tr>`;
-
   $("certsGrid").innerHTML = certs.length
-    ? certs.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p><b>البرنامج:</b> ${esc(c.program)}<br><b>السبب:</b> ${esc(c.reason)}<br><b>التاريخ:</b> ${esc(c.date)}</p>${c.pdfUrl ? `<a class="btn small" href="${esc(c.pdfUrl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ""}</div>`).join("")
-    : `<p>لا توجد شهادات مضافة حالياً.</p>`;
+    ? certs.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p>البرنامج: ${esc(c.program)}<br>السبب: ${esc(c.reason)}<br>التاريخ: ${esc(c.date)}</p>${c.pdfUrl ? `<a class="btn small" href="${esc(c.pdfUrl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ""}</div>`).join("")
+    : `<p>لا توجد شهادات مضافة.</p>`;
 }
-
 function toggleLogFields(){
   const t = $("logType").value;
   $("taskField").classList.toggle("hidden", t !== "مهمة");
@@ -538,7 +856,6 @@ function toggleLogFields(){
   $("fromWhoField").classList.toggle("hidden", t !== "بونس");
   $("detailLabel").textContent = t === "بونس" ? "سبب البونس" : "وش كُلّفتِ فيه؟";
 }
-
 $("hoursForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (!currentUser) return;
@@ -546,56 +863,37 @@ $("hoursForm").addEventListener("submit", async e => {
   let detail = "", fromWho = "", hours = 0;
   if (type === "مهمة") {
     const opt = $("taskSelect").selectedOptions[0];
-    if (!opt || !opt.value) return toast("اختاري مهمة أولاً");
-    detail = opt.value;
-    hours = Number(opt.dataset.hours) || 0;
+    if (!opt || !opt.value) return toast("اختاري مهمة");
+    detail = opt.value; hours = Number(opt.dataset.hours) || 0;
   } else {
     detail = $("logDetail").value.trim();
     fromWho = type === "بونس" ? $("logFromWho").value.trim() : "";
     hours = Number($("logHours").value) || 0;
-    if (!detail || !hours) return toast("أكملي التفاصيل وعدد الساعات");
   }
-  try {
-    const res = await post({
-      action:"logHours",
-      username: currentUser.username,
-      name: currentUser.name,
-      committee: currentUser.committee,
-      type, detail, fromWho, hours,
-      adminOverride: currentUser.isAdmin
-    });
-    if (res.ok) {
-      toast("تم تسجيل الساعات");
-      $("hoursForm").reset(); toggleLogFields();
-      renderPortal(res.hoursLog || [], []);
-    } else toast(res.error === "HOURS_CLOSED" ? "تسجيل الساعات مغلق (يفتح الخميس إلى السبت)" : "تعذر التسجيل");
-  } catch { toast("تعذر الاتصال"); }
+  const res = await post({action:"logHours", username:currentUser.username, name:currentUser.name, committee:currentUser.committee, type, detail, fromWho, hours, adminOverride:currentUser.isAdmin});
+  if (res.ok) { toast("تم تسجيل الساعات"); $("hoursForm").reset(); toggleLogFields(); renderPortal(res.hoursLog || [], []); }
+  else toast(res.error === "HOURS_CLOSED" ? "تسجيل الساعات مغلق (يفتح الخميس–السبت)" : "تعذر التسجيل");
 });
-
-function logout(){
-  currentUser = null;
-  toggleAdmin(false);
-  go("home");
-}
-
-async function post(body){
-  const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
-  return r.json();
-}
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function logout(){ currentUser = null; toggleAdmin(false); go("home"); }
 
 async function loadConfig(){
-  renderState();
+  render();
   try {
-    const r = await fetch(SCRIPT_URL + "?action=portalConfig&t=" + Date.now());
+    const r = await fetch(SCRIPT_URL + "?action=portalConfig&t=" + Date.now(), {cache:"no-store"});
     const data = await r.json();
     if (data.ok && data.config) {
-      state = {...state, ...data.config};
-      renderState();
+      if (data.config.heroHtml) $("heroTitle").innerHTML = data.config.heroHtml;
+      if (data.config.heroSince) $("heroSince").textContent = data.config.heroSince;
+      if (data.config.madar) madar = {...madar, ...data.config.madar};
+      if (Array.isArray(data.config.items) && data.config.items.length) items = data.config.items;
+      render();
     }
-    if (typeof data.hoursWindowOpen === "boolean") hoursWindowOpen = data.hoursWindowOpen;
+    if (data.membershipSheetUrl) SHEET_URL = data.membershipSheetUrl;
   } catch {}
 }
+
+$("year").textContent = new Date().getFullYear();
+checkJoinLock();
 loadConfig();
 </script>
 </body>

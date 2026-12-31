@@ -1,1379 +1,602 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <title>وحدة الإرشاد الأكاديمي | كلية الحقوق والعلوم السياسية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <style>
-    :root {
-      --bg-dark: #1A0E20;
-      --purple-deep: #6B377B;
-      --purple-mid: #88619F;
-      --lavender-soft: #F2E7FE;
-      --cream: #F9F9F3;
-      --card-glass: rgba(45, 23, 56, 0.76);
-      --border-glass: rgba(242, 231, 254, 0.22);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وحدة الإرشاد الأكاديمي | كلية الحقوق والعلوم السياسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#6B377B; --purple-mid:#88619F; --lavender:#F2E7FE; --soft:#FAF7FE;
+  --white:#fff; --ink:#2A1731; --muted:#6C5E73; --line:#E9DDF3;
+  --ok:#16794f; --ok-bg:#e6f7ef; --warn:#8a5a00; --warn-bg:#fff6e0;
+  --shadow:0 10px 30px rgba(107,55,123,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:'Tajawal',sans-serif;background:var(--white);color:var(--ink);line-height:1.7;overflow-x:hidden}
+.hidden{display:none!important}
+.container{width:min(100%,68rem);margin:0 auto;padding-inline:clamp(1rem,4vw,2rem)}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.35}
+p{margin:0}
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* الشريط العلوي */
+.navbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.45rem;font-weight:900;color:var(--purple);cursor:pointer;background:none;border:0;font-size:.88rem;padding:0}
+.nav-links{display:none;gap:.3rem}
+.nav-links button{background:none;border:0;color:var(--ink);font-weight:700;padding:.45rem .8rem;border-radius:999px;cursor:pointer}
+.nav-links button:hover{background:var(--lavender);color:var(--purple)}
+.nav-ic{display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--purple);cursor:pointer;height:2.4rem;width:2.4rem;font-size:1.1rem}
+.menu-btn{width:2.4rem;height:2.4rem;border:0;background:none;color:var(--purple);font-size:1.5rem;cursor:pointer}
+.mobile-menu{display:none;flex-direction:column;padding-bottom:.8rem}
+.mobile-menu.open{display:flex}
+.mobile-menu button{background:none;border:0;border-top:1px solid var(--line);text-align:start;padding:.8rem 0;font-weight:800;color:var(--ink);cursor:pointer}
+@media(min-width:860px){.nav-links{display:flex}.menu-btn,.mobile-menu{display:none!important}}
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-dark);
-      font-size: clamp(15px, 14px + 0.45vw, 18px);
-    }
+/* الأزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.7rem 1.5rem;border-radius:999px;border:0;background:linear-gradient(120deg,#8a4fa0,#b48ccc);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.2s;box-shadow:0 8px 22px rgba(136,97,159,.28)}
+.btn:hover{transform:translateY(-2px)}
+.btn.outline{background:var(--lavender);color:var(--purple);box-shadow:none}
+.btn.small{padding:.4rem .9rem;font-size:.82rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 
-    body {
-      margin: 0;
-      font-family: 'Tajawal', sans-serif;
-      color: var(--cream);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -8%, rgba(136, 97, 159, 0.36) 0%, transparent 70%),
-        radial-gradient(circle at 88% 28%, rgba(107, 55, 123, 0.3) 0%, transparent 52%),
-        radial-gradient(circle at 12% 72%, rgba(136, 97, 159, 0.2) 0%, transparent 55%),
-        linear-gradient(180deg, #1A0E20 0%, #24132C 52%, #170C1C 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+/* الواجهة */
+.hero{position:relative;text-align:center;padding-block:2.4rem 3.2rem}
+.seal{position:relative;width:13rem;height:13rem;margin:0 auto 1.2rem;cursor:pointer;user-select:none}
+.seal .core{position:absolute;inset:12%;border-radius:50%;background:linear-gradient(145deg,#6B377B,#a77cc0);display:grid;place-items:center;box-shadow:0 16px 35px rgba(107,55,123,.32);color:#fff}
+.seal .core svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:2.1}
+.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);color:var(--ink)}
+.hero h1 span{display:block;color:var(--purple)}
+.since{color:var(--muted);margin:.5rem 0 1.4rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 
-    html[dir="ltr"] body { font-family: 'Tajawal', 'Times New Roman', serif; }
+/* الأقسام والكروت */
+.section{padding-block:clamp(2rem,5vw,3.4rem)}
+.band{background:var(--soft)}
+.head{text-align:center;margin-bottom:1.6rem}
+.tag{display:inline-block;color:var(--purple-mid);font-weight:800;font-size:.8rem;margin-bottom:.35rem}
+.head h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.55rem}
+.card h3{font-size:1.12rem;font-weight:900;color:var(--purple)}
+.card p{color:var(--muted);font-size:.93rem}
+.badge{display:inline-block;padding:.2rem .7rem;border-radius:999px;font-size:.78rem;font-weight:800}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
 
-    /* ========== حركة النزول التدريجية للكلام والعناصر عند التمرير ========== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* وضع التحرير (أيقونة القلم) */
+.edit-pen{display:none;margin-inline-start:.4rem;border:0;background:var(--lavender);color:var(--purple);border-radius:50%;width:1.75rem;height:1.75rem;cursor:pointer;font-size:.85rem;align-items:center;justify-content:center}
+body.admin-mode .edit-pen{display:inline-flex}
+.edit-bar{position:fixed;bottom:1rem;inset-inline-start:1rem;z-index:960;display:none;gap:.45rem;align-items:center;background:#2A1731;color:#fff;padding:.55rem .9rem;border-radius:999px;box-shadow:0 12px 28px rgba(42,23,49,.35)}
+body.admin-mode .edit-bar{display:flex}
 
-    /* ========== الجرس العائم المهتز في الصفحة الرئيسية ========== */
-    @keyframes bellRing {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      15% { transform: rotate(15deg) scale(1.06); }
-      30% { transform: rotate(-13deg) scale(1.06); }
-      45% { transform: rotate(9deg) scale(1.03); }
-      60% { transform: rotate(-7deg) scale(1.02); }
-      75% { transform: rotate(4deg) scale(1); }
-    }
+/* مجلة مدار بنمط جريدة */
+.newspaper{column-count:1;column-gap:1.6rem}
+@media(min-width:760px){.newspaper{column-count:2}}
+.news-article{break-inside:avoid;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--purple);border-radius:.9rem;padding:1.15rem;margin-bottom:1rem}
+.news-article h3{font-size:1.15rem;margin-bottom:.35rem}
 
-    .floating-bell {
-      position: fixed;
-      bottom: 1.4rem;
-      left: 1.4rem;
-      z-index: 880;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.1rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--lavender-soft);
-      background: linear-gradient(135deg, #88619F, #6B377B);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(107, 55, 123, 0.58);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    html[dir="ltr"] .floating-bell { left: auto; right: 1.4rem; }
-    .floating-bell:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(136, 97, 159, 0.7); }
-    .floating-bell.ringing .bell-icon { display: inline-block; animation: bellRing 0.85s ease; }
+/* بوابة العضوة */
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-bottom:1.2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.65rem;border-bottom:1px solid var(--line);text-align:start}
+th{background:var(--soft);color:var(--purple);font-weight:800}
 
-    /* ========== الشريط العلوي ========== */
-    .navbar {
-      position: sticky; top: 0; z-index: 900;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
-      background: rgba(26, 14, 32, 0.88);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-glass);
-    }
+/* النماذج والنوافذ */
+.panel{max-width:30rem;margin:0 auto}
+.field{margin-bottom:.85rem}
+label{display:block;font-weight:800;font-size:.85rem;margin-bottom:.25rem;color:var(--purple)}
+input,select,textarea{width:100%;padding:.7rem .85rem;border-radius:.8rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:.96rem}
+textarea{min-height:6rem;resize:vertical}
+.modal{position:fixed;inset:0;z-index:1000;background:rgba(42,23,49,.55);display:none;place-items:center;padding:1rem}
+.modal.open{display:grid}
+.modal .card{width:min(100%,28rem);max-height:90vh;overflow-y:auto;position:relative}
+.close{position:absolute;top:.8rem;inset-inline-end:.8rem;border:0;background:var(--lavender);color:var(--purple);border-radius:.6rem;width:2rem;height:2rem;cursor:pointer}
 
-    .nav-btn-icon {
-      width: 2.65rem; height: 2.65rem; border-radius: 0.8rem;
-      border: 1px solid var(--border-glass); background: rgba(242, 231, 254, 0.08);
-      color: var(--cream); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: 0.25s;
-    }
-    .nav-btn-icon:hover { background: var(--purple-mid); border-color: var(--lavender-soft); }
-    .nav-btn-icon span { width: 1.15rem; height: 2px; background: var(--cream); border-radius: 2px; }
+/* زر المساعد الذكي العائم */
+.ai-fab{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:920;width:3.5rem;height:3.5rem;border-radius:50%;border:0;background:linear-gradient(135deg,#6B377B,#a77cc0);color:#fff;font-size:1.5rem;box-shadow:0 12px 26px rgba(107,55,123,.35);cursor:pointer}
 
-    .nav-brand-mini {
-      display: flex; align-items: center; gap: 8px;
-      font-weight: 800; font-size: 0.88rem; color: var(--lavender-soft); cursor: pointer;
-    }
-    .nav-brand-mini img { height: 1.8rem; width: auto; filter: brightness(0) invert(1); }
-
-    .lang-btn {
-      padding: 0.45rem 1rem; border-radius: 999px;
-      border: 1.5px solid rgba(242, 231, 254, 0.38);
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.5));
-      color: var(--cream); font-family: inherit; font-size: 0.82rem; font-weight: 900;
-      letter-spacing: 0.8px; cursor: pointer; transition: 0.25s;
-    }
-    .lang-btn:hover { background: var(--purple-mid); }
-
-    /* ========== القائمة الجانبية (الثلاث خطوط) ========== */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(12, 6, 16, 0.74);
-      backdrop-filter: blur(6px); z-index: 950; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
-    .side-drawer {
-      position: fixed; top: 0; bottom: 0; right: 0;
-      width: min(82vw, 20.5rem);
-      background: linear-gradient(180deg, #2B1736 0%, #190D20 100%);
-      border-left: 1px solid var(--border-glass); padding: 1.4rem 1.2rem;
-      z-index: 960; display: flex; flex-direction: column; justify-content: space-between;
-      transform: translateX(105%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: -15px 0 40px rgba(0, 0, 0, 0.65);
-    }
-    html[dir="ltr"] .side-drawer {
-      right: auto; left: 0; border-left: none; border-right: 1px solid var(--border-glass);
-      transform: translateX(-105%); box-shadow: 15px 0 40px rgba(0, 0, 0, 0.65);
-    }
-    .side-drawer.open { transform: translateX(0); }
-
-    .drawer-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 1rem; border-bottom: 1px solid var(--border-glass);
-    }
-    .drawer-close {
-      width: 2.2rem; height: 2.2rem; border-radius: 0.6rem;
-      border: 1px solid var(--border-glass); background: rgba(255, 255, 255, 0.06);
-      color: var(--cream); font-size: 1.1rem; cursor: pointer;
-    }
-
-    .drawer-links { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.2rem; }
-    .drawer-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.85rem 1rem; border-radius: 0.9rem;
-      background: rgba(242, 231, 254, 0.05); border: 1px solid transparent;
-      color: var(--cream); text-decoration: none; font-weight: 800; font-size: 0.94rem;
-      cursor: pointer; transition: 0.2s;
-    }
-    .drawer-link:hover {
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.38), rgba(107, 55, 123, 0.55));
-      border-color: rgba(242, 231, 254, 0.38);
-    }
-
-    .container { width: min(100%, 68rem); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
-
-    /* ========== الواجهة الرئيسية الخفيفة ========== */
-    .hero { padding: clamp(2.4rem, 6vw, 4.4rem) 0 clamp(1.8rem, 4.5vw, 3rem); text-align: center; }
-
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 0.42rem 1.15rem; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.24), rgba(107, 55, 123, 0.34));
-      border: 1px solid rgba(242, 231, 254, 0.3); color: var(--lavender-soft);
-      font-size: 0.8rem; font-weight: 800; margin-bottom: 1.2rem;
-    }
-
-    .hero-logo {
-      width: clamp(9.5rem, 24vw, 13.5rem); height: auto;
-      filter: brightness(0) invert(1) drop-shadow(0 10px 28px rgba(136, 97, 159, 0.5));
-      user-select: none; margin: 0 auto 0.85rem; display: block;
-    }
-
-    .hero-slogan {
-      font-size: clamp(1.6rem, 3.8vw, 2.45rem); font-weight: 900;
-      margin: 0.2rem 0 0.7rem;
-      background: linear-gradient(180deg, #FFFFFF 15%, #F2E7FE 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      line-height: 1.35;
-    }
-
-    .hero-brief {
-      max-width: 37rem; margin: 0 auto 1.75rem;
-      font-size: clamp(0.95rem, 1.8vw, 1.05rem); line-height: 1.75;
-      color: rgba(249, 249, 243, 0.86); font-weight: 500;
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2rem; }
-
-    .cta-primary {
-      padding: 0.85rem 1.85rem; border-radius: 0.95rem; border: none;
-      background: linear-gradient(135deg, #88619F, #6B377B);
-      border-bottom: 3px solid var(--lavender-soft); color: #fff;
-      font-family: inherit; font-size: 0.96rem; font-weight: 900;
-      cursor: pointer; text-decoration: none;
-      box-shadow: 0 12px 28px rgba(107, 55, 123, 0.52); transition: 0.25s;
-    }
-    .cta-primary:hover { transform: translateY(-2px); }
-
-    .cta-secondary {
-      padding: 0.85rem 1.65rem; border-radius: 0.95rem;
-      border: 1.5px solid rgba(242, 231, 254, 0.36);
-      background: rgba(242, 231, 254, 0.08); color: var(--lavender-soft);
-      font-family: inherit; font-size: 0.96rem; font-weight: 800;
-      cursor: pointer; text-decoration: none; transition: 0.25s;
-    }
-    .cta-secondary:hover { background: rgba(242, 231, 254, 0.16); color: #fff; }
-
-    /* ========== الأقسام والكاردات ========== */
-    .section { padding: clamp(2rem, 4.5vw, 3.2rem) 0; }
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.4rem;
-    }
-    .section-title-group .section-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 900;
-      color: var(--lavender-soft); background: rgba(136, 97, 159, 0.24);
-      border: 1px solid rgba(242, 231, 254, 0.25); padding: 3px 12px;
-      border-radius: 999px; margin-bottom: 0.35rem;
-    }
-    .section-title { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 900; color: #fff; }
-    .section-sub { margin: 0.3rem 0 0; font-size: 0.86rem; color: rgba(249, 249, 243, 0.78); }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 1.05rem;
-    }
-    .item-card {
-      background: var(--card-glass); border: 1px solid var(--border-glass);
-      border-radius: 1.25rem; padding: 1.25rem 1.2rem;
-      backdrop-filter: blur(14px); display: flex; flex-direction: column;
-      justify-content: space-between; gap: 0.95rem;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .item-card:hover { transform: translateY(-3px); border-color: rgba(242, 231, 254, 0.45); }
-    .item-card.featured-card {
-      background: linear-gradient(150deg, rgba(107, 55, 123, 0.68), rgba(29, 15, 36, 0.94));
-      border: 1.5px solid var(--lavender-soft);
-    }
-
-    .card-top-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 0.45rem; }
-    .status-badge { font-size: 0.7rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
-    .status-open { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
-    .status-archive { background: rgba(242, 231, 254, 0.12); color: var(--lavender-soft); border: 1px solid rgba(242, 231, 254, 0.28); }
-
-    .item-card h3 { margin: 0.25rem 0 0.35rem; font-size: 1.1rem; font-weight: 900; color: #fff; }
-    .item-card p { margin: 0; font-size: 0.84rem; line-height: 1.75; color: rgba(249, 249, 243, 0.86); }
-
-    .card-btn {
-      width: 100%; padding: 0.7rem 0.9rem; border-radius: 0.8rem;
-      border: 1px solid rgba(242, 231, 254, 0.32);
-      background: linear-gradient(135deg, rgba(136, 97, 159, 0.35), rgba(107, 55, 123, 0.55));
-      color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800;
-      cursor: pointer; text-decoration: none; text-align: center; transition: 0.2s;
-    }
-    .card-btn:hover { background: var(--purple-mid); }
-
-    /* ========== الترجمة الرقمية لمسيرتنا الحافلة ========== */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 0.9rem;
-    }
-    .metric-card {
-      background: linear-gradient(160deg, rgba(136, 97, 159, 0.18), rgba(34, 18, 42, 0.88));
-      border: 1px solid var(--border-glass);
-      border-radius: 1.2rem;
-      padding: 1.25rem 0.95rem;
-      text-align: center;
-      backdrop-filter: blur(12px);
-    }
-    .metric-num {
-      font-size: clamp(1.6rem, 3.3vw, 2.2rem);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.15;
-    }
-    .metric-lbl {
-      font-size: 0.8rem;
-      color: var(--lavender-soft);
-      font-weight: 700;
-      margin-top: 0.35rem;
-      line-height: 1.5;
-    }
-
-    /* ========== الهيكلة القيادية والأعضاء القابلون للطي بسهم خفيف ========== */
-    .org-box {
-      background: var(--card-glass); border: 1px solid var(--border-glass);
-      border-radius: 1.25rem; padding: 1.35rem 1.25rem; margin-bottom: 1.25rem;
-    }
-    .org-box h3 { margin: 0 0 0.9rem; font-size: 1.08rem; font-weight: 900; color: var(--lavender-soft); }
-
-    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
-    .lead-chip {
-      background: rgba(242, 231, 254, 0.06); border: 1px solid rgba(242, 231, 254, 0.18);
-      border-radius: 0.9rem; padding: 0.8rem 0.9rem;
-    }
-    .lead-role { font-size: 0.72rem; color: var(--lavender-soft); font-weight: 800; }
-    .lead-name { font-size: 0.92rem; color: #fff; font-weight: 900; margin-top: 3px; }
-
-    .accordion-list { display: flex; flex-direction: column; gap: 0.65rem; }
-    .acc-item {
-      background: rgba(25, 13, 31, 0.72); border: 1px solid rgba(242, 231, 254, 0.2);
-      border-radius: 0.95rem; overflow: hidden;
-    }
-    .acc-header {
-      width: 100%; background: none; border: none; color: #fff;
-      padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between;
-      font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: right;
-    }
-    .acc-header:hover { background: rgba(136, 97, 159, 0.14); }
-    .acc-arrow { font-size: 0.85rem; color: var(--lavender-soft); transition: transform 0.25s ease; }
-    .acc-item.open .acc-arrow { transform: rotate(180deg); }
-    .acc-body { display: none; padding: 0.2rem 1rem 0.95rem; border-top: 1px solid rgba(242, 231, 254, 0.1); }
-    .acc-item.open .acc-body { display: block; }
-    .members-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }
-    .member-pill {
-      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
-      background: rgba(136, 97, 159, 0.22); color: var(--cream); font-weight: 600;
-    }
-
-    /* ========== قارئ مجلة مدار الأسبوعية ========== */
-    .magazine-box {
-      background: linear-gradient(160deg, rgba(48, 25, 60, 0.88), rgba(24, 12, 30, 0.96));
-      border: 1.5px solid rgba(242, 231, 254, 0.35);
-      border-radius: 1.35rem; padding: 1.5rem 1.35rem;
-    }
-    .mag-masthead {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 0.75rem; padding-bottom: 0.95rem;
-      border-bottom: 1px solid rgba(242, 231, 254, 0.22); margin-bottom: 1.15rem;
-    }
-    .mag-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-    .mag-article {
-      background: rgba(242, 231, 254, 0.05); border: 1px solid rgba(242, 231, 254, 0.16);
-      border-radius: 1rem; padding: 1.05rem; margin-bottom: 0.85rem;
-    }
-    .mag-article h4 { margin: 0 0 0.35rem; font-size: 0.98rem; color: var(--lavender-soft); font-weight: 900; }
-    .mag-article p { margin: 0; font-size: 0.85rem; line-height: 1.8; color: rgba(249,249,243,0.88); }
-
-    /* ========== النوافذ والمودالات ========== */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(14, 7, 18, 0.84);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
-      z-index: 1000; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
-    }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-
-    .modal-card {
-      background: linear-gradient(145deg, rgba(107, 55, 123, 0.35), rgba(28, 15, 34, 0.98));
-      border: 1.5px solid var(--lavender-soft); border-radius: 1.25rem;
-      padding: 1.5rem 1.3rem; width: 100%; max-width: 26rem;
-      position: relative; max-height: 90vh; overflow-y: auto;
-    }
-    .modal-close-x {
-      position: absolute; top: 12px; left: 12px; width: 2rem; height: 2rem;
-      border-radius: 0.6rem; border: 1px solid var(--border-glass);
-      background: rgba(255,255,255,0.08); color: #fff; cursor: pointer;
-    }
-    html[dir="ltr"] .modal-close-x { left: auto; right: 12px; }
-
-    .field { margin-bottom: 0.8rem; }
-    label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 0.8rem; color: var(--lavender-soft); }
-    input[type="text"], input[type="tel"], input[type="email"], select {
-      width: 100%; padding: 0.68rem 0.8rem; border-radius: 0.7rem;
-      border: 1.5px solid var(--border-glass); background: rgba(20, 10, 26, 0.88);
-      color: #fff; font-size: max(15px, 0.9rem); font-family: inherit; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--lavender-soft); }
-
-    /* ضبابية تسجيل العضوية حتى 1 يناير */
-    .blur-wrapper { position: relative; border-radius: 1.25rem; overflow: hidden; }
-    .blur-content { filter: blur(7px); pointer-events: none; user-select: none; opacity: 0.55; }
-    .blur-notice-overlay {
-      position: absolute; inset: 0; z-index: 5;
-      background: rgba(20, 10, 26, 0.68); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 1.5rem;
-    }
-    .blur-notice-box {
-      background: linear-gradient(145deg, rgba(107, 55, 123, 0.78), rgba(34, 18, 42, 0.96));
-      border: 1.5px solid var(--lavender-soft); border-radius: 1.15rem;
-      padding: 1.4rem 1.2rem; max-width: 26rem; box-shadow: 0 14px 36px rgba(0,0,0,0.6);
-    }
-
-    /* لغز الربوع */
-    .riddle-view { padding: 1.2rem 0 2.5rem; display: flex; flex-direction: column; align-items: center; }
-    .back-bar { width: min(100%, 30rem); display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
-    .back-btn {
-      padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--border-glass);
-      background: rgba(242, 231, 254, 0.08); color: var(--lavender-soft);
-      font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-    }
-    .app-wrapper { width: min(100%, 30rem); display: flex; flex-direction: column; align-items: center; }
-    .riddle-card {
-      background: linear-gradient(180deg, rgba(136, 97, 159, 0.14) 0%, transparent 30%), rgba(36, 20, 44, 0.96);
-      border: 1.5px solid rgba(242, 231, 254, 0.32); border-radius: 1.25rem;
-      padding: 1.2rem 1.25rem 1.4rem; width: 100%;
-    }
-    .btn {
-      width: 100%; padding: 0.75rem; border: none; border-radius: 0.75rem;
-      background: linear-gradient(135deg, #88619F, #6B377B);
-      border-bottom: 3px solid var(--lavender-soft); color: #fff;
-      font-size: 0.92rem; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 4px;
-    }
-    .magnifier-lens {
-      border: 1.5px solid rgba(242, 231, 254, 0.4); border-right: 4px solid var(--lavender-soft);
-      border-radius: 0.8rem; padding: 0.9rem; background: rgba(43, 24, 52, 0.45);
-      margin-bottom: 0.75rem; white-space: pre-wrap;
-    }
-
-    .footer { margin-top: 2.2rem; padding: 1.8rem 1rem 2.8rem; border-top: 1px solid var(--border-glass); text-align: center; }
-    .social-row { display: flex; justify-content: center; gap: 0.65rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .social-pill {
-      padding: 0.4rem 0.95rem; border-radius: 999px; background: rgba(242, 231, 254, 0.08);
-      border: 1px solid var(--border-glass); color: var(--lavender-soft);
-      font-size: 0.76rem; font-weight: 800; text-decoration: none; direction: ltr;
-    }
-    .signature { font-size: 0.75rem; color: rgba(249, 249, 243, 0.78); line-height: 1.8; }
-    .credit { margin-top: 0.65rem; font-size: 0.68rem; letter-spacing: 0.6px; color: rgba(249, 249, 243, 0.55); }
-
-    .toast {
-      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(20px);
-      background: #1A0F20; color: #fff; border: 1.5px solid var(--lavender-soft);
-      padding: 0.625rem 1rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 700;
-      z-index: 1200; opacity: 0; pointer-events: none; transition: 0.3s;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .hidden { display: none !important; }
-  </style>
+.toast{position:fixed;bottom:5.2rem;left:50%;transform:translateX(-50%);z-index:1200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:.8rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1}
+footer{background:var(--lavender);text-align:center;padding:2rem 1rem 5rem;margin-top:2rem;color:var(--purple)}
+</style>
 </head>
 <body>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- الشريط العلوي -->
-  <header class="navbar">
-    <button type="button" class="nav-btn-icon" aria-label="القائمة" onclick="toggleDrawer(true)">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-brand-mini" onclick="navigatePage('homePage')">
-      <img src="Logo22.png" alt="وحدة الإرشاد الأكاديمي">
-      <span data-i18n="navBrand">وحدة الإرشاد الأكاديمي</span>
-    </div>
-
-    <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
-  </header>
-
-  <!-- القائمة الجانبية (الثلاث خطوط) -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="side-drawer" id="sideDrawer">
-    <div>
-      <div class="drawer-header">
-        <strong style="color: var(--lavender-soft); font-size: 0.95rem;" data-i18n="menuTitle">التنقل السريع</strong>
-        <button type="button" class="drawer-close" onclick="toggleDrawer(false)">✕</button>
-      </div>
-      <nav class="drawer-links">
-        <a class="drawer-link" onclick="navigatePage('homePage')"><span data-i18n="navHome">الرئيسية</span></a>
-        <a class="drawer-link" onclick="navigatePage('aboutPage')"><span data-i18n="navAbout">من نحن</span></a>
-        <a class="drawer-link" onclick="navigatePage('homePage', 'activeSection')"><span data-i18n="navActive">برامجنا المتاحة</span></a>
-        <a class="drawer-link" onclick="navigatePage('madarPage')"><span data-i18n="navMadar">مجلتنا الأسبوعية مدار</span></a>
-        <a class="drawer-link" onclick="navigatePage('homePage', 'achievementsSection')"><span data-i18n="navAchievements">إنجازات الوحدة</span></a>
-        <a class="drawer-link" onclick="navigatePage('joinPage')"><span data-i18n="navJoin">انضمي إلينا</span></a>
+<header class="navbar">
+  <div class="container">
+    <div class="nav-in">
+      <button class="brand" onclick="go('home')">وحدة الإرشاد الأكاديمي</button>
+      <nav class="nav-links">
+        <button onclick="go('home')">الرئيسية</button>
+        <button onclick="go('madar')">مجلة مدار</button>
+        <button onclick="go('join')">انضمي إلينا</button>
+        <button onclick="go('login')">بوابة المنتسبات</button>
       </nav>
+      <button class="nav-ic" aria-label="دخول المنتسبات" onclick="go('login')">👤</button>
+      <button class="menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
     </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <button onclick="go('home')">الرئيسية</button>
+      <button onclick="go('madar')">مجلة مدار</button>
+      <button onclick="go('join')">انضمي إلينا</button>
+      <button onclick="go('login')">بوابة المنتسبات</button>
+    </nav>
+  </div>
+</header>
 
-    <div style="font-size: 0.72rem; color: rgba(249,249,243,0.6); text-align: center; border-top: 1px solid var(--border-glass); padding-top: 0.8rem;">
-      <span data-i18n="drawerFooter">كلية الحقوق والعلوم السياسية — جامعة الملك سعود</span>
-    </div>
-  </aside>
-
-  <!-- الجرس العائم المهتز في الصفحة الرئيسية (يودي لجديدنا / اللغز أو الورشة أو البرنامج المتاح) -->
-  <button type="button" class="floating-bell" id="floatingBellBtn" onclick="goToLatestHighlight()" aria-label="جديدنا">
-    <span class="bell-icon">🔔</span>
-    <span id="floatingBellLabel">جديدنا</span>
-  </button>
-
-  <!-- =========================================================
-       1. الصفحة الرئيسية (الواجهة الجديدة والمتاحة فقط + المجلة + الإنجازات + الترجمة الرقمية)
-       ========================================================= -->
-  <main id="homePage">
-
-    <!-- الواجهة الرئيسية -->
-    <section class="hero container reveal">
-      <div class="hero-pill">
-        <span>⚖️</span>
-        <span data-i18n="heroBadge">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
-      </div>
-
-      <img src="Logo22.png" alt="شعار وحدة الإرشاد الأكاديمي" class="hero-logo">
-
-      <h1 class="hero-slogan" data-i18n="heroSlogan">إرشاد يُمكّن وأثر يُلهم</h1>
-
-      <p class="hero-brief" data-i18n="heroBrief">
-        أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني منذ 2012م. للمزيد من التفاصيل زوري صفحة من نحن.
-      </p>
-
-      <div class="hero-actions">
-        <button type="button" class="cta-primary" onclick="navigatePage('joinPage')" data-i18n="btnJoin">✨ انضمي إلينا</button>
-        <button type="button" class="cta-secondary" onclick="navigatePage('aboutPage')" data-i18n="btnMoreAbout">من نحن</button>
-      </div>
-    </section>
-
-    <!-- جديدنا والمتاح الآن (فقط الأشياء المتاحة والجديدة) -->
-    <section class="section container reveal" id="activeSection">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-tag">متاح الآن</span>
-          <h2 class="section-title">جديدنا وبرامجنا المتاحة</h2>
-          <p class="section-sub">الفعاليات والورش والبرامج الجديدة والمتاحة للمشاركة حالياً</p>
-        </div>
-      </div>
-      <div class="cards-grid" id="activeItemsGrid"></div>
-    </section>
-
-    <!-- مجلتنا الأسبوعية مدار (بدون جرس في الواجهة) -->
-    <section class="section container reveal" id="madarSection">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-tag">إصدار أسبوعي</span>
-          <h2 class="section-title">مجلتنا الأسبوعية مدار</h2>
-        </div>
-      </div>
-      <div class="cards-grid" id="madarGrid"></div>
-    </section>
-
-    <!-- إنجازات الوحدة (تضم الفعاليات والورش والبرامج المنتهية بشكل أنيق بدون تكديس الواجهة) -->
-    <section class="section container reveal" id="achievementsSection">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-tag">مسيرة حافلة</span>
-          <h2 class="section-title">إنجازات الوحدة</h2>
-          <p class="section-sub">محطات وبرامج وورش وفعاليات نفذتها الوحدة وأثرت في مسيرة الطالبات</p>
-        </div>
-      </div>
-      <div class="cards-grid" id="achievementsGrid"></div>
-    </section>
-
-    <!-- الترجمة الرقمية لمسيرتنا الحافلة -->
-    <section class="section container reveal" id="metricsSection">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-tag">أرقام وأثر</span>
-          <h2 class="section-title">الترجمة الرقمية لمسيرتنا الحافلة</h2>
-        </div>
-      </div>
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-num">14</div>
-          <div class="metric-lbl">عاماً في الإرشاد القانوني</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">+2000</div>
-          <div class="metric-lbl">مستفيدة من داخل وخارج الوحدة</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">5</div>
-          <div class="metric-lbl">لجان متخصصة</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">40</div>
-          <div class="metric-lbl">شراكة</div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =========================================================
-       2. صفحة من نحن الكاملة (About Page)
-       ========================================================= -->
-  <section id="aboutPage" class="section container hidden">
-    <div class="back-bar" style="width: 100%;">
-      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
-      <span style="color: var(--lavender-soft); font-weight: 800; font-size: 0.85rem;">من نحن</span>
-    </div>
-
-    <div class="section-head reveal">
-      <div class="section-title-group">
-        <span class="section-tag">14 عاماً في الإرشاد القانوني • منذ 2012م</span>
-        <h2 class="section-title">وحدة الإرشاد الأكاديمي</h2>
+<!-- الرئيسية -->
+<main id="home" class="page">
+  <section class="hero container">
+    <!-- الزر المخفي ورا الشعار: اضغطي الشعار 5 مرات -->
+    <div class="seal" id="secretSeal" title="وحدة الإرشاد الأكاديمي">
+      <div class="core">
+        <svg viewBox="0 0 64 64"><path d="M32 10v44M20 55h24M12 16h40M12 16l-7 18h14zM52 16l-7 18h14z"/></svg>
       </div>
     </div>
-
-    <div class="cards-grid reveal" style="margin-bottom: 1.35rem;">
-      <div class="item-card featured-card">
-        <div>
-          <span class="status-badge status-archive">14 عاماً من الخبرة</span>
-          <h3>الريادة والتأسيس</h3>
-          <p>أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني والأكاديمي في كلية الحقوق والعلوم السياسية.</p>
-        </div>
-      </div>
-      <div class="item-card">
-        <div>
-          <span class="status-badge status-archive">رؤيتنا</span>
-          <h3>مرجع موثوق</h3>
-          <p>أن نكون مرجعاً موثوقاً في دعم الطالبات، وبناء تجربة جامعية أكثر وعياً وتنظيماً.</p>
-        </div>
-      </div>
-      <div class="item-card">
-        <div>
-          <span class="status-badge status-archive">رسالتنا</span>
-          <h3>ربط المعرفة بالتطبيق</h3>
-          <p>تقديم إرشاد أكاديمي احترافي يسهم في تطوير تجربة الطالبة داخل الكلية، ويربط المعرفة بالتطبيق.</p>
-        </div>
-      </div>
-      <div class="item-card">
-        <div>
-          <span class="status-badge status-archive">أهدافنا</span>
-          <h3>توجيه وتمكين</h3>
-          <p>توضيح الأنظمة والإجراءات، توجيه الخطط والمسارات، تنظيم اللقاءات والورش، وتعزيز مهارات التنظيم واتخاذ القرار.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- الهيكلة القيادية والمشرف الأكاديمي وقائدات اللجان -->
-    <div class="org-box reveal">
-      <h3>الهيكل القيادي والمشرف الأكاديمي</h3>
-      <div class="lead-grid" style="margin-bottom: 1rem;">
-        <div class="lead-chip">
-          <div class="lead-role">المشرف الأكاديمي</div>
-          <div class="lead-name">د. ود الخاطر</div>
-        </div>
-        <div class="lead-chip">
-          <div class="lead-role">رئيسة وحدة الإرشاد الأكاديمي</div>
-          <div class="lead-name">مضاوي سعود الروقي</div>
-        </div>
-        <div class="lead-chip">
-          <div class="lead-role">نائبة رئيسة وحدة الإرشاد الأكاديمي</div>
-          <div class="lead-name">ساره عبداللطيف بن فارس</div>
-        </div>
-        <div class="lead-chip">
-          <div class="lead-role">نائبة رئيسة وحدة الإرشاد الأكاديمي</div>
-          <div class="lead-name">عهد محمد آل رشيد</div>
-        </div>
-        <div class="lead-chip">
-          <div class="lead-role">مستشارة وحدة الإرشاد الأكاديمي</div>
-          <div class="lead-name">داليا البلالي</div>
-        </div>
-      </div>
-
-      <h3 style="margin-top: 1.1rem;">قائدات ونائبات اللجان</h3>
-      <div class="lead-grid" id="leadersCommitteesGrid"></div>
-    </div>
-
-    <!-- أعضاء اللجان: اسم اللجنة فوق وبجانبه سهم خفيف لفتح الأسماء -->
-    <div class="org-box reveal">
-      <h3>أعضاء اللجان</h3>
-      <div class="accordion-list" id="membersAccordion"></div>
-    </div>
-
-    <!-- التميز الشهري -->
-    <div class="org-box reveal">
-      <h3>التميز الشهري</h3>
-      <div class="cards-grid" id="honorCardsGrid"></div>
+    <h1><span id="heroTitle">إرشاد يُمكّن وأثر يُلهم</span> <button class="edit-pen" onclick="editText('heroTitle')">✎</button></h1>
+    <p class="since"><span id="heroSince">14 عاماً في الإرشاد القانوني، منذ 2012م</span> <button class="edit-pen" onclick="editText('heroSince')">✎</button></p>
+    <div class="actions">
+      <button class="btn" onclick="go('join')">انضمي إلينا</button>
+      <button class="btn outline" onclick="go('madar')">مجلة مدار</button>
+      <button class="btn outline" onclick="go('login')">بوابة المنتسبات</button>
     </div>
   </section>
 
-  <!-- =========================================================
-       3. صفحة مجلة مدار القانونية الأسبوعية (مع اشتراك PDF هنا)
-       ========================================================= -->
-  <section id="madarPage" class="section container hidden">
-    <div class="back-bar" style="width: 100%;">
-      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
-    </div>
-
-    <div class="magazine-box reveal">
-      <div class="mag-masthead">
-        <div>
-          <span class="status-badge status-archive">مجلة قانونية أسبوعية</span>
-          <h2 id="madarIssueTitle" style="margin:0.35rem 0 0.2rem; font-size:1.55rem; font-weight:900;">مجلة مدار — العدد الأسبوعي</h2>
-          <p id="madarIssueSub" style="margin:0; font-size:0.82rem; color:rgba(249,249,243,0.78);">قراءات ومقالات ونشرات قانونية وأكاديمية بأسلوب صحيفة متخصصة</p>
-        </div>
-        <div class="mag-actions">
-          <a id="madarPdfLink" href="#" target="_blank" rel="noopener" class="cta-secondary hidden">📄 تحميل نسخة PDF</a>
-          <button type="button" class="cta-primary" onclick="openPdfSubscribeModal()">🔔 اشتراك دوري للـ PDF</button>
-        </div>
-      </div>
-
-      <div id="madarArticlesContainer"></div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       4. صفحة انضمي إلينا (ضبابية حتى 1 يناير)
-       ========================================================= -->
-  <section id="joinPage" class="section container hidden">
-    <div class="back-bar" style="width: 100%;">
-      <button type="button" class="back-btn" onclick="navigatePage('homePage')">→ العودة للرئيسية</button>
-      <button type="button" class="back-btn" onclick="copyJoinLink()">🔗 نسخ رابط التسجيل</button>
-    </div>
-
-    <div class="blur-wrapper reveal">
-      <div class="blur-notice-overlay">
-        <div class="blur-notice-box">
-          <div style="font-size: 1.6rem; margin-bottom: 0.4rem;">⏳</div>
-          <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem; font-weight: 900; color: #fff;">
-            فتح تسجيل العضوية لدينا لم يحن وقته سيكون التسجيل متاح في تاريخ 1 يناير باذن الله
-          </h3>
-          <p style="margin: 0; font-size: 0.8rem; color: var(--lavender-soft); line-height: 1.7;">
-            الرابط مخصص لنشر طلبات العضوية وسيتم ربط ردوده بقوقل شيت مباشرة.
-          </p>
-        </div>
-      </div>
-
-      <div class="blur-content org-box" style="margin: 0;">
-        <h3>نموذج طلب الانضمام لوحدة الإرشاد الأكاديمي</h3>
-        <form id="joinForm" onsubmit="submitJoinForm(event)">
-          <div class="field">
-            <label>الاسم الثلاثي:</label>
-            <input type="text" id="joinName" required placeholder="أدخلي اسمك الكامل">
-          </div>
-          <div class="field">
-            <label>البريد الإلكتروني:</label>
-            <input type="email" id="joinEmail" required placeholder="name@example.com">
-          </div>
-          <div class="field">
-            <label>رقم الجوال:</label>
-            <input type="tel" id="joinPhone" required placeholder="05xxxxxxxx">
-          </div>
-          <div class="field">
-            <label>اللجنة المرغوب الانتساب لها (الخيار الأول):</label>
-            <select id="joinCommittee1" required onchange="validateSecondCommittee()">
-              <option value="">اختاري اللجنة الأولى</option>
-              <option value="لجنة الموارد البشرية">لجنة الموارد البشرية</option>
-              <option value="لجنة الجودة والتطوير">لجنة الجودة والتطوير</option>
-              <option value="اللجنة الإعلامية">اللجنة الإعلامية</option>
-              <option value="لجنة إدارة المحتوى والتصميم">لجنة إدارة المحتوى والتصميم</option>
-              <option value="لجنة العلاقات العامة والدعم اللوجستي">لجنة العلاقات العامة والدعم اللوجستي</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>الخيار الثاني (لجنة ثانية — يشترط أن تختلف عن الأولى):</label>
-            <select id="joinCommittee2" required>
-              <option value="">اختاري اللجنة الثانية</option>
-              <option value="لجنة الموارد البشرية">لجنة الموارد البشرية</option>
-              <option value="لجنة الجودة والتطوير">لجنة الجودة والتطوير</option>
-              <option value="اللجنة الإعلامية">اللجنة الإعلامية</option>
-              <option value="لجنة إدارة المحتوى والتصميم">لجنة إدارة المحتوى والتصميم</option>
-              <option value="لجنة العلاقات العامة والدعم اللوجستي">لجنة العلاقات العامة والدعم اللوجستي</option>
-            </select>
-          </div>
-          <button type="submit" class="btn">إرسال طلب العضوية</button>
-        </form>
+  <section class="band section">
+    <div class="container">
+      <div class="head"><span class="tag">نبذة سريعة</span><h2>خدماتنا</h2></div>
+      <div class="grid">
+        <div class="card"><h3>إرشاد أكاديمي</h3><p>دعم الطالبات وتوضيح الخطط والأنظمة واللوائح.</p></div>
+        <div class="card"><h3>مجلة مدار</h3><p>قراءات قانونية أسبوعية بنمط الجريدة أو PDF.</p><button class="btn small outline" onclick="go('madar')">تصفح المجلة</button></div>
+        <div class="card"><h3>بوابة المنتسبات</h3><p>تسجيل الساعات (الخميس إلى السبت)، البونس، والشهادات.</p><button class="btn small outline" onclick="go('login')">دخول العضوات</button></div>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- =========================================================
-       5. فعالية لغز الربوع التفاعلية
-       ========================================================= -->
-  <section id="riddleGameView" class="riddle-view container hidden">
-    <div class="back-bar">
-      <button type="button" class="back-btn" onclick="navigatePage('homePage', 'activeSection')">→ العودة للرئيسية</button>
-      <span style="font-size: 0.78rem; color: var(--lavender-soft); font-weight: 800;">فعالية لغز الربوع</span>
+<!-- مجلة مدار بنمط الجريدة -->
+<main id="madar" class="page container hidden">
+  <section class="section">
+    <div class="head">
+      <span class="tag">مجلة قانونية أسبوعية</span>
+      <h2><span id="madarTitle">مجلة مدار الأسبوعية</span> <button class="edit-pen" onclick="editText('madarTitle')">✎</button></h2>
+      <p><span id="madarSub">قراءات قانونية وأكاديمية بأسلوب صحفي</span> <button class="edit-pen" onclick="editText('madarSub')">✎</button></p>
     </div>
-
-    <div class="app-wrapper">
-      <div class="riddle-card" id="userInfoStep">
-        <div style="text-align:center;">
-          <img src="Logo22.png" alt="شعار الوحدة" style="width:7.5rem; filter:brightness(0) invert(1); margin:0 auto 0.5rem; display:block;">
-          <h2 style="margin:0 0 0.25rem; font-size:1.35rem; font-weight:900;">لغز الربوع 🕵️‍♀️</h2>
-          <p style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8);">شاركي معنا حل لغز اليوم واحصلي على هديتك</p>
-        </div>
-
-        <div id="formFields">
-          <div class="field">
-            <label>الاسم الثلاثي:</label>
-            <input type="text" id="userName" placeholder="أدخلي اسمك الكامل">
-          </div>
-          <div class="field">
-            <label>رقم الجوال:</label>
-            <input type="tel" id="userPhone" placeholder="05xxxxxxxx" inputmode="numeric" maxlength="10">
-          </div>
-          <button type="button" class="btn" onclick="startQuiz()">🔍 فتح ملف القضية</button>
-        </div>
-      </div>
-
-      <div class="riddle-card hidden" id="quizStep">
-        <div class="magnifier-lens" id="qText"></div>
-        <div id="options"></div>
-        <div id="result" style="margin-top:0.8rem; text-align:center;"></div>
-      </div>
+    <div class="actions" style="margin-bottom:1.4rem">
+      <a class="btn outline hidden" id="pdfLink" target="_blank" rel="noopener">تحميل نسخة PDF</a>
+      <button class="btn outline hidden" id="editPdfBtn" onclick="editMadarPdf()">تعديل رابط PDF</button>
+      <button class="btn outline hidden" id="addArticleBtn" onclick="openAddArticle()">+ إضافة مقال للجريدة</button>
+      <button class="btn" onclick="openModal('subModal')">اشتركي في المجلة</button>
     </div>
+    <div class="newspaper" id="articles"></div>
   </section>
+</main>
 
-  <!-- =========================================================
-       6. نافذة التسجيل المباشر للفعاليات والورش والبرامج المتاحة
-       ========================================================= -->
-  <div class="modal-overlay" id="regModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button type="button" class="modal-close-x" onclick="closeRegModal()">✕</button>
-      <span class="status-badge status-open">متاحة للتسجيل</span>
-      <h3 id="regModalTitle" style="margin:0.55rem 0 0.25rem; font-size:1.15rem; font-weight:900;">التسجيل</h3>
-      <p id="regModalDesc" style="margin:0 0 1rem; font-size:0.8rem; color:rgba(249,249,243,0.8); line-height:1.65;"></p>
-
-      <form id="eventRegForm" onsubmit="submitEventRegistration(event)">
-        <div class="field">
-          <label>الاسم الكامل:</label>
-          <input type="text" id="regName" required placeholder="أدخلي اسمك الكامل">
-        </div>
-        <div class="field">
-          <label>البريد الإلكتروني:</label>
-          <input type="email" id="regEmail" required placeholder="name@example.com">
-        </div>
-        <div class="field">
-          <label>رقم الجوال:</label>
-          <input type="tel" id="regPhone" required placeholder="05xxxxxxxx">
-        </div>
-        <div class="field">
-          <label>هل أنتِ منتسبة للنادي / الوحدة؟</label>
-          <select id="regMember" required>
+<!-- انضمي إلينا (يروح لشيت الفرز) -->
+<main id="join" class="page container hidden">
+  <section class="section">
+    <div class="head"><h2>طلب العضوية</h2><p>تُرسل بياناتك مباشرة إلى لجنة الموارد البشرية للفرز.</p></div>
+    <div class="panel card">
+      <form id="joinForm">
+        <div class="field"><label>الاسم الثلاثي</label><input name="name" required></div>
+        <div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" required></div>
+        <div class="field"><label>رقم الجوال</label><input name="phone" type="tel" placeholder="05xxxxxxxx" required></div>
+        <div class="field"><label>الخيار الأول</label>
+          <select name="firstChoice" required>
             <option value="">اختاري</option>
-            <option value="نعم (منتسبة)">نعم (منتسبة)</option>
-            <option value="لا (غير منتسبة)">لا (غير منتسبة)</option>
+            <option>لجنة الموارد البشرية</option>
+            <option>اللجنة الإعلامية</option>
+            <option>لجنة الجودة والتطوير</option>
+            <option>لجنة إدارة المحتوى والتصميم</option>
+            <option>لجنة العلاقات العامة والدعم اللوجستي</option>
           </select>
         </div>
-        <button type="submit" class="btn">تأكيد التسجيل</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       7. نافذة الاشتراك الدوري بنسخة PDF لمجلة مدار (داخل صفحة المجلة)
-       ========================================================= -->
-  <div class="modal-overlay" id="pdfSubModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button type="button" class="modal-close-x" onclick="closePdfSubscribeModal()">✕</button>
-      <div style="font-size:1.5rem; margin-bottom:0.35rem;">📰</div>
-      <h3 style="margin:0 0 0.4rem; font-size:1.1rem; font-weight:900;">الاشتراك في مجلة مدار (PDF)</h3>
-      <p style="margin:0 0 1rem; font-size:0.84rem; color:rgba(249,249,243,0.86); line-height:1.75;">
-        هل ترغبي أن تصلكِ المجلة بشكل دوري عن طريق الإيميل؟ إذا سجلتِ إيميلكِ سيتم إرسال نسخة PDF تلقائياً عند إضافة عدد جديد.
-      </p>
-
-      <form id="pdfSubForm" onsubmit="submitPdfSubscription(event)">
-        <div class="field">
-          <label>البريد الإلكتروني:</label>
-          <input type="email" id="pdfSubEmail" required placeholder="example@ksu.edu.sa">
+        <div class="field"><label>الخيار الثاني</label>
+          <select name="secondChoice" required>
+            <option value="">اختاري</option>
+            <option>لجنة الموارد البشرية</option>
+            <option>اللجنة الإعلامية</option>
+            <option>لجنة الجودة والتطوير</option>
+            <option>لجنة إدارة المحتوى والتصميم</option>
+            <option>لجنة العلاقات العامة والدعم اللوجستي</option>
+          </select>
         </div>
-        <button type="submit" class="btn">نعم، اشترك في وصول المجلة</button>
+        <button class="btn block">إرسال الطلب</button>
       </form>
     </div>
-  </div>
+  </section>
+</main>
 
-  <!-- التذييل -->
-  <footer class="footer container reveal">
-    <div class="social-row">
-      <a class="social-pill" href="https://x.com/AcademicADV" target="_blank" rel="noopener">X @AcademicADV</a>
-      <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">in @AcademicADV</a>
-      <a class="social-pill" href="https://www.tiktok.com/@academicadv" target="_blank" rel="noopener">TikTok @academicadv</a>
+<!-- تسجيل دخول المنتسبات -->
+<main id="login" class="page container hidden">
+  <section class="section">
+    <div class="head"><h2>دخول المنتسبات</h2><p>استخدمي اسم المستخدم والرقم السري المسلّم لكِ من الإدارة.</p></div>
+    <div class="panel card">
+      <form id="loginForm">
+        <div class="field"><label>اسم المستخدم</label><input name="username" required></div>
+        <div class="field"><label>الرقم السري</label><input name="password" type="password" required></div>
+        <button class="btn block">تسجيل الدخول</button>
+      </form>
     </div>
-    <div class="signature">
-      &copy; 2026 <span data-i18n="footerOrg">وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية</span>
-      <div class="credit" dir="ltr">Designed &amp; Developed by Nouf Alawad</div>
+  </section>
+</main>
+
+<!-- صفحة العضوة الخاصة -->
+<main id="portal" class="page container hidden">
+  <section class="section">
+    <div class="head">
+      <span class="tag" id="portalCommittee"></span>
+      <h2 id="portalWelcome">أهلاً</h2>
+      <p id="portalStatus"></p>
     </div>
-  </footer>
+
+    <div class="portal-grid">
+      <div class="card">
+        <h3>بياناتي</h3>
+        <p id="myInfo"></p>
+      </div>
+      <div class="card">
+        <h3>ملخص الساعات والتميز</h3>
+        <p style="font-size:1.8rem;font-weight:900;color:var(--purple)" id="totalHours">0 ساعة</p>
+        <p id="myExcellence"></p>
+      </div>
+    </div>
+
+    <!-- تسجيل الساعات (الخميس إلى السبت) -->
+    <div class="card" style="margin-bottom:1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h3>تسجيل الساعات الأسبوعي</h3>
+        <span class="badge" id="hoursWindowBadge"></span>
+      </div>
+      <form id="hoursForm" style="margin-top:.8rem">
+        <div class="field">
+          <label>نوع التسجيل</label>
+          <select id="logType" onchange="toggleLogFields()">
+            <option value="مهمة">مهمة من مهام لجنتي</option>
+            <option value="بونس">بونس</option>
+            <option value="مهمة أخرى">مهمة أخرى</option>
+          </select>
+        </div>
+        <div class="field" id="taskField">
+          <label>اختاري المهمة (الساعات محسوبة تلقائياً)</label>
+          <select id="taskSelect"></select>
+        </div>
+        <div id="extraFields" class="hidden">
+          <div class="field"><label id="detailLabel">التفاصيل</label><input id="logDetail" placeholder="اكتبي التفاصيل"></div>
+          <div class="field" id="fromWhoField"><label>البونس من مين؟</label><input id="logFromWho" placeholder="اسم القائدة / المشرفة"></div>
+          <div class="field"><label>عدد الساعات</label><input id="logHours" type="number" step="0.5" min="0.5"></div>
+        </div>
+        <button class="btn block" id="submitHoursBtn">تسجيل الساعات</button>
+      </form>
+    </div>
+
+    <!-- سجل الساعات -->
+    <div class="card" style="margin-bottom:1.2rem">
+      <h3>سجل ساعاتي</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>التفاصيل</th><th>من</th><th>الساعات</th><th>الحالة</th></tr></thead>
+          <tbody id="hoursTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- الشهادات -->
+    <div class="card">
+      <h3>شهاداتي</h3>
+      <div class="grid" id="certsGrid"></div>
+    </div>
+
+    <div class="actions" style="margin-top:1.2rem">
+      <button class="btn outline" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </section>
+</main>
+
+<!-- نافذة الرقم السري للإدارة -->
+<div class="modal" id="pinModal">
+  <div class="card">
+    <button class="close" onclick="closeModals()">✕</button>
+    <h3>دخول الإدارة</h3>
+    <p>أدخلي الرقم السري الخاص بتعديل الموقع.</p>
+    <form id="pinForm">
+      <div class="field"><label>الرقم السري</label><input id="pinInput" type="password" required></div>
+      <button class="btn block">فتح وضع التعديل</button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة إضافة مقال لمدار -->
+<div class="modal" id="articleModal">
+  <div class="card">
+    <button class="close" onclick="closeModals()">✕</button>
+    <h3>مقال جديد في مجلة مدار</h3>
+    <form id="articleForm">
+      <div class="field"><label>العنوان</label><input id="artTitle" required></div>
+      <div class="field"><label>المحتوى</label><textarea id="artBody" required></textarea></div>
+      <button class="btn block">نشر المقال</button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة الاشتراك في مدار -->
+<div class="modal" id="subModal">
+  <div class="card">
+    <button class="close" onclick="closeModals()">✕</button>
+    <h3>مدار على إيميلك</h3>
+    <form id="subForm">
+      <div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" required></div>
+      <button class="btn block">اشتراك</button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة المساعد الذكي -->
+<div class="modal" id="aiModal">
+  <div class="card">
+    <button class="close" onclick="closeModals()">✕</button>
+    <h3>المساعد الذكي للوحدة 🤖</h3>
+    <p>قريباً سيتم ربطه بتفاصيل الوحدة والإرشاد الأكاديمي للرد على استفساراتكم.</p>
+  </div>
+</div>
+
+<!-- شريط الإدارة عند التفعيل -->
+<div class="edit-bar">
+  <span>وضع التحرير</span>
+  <button class="btn small" onclick="savePortalState()">حفظ في الشيت</button>
+  <button class="btn small outline" onclick="toggleAdmin(false)">خروج</button>
+</div>
+
+<button class="ai-fab" aria-label="المساعد الذكي" onclick="openModal('aiModal')">🤖</button>
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p><b>وحدة الإرشاد الأكاديمي</b><br>كلية الحقوق والعلوم السياسية، جامعة الملك سعود</p>
+  <small>© 2027 جميع الحقوق محفوظة</small>
+</footer>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
-  const MAIL_TO = "Academicadv7@gmail.com";
-  const MAIL_CC = "Noufalawad20@gmail.com";
-  let MEMBERSHIP_SHEET_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
+const $ = id => document.getElementById(id);
 
-  const LEADERS_COMMITTEES = [
-    { committee: "لجنة الموارد البشرية", leader: "نورة سليمان القحطاني", deputy: "ريانه هزاع العنزي" },
-    { committee: "اللجنة الإعلامية", leader: "منى محمد الصعب", deputy: "هنادي عوض الله الحربي" },
-    { committee: "لجنة الجودة والتطوير", leader: "عائشه عبدالعزيز السويد", deputy: "فاطمة محمد سفياني" },
-    { committee: "لجنة إدارة المحتوى والتصميم", leader: "لينا مطلق المطيري", deputy: "يارا مشرف الرشيد" },
-    { committee: "لجنة العلاقات العامة والدعم اللوجستي", leader: "في خالد بن دخيل", deputy: "شجون سعد العنزي" }
-  ];
-
-  const ORG_COMMITTEES = [
+let state = {
+  heroTitle: "إرشاد يُمكّن وأثر يُلهم",
+  heroSince: "14 عاماً في الإرشاد القانوني، منذ 2012م",
+  madarTitle: "مجلة مدار الأسبوعية",
+  madarSub: "قراءات قانونية وأكاديمية بأسلوب صحفي",
+  pdfUrl: "",
+  articles: [
     {
-      name: "لجنة الموارد البشرية",
-      members: ["وجدان صالح الصويلح", "رسيل سامي الهويدي", "غادة أحمد اللحيدان", "جود محمد آل فهيد", "جنا عبدالعزيز آل بشر", "بشرى عبدالعزيز الثنيان", "أريام فهيد", "ليان منصور المطيري", "أروى حسين القحطاني", "ريوف عبدالله العتيبي", "ريماس خالد التميمي", "ساره خالد الخرفي"]
-    },
-    {
-      name: "اللجنة الإعلامية",
-      members: ["حصه محمد العجمي", "غزيرة خالد الحافي", "غلا فهد الداود", "غلا بدر ابودجين", "هنادي محمد ثابت", "مضاوي القحطاني", "بشرى عبدالله الغامدي", "ريم دعيج العتيبي", "نسرين حوفان الشمراني", "جمانه حسن المكرمي", "لميس القحطاني", "غدير العويس"]
-    },
-    {
-      name: "لجنة الجودة والتطوير",
-      members: ["وعد سليمان العبد اللطيف", "شهد جبريل القريشي", "رهام زهير القرني", "ليان سالم الحربي", "نوف عبدالله آل عواض", "سديم عبدالله العتيبي", "لانا عبد المجيد الشدي", "الجوهره فهد الجنوبي", "الاء نايف العتيبي", "لجين بندر البليهي", "هيا عبدالله العتيبي"]
-    },
-    {
-      name: "لجنة إدارة المحتوى والتصميم",
-      members: ["جنى عبدالله القويزاني", "شذى عيد آل رشيد", "تذكار مرزوق العتيبي", "هيفاء سعيد المطوع", "رتاج عبدالعزيز التميمي", "ليان سعود آل حموض", "مها عصام الذواد", "فاطمة صالح الكربي", "أديم ماجد المطيري", "نوره ابراهيم الضويحي"]
-    },
-    {
-      name: "لجنة العلاقات العامة والدعم اللوجستي",
-      members: ["مشاعل ناصر الدوسري", "حنين السلمي", "نجد العنزي", "ديم عبدالحميد البشر", "شهد عمر بن مخاشن", "غلا معيض الرزقي", "مضاوي فهد القحطاني", "سارة مصعب النفيعي", "اريام عبدالرحمن اليوسف", "جنى مبارك آل سليمان", "حميده حميد الغديني", "سارة خالد القحطاني"]
+      title: "الرقابة على الموظف.. هل لمصلحة العمل حدود؟",
+      body: "يلزم نظام حماية البيانات الشخصية المنشأة بجمع الحد الأدنى من البيانات اللازمة للغرض المحدد فقط، ولا يجوز التوسع بما يتجاوز حاجة العمل أو استخدام البيانات لغرض آخر دون مسوغ نظامي، كما تلتزم المنشأة بإجراء تقييم موثق عند الاستناد للمصلحة المشروعة مع احترام حقوق الموظف في المعرفة والوصول والتصحيح والإتلاف."
     }
-  ];
+  ]
+};
 
-  const HONOR_DATA = {
-    distinguishedLeaders: [
-      "لجنة الموارد البشرية: القائدة نورة القحطاني",
-      "لجنة التصميم والمحتوى: القائدة لينا المطيري • النائبة يارا الرشيد",
-      "لجنة العلاقات العامة: القائدة في بن دخيل",
-      "لجنة الجودة والتطوير: القائدة عائشة السويد • النائبة فاطمه سفياني"
-    ],
-    distinguishedMembers: [
-      "الموارد البشرية: ليان المطيري، ريماس التميمي، بشرى الثنيان، جود آل فهيد، رسيل سامي",
-      "التصميم والمحتوى: رتاج التميمي، فاطمة الكربي، مها الذواد، ليان آل حموض، نوره الضويحي، جنى القويزاني",
-      "العلاقات العامة: مشاعل الدوسري، نجد العنزي، غلا الرزقي، ساره النفيعي، ديم البشر",
-      "الجودة والتطوير: نوف آل عواض، سديم العتيبي، آلاء العتيبي، ليان الحربي",
-      "الإعلامية: غلا أبو دجين، بشرى الغامدي، ريم العتيبي"
-    ],
-    distinguishedCommittee: "لجنة المحتوى والتصميم"
-  };
+let currentUser = null, currentTasks = [], hoursWindowOpen = false, sealClicks = 0, sealTimer = null;
 
-  let allCatalogItems = [
-    { id: "riddle-wednesday", kind: "جديدنا • فعالية", title: "لغز الربوع", desc: "قضية قانونية واستقصائية أسبوعية؛ اختبري ذكاءكِ القانوني ونافسي على الصدارة.", status: "open", isNew: true, type: "riddle" },
-    { id: "sayr-rafd", kind: "برنامج متاح", title: "مبادرة سير وبرنامج رفد", desc: "مبادرات تأهيل وتدريب ومساندة أكاديمية لطالبات الكلية.", status: "open", isNew: false, type: "reg" },
-    { id: "finals-motivation", kind: "برنامج متاح", title: "التحفيز للاختبارات النهائية", desc: "توزيع منشورات تحفيزية بأنحاء الكلية لدعم الطالبات وتقليل التوتر.", status: "open", isNew: false, type: "reg" },
+function go(page){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== page));
+  $("mobileMenu").classList.remove("open");
+  window.scrollTo(0,0);
+}
+const openModal = id => $(id).classList.add("open");
+const closeModals = () => document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+function toast(msg){
+  $("toast").textContent = msg; $("toast").classList.add("show");
+  clearTimeout(window.tTimer);
+  window.tTimer = setTimeout(() => $("toast").classList.remove("show"), 3200);
+}
 
-    { id: "maqam-forum", kind: "إنجاز • ملتقى", title: "ملتقى مَقَام", desc: "ملتقى أكاديمي يجمع بين جلسات حوارية، ورشة عمل، ومعرض مصاحب لمناقشة القضايا القانونية والسياسية المعاصرة (11 نوفمبر 2026م — مركز سرد الثقافي).", status: "ended", type: "reg" },
-    { id: "mizan-program", kind: "إنجاز • برنامج", title: "برنامج ميزان", desc: "برنامج يجمع بين القانون والمال ويربط المعرفة القانونية بمجال المال عبر دراسة الحالات والمعاملات المالية.", status: "ended", type: "reg" },
-    { id: "tamakkun", kind: "إنجاز • ملتقى", title: "ملتقى تمكّن", desc: "دورات ومواضيع مبتكرة تقدمها الدكتورات في مدرج الكلية والمحاميات عن بعد.", status: "ended", type: "reg" },
-    { id: "taqneen", kind: "إنجاز • هاكاثون", title: "هاكاثون تقنين", desc: "مسابقة قانونية عن بعد لتطوير الطالبات في صياغة العقود والمهارات القانونية.", status: "ended", type: "reg" },
-    { id: "legal-defenses", kind: "إنجاز • ورشة", title: "ورشة الدفوع القانونية المؤثرة", desc: "ورشة تدريبية تخصصية لتعزيز مهارات المرافعة والدفوع القانونية.", status: "ended", type: "reg" },
-    { id: "bankruptcy-procedures", kind: "إنجاز • دورة", title: "دورة إجراءات الإفلاس", desc: "دورة عملية في إجراءات نظام الإفلاس وتطبيقاته النظامية.", status: "ended", type: "reg" },
-    { id: "world-law-day", kind: "إنجاز • فعالية", title: "اليوم العالمي للقانون", desc: "فعالية في بهو الكلية احتفاءً باليوم العالمي للقانون.", status: "ended", type: "reg" },
-    { id: "national-day", kind: "إنجاز • فعالية", title: "الاحتفال باليوم الوطني", desc: "ركن احتفائي في بهو الكلية بمناسبة اليوم الوطني.", status: "ended", type: "reg" },
-    { id: "world-teachers-day", kind: "إنجاز • فعالية", title: "اليوم العالمي للمعلم", desc: "ركن تكريمي وتوعوي في بهو الكلية بمناسبة اليوم العالمي للمعلم.", status: "ended", type: "reg" },
-    { id: "awareness-forum", kind: "إنجاز • ملتقى", title: "ملتقى التوعية (اعرف حقك في رمضان)", desc: "ملتقى توعوي ومسابقات قانونية تطبيقية لربط الأنظمة بالواقع العملي.", status: "ended", type: "reg" },
-    { id: "jood-al-awwalin", kind: "إنجاز • فعالية", title: "فعالية جود الأوّلين", desc: "فعالية احتفاءً بيوم التأسيس وتعزيزاً لقيم الكرم والهوية الوطنية.", status: "ended", type: "reg" },
-    { id: "freshmen-meet", kind: "إنجاز • لقاء", title: "اللقاء التعريفي للمستجدات", desc: "لقاء تعريفي بالأنظمة واللوائح وخدمات الإرشاد للطالبات الجدد.", status: "ended", type: "reg" }
-  ];
+// 1) الزر المخفي ورا الشعار (5 ضغطات)
+$("secretSeal").addEventListener("click", () => {
+  sealClicks++;
+  clearTimeout(sealTimer);
+  sealTimer = setTimeout(() => sealClicks = 0, 1800);
+  if (sealClicks >= 5) {
+    sealClicks = 0;
+    openModal("pinModal");
+  }
+});
 
-  let madarData = {
-    issueTitle: "مجلة مدار الأسبوعية",
-    issueSub: "قراءات ومقالات ونشرات قانونية وأكاديمية بأسلوب صحيفة متخصصة",
-    pdfUrl: "",
-    articles: [
-      {
-        title: "الافتتاحية القانونية: قراءة في الأنظمة واللوائح الجامعية",
-        body: "تستعرض مجلة مدار الأسبوعية أبرز التوجيهات الأكاديمية والقانونية للطالبة، وكيفية قراءة النصوص النظامية وتطبيقها بوعي في مسيرتها الدراسية والمهنية."
-      },
-      {
-        title: "زاوية الفكر والتحليل: المهارات القانونية بين التأصيل والممارسة",
-        body: "تحليل عملي لأهمية الربط بين الفهم النظري والمنهجية القانونية في صياغة الحجج والقرارات."
-      }
-    ]
-  };
+$("pinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const res = await post({action:"adminPinLogin", pin:$("pinInput").value});
+    if (res.ok) {
+      closeModals(); $("pinInput").value = "";
+      toggleAdmin(true);
+      toast("تم فتح وضع التعديل");
+    } else toast("الرقم السري غير صحيح");
+  } catch { toast("تعذر التحقق حالياً"); }
+});
 
-  let activeRegItem = null;
-  let currentLang = 'ar';
-  let revealObserver = null;
+function toggleAdmin(on){
+  document.body.classList.toggle("admin-mode", on);
+  $("editPdfBtn").classList.toggle("hidden", !on);
+  $("addArticleBtn").classList.toggle("hidden", !on);
+}
 
-  /* حركة ظهور الكلام والعناصر مع التمرير + اهتزاز الجرس عند النزول */
-  function initScrollReveal() {
-    if (revealObserver) revealObserver.disconnect();
-    const els = document.querySelectorAll('.reveal');
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          triggerBellRing();
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+function editText(key){
+  const next = prompt("عدّلي النص:", state[key] || "");
+  if (next !== null) {
+    state[key] = next;
+    renderState();
+  }
+}
 
-    els.forEach(el => {
-      el.classList.remove('is-visible');
-      revealObserver.observe(el);
+function editMadarPdf(){
+  const next = prompt("أدخلي رابط PDF لمجلة مدار:", state.pdfUrl || "");
+  if (next !== null) { state.pdfUrl = next.trim(); renderState(); }
+}
+
+function openAddArticle(){ openModal("articleModal"); }
+$("articleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  state.articles.unshift({title:$("artTitle").value.trim(), body:$("artBody").value.trim()});
+  $("articleForm").reset(); closeModals(); renderState();
+  toast("تمت إضافة المقال، اضغطي حفظ في الشيت");
+});
+
+function renderState(){
+  $("heroTitle").textContent = state.heroTitle;
+  $("heroSince").textContent = state.heroSince;
+  $("madarTitle").textContent = state.madarTitle;
+  $("madarSub").textContent = state.madarSub;
+  $("pdfLink").classList.toggle("hidden", !state.pdfUrl);
+  if (state.pdfUrl) $("pdfLink").href = state.pdfUrl;
+  $("articles").innerHTML = (state.articles || []).map((a,i) => `
+    <article class="news-article">
+      <h3>${esc(a.title)} <button class="edit-pen" onclick="deleteArticle(${i})" title="حذف">🗑</button></h3>
+      <p>${esc(a.body)}</p>
+    </article>`).join("");
+}
+function deleteArticle(i){
+  if (confirm("حذف هذا المقال؟")) { state.articles.splice(i,1); renderState(); }
+}
+
+async function savePortalState(){
+  try {
+    const res = await post({action:"saveFullPortalState", state});
+    toast(res.ok ? "تم حفظ كل التعديلات في الشيت" : "تعذر الحفظ");
+  } catch { toast("تعذر الاتصال بالشيت"); }
+}
+
+// 2) طلب العضوية -> شيت الفرز
+$("joinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  try {
+    const res = await post({action:"membershipApply", ...data});
+    if (res.ok) { e.target.reset(); toast("تم إرسال طلبك بنجاح للفرز"); }
+    else toast("تعذر الإرسال");
+  } catch { toast("تعذر الاتصال"); }
+});
+
+// 3) الاشتراك في مدار
+$("subForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  try {
+    await post({action:"subscribeMadarPdf", ...data});
+    e.target.reset(); closeModals(); toast("تم اشتراكك في مدار");
+  } catch { toast("تعذر الاشتراك"); }
+});
+
+// 4) دخول المنتسبات
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  try {
+    const res = await post({action:"memberLogin", ...data});
+    if (!res.ok) return toast("اسم المستخدم أو الرقم السري غير صحيح");
+    currentUser = res.user;
+    currentTasks = res.tasks || [];
+    hoursWindowOpen = !!res.hoursWindowOpen;
+    if (currentUser.isAdmin) toggleAdmin(true);
+    renderPortal(res.hoursLog || [], res.certificates || []);
+    e.target.reset();
+    go("portal");
+  } catch { toast("تعذر تسجيل الدخول"); }
+});
+
+function renderPortal(hoursLog, certs){
+  $("portalWelcome").textContent = "أهلاً " + currentUser.name;
+  $("portalCommittee").textContent = currentUser.committee + (currentUser.role ? " | " + currentUser.role : "");
+  $("myInfo").innerHTML = `الاسم: <b>${esc(currentUser.name)}</b><br>البريد: ${esc(currentUser.email)}<br>الجوال: ${esc(currentUser.phone)}`;
+  const total = hoursLog.reduce((s,x) => s + (Number(x.hours)||0), 0);
+  $("totalHours").textContent = total + " ساعة";
+  $("myExcellence").innerHTML = `حالة التميز: <span class="badge ${currentUser.excellence === "نعم" ? "ok" : "warn"}">${esc(currentUser.excellence || "لا")}</span>`;
+
+  const canLog = hoursWindowOpen || currentUser.isAdmin;
+  $("hoursWindowBadge").textContent = hoursWindowOpen ? "مفتوح (الخميس إلى السبت)" : "مغلق (يفتح الخميس)";
+  $("hoursWindowBadge").className = "badge " + (hoursWindowOpen ? "ok" : "warn");
+  $("submitHoursBtn").disabled = !canLog;
+
+  $("taskSelect").innerHTML = currentTasks.length
+    ? currentTasks.map(t => `<option value="${esc(t.title)}" data-hours="${t.hours}">${esc(t.title)} (${t.hours} ساعة)</option>`).join("")
+    : `<option value="">لا توجد مهام مضافة للجنة حالياً</option>`;
+
+  $("hoursTable").innerHTML = hoursLog.length
+    ? hoursLog.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.type)}</td><td>${esc(h.detail)}</td><td>${esc(h.fromWho)}</td><td>${esc(h.hours)}</td><td>${esc(h.status)}</td></tr>`).join("")
+    : `<tr><td colspan="6">لا توجد ساعات مسجلة بعد.</td></tr>`;
+
+  $("certsGrid").innerHTML = certs.length
+    ? certs.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p><b>البرنامج:</b> ${esc(c.program)}<br><b>السبب:</b> ${esc(c.reason)}<br><b>التاريخ:</b> ${esc(c.date)}</p>${c.pdfUrl ? `<a class="btn small" href="${esc(c.pdfUrl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ""}</div>`).join("")
+    : `<p>لا توجد شهادات مضافة حالياً.</p>`;
+}
+
+function toggleLogFields(){
+  const t = $("logType").value;
+  $("taskField").classList.toggle("hidden", t !== "مهمة");
+  $("extraFields").classList.toggle("hidden", t === "مهمة");
+  $("fromWhoField").classList.toggle("hidden", t !== "بونس");
+  $("detailLabel").textContent = t === "بونس" ? "سبب البونس" : "وش كُلّفتِ فيه؟";
+}
+
+$("hoursForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!currentUser) return;
+  const type = $("logType").value;
+  let detail = "", fromWho = "", hours = 0;
+  if (type === "مهمة") {
+    const opt = $("taskSelect").selectedOptions[0];
+    if (!opt || !opt.value) return toast("اختاري مهمة أولاً");
+    detail = opt.value;
+    hours = Number(opt.dataset.hours) || 0;
+  } else {
+    detail = $("logDetail").value.trim();
+    fromWho = type === "بونس" ? $("logFromWho").value.trim() : "";
+    hours = Number($("logHours").value) || 0;
+    if (!detail || !hours) return toast("أكملي التفاصيل وعدد الساعات");
+  }
+  try {
+    const res = await post({
+      action:"logHours",
+      username: currentUser.username,
+      name: currentUser.name,
+      committee: currentUser.committee,
+      type, detail, fromWho, hours,
+      adminOverride: currentUser.isAdmin
     });
-  }
+    if (res.ok) {
+      toast("تم تسجيل الساعات");
+      $("hoursForm").reset(); toggleLogFields();
+      renderPortal(res.hoursLog || [], []);
+    } else toast(res.error === "HOURS_CLOSED" ? "تسجيل الساعات مغلق (يفتح الخميس إلى السبت)" : "تعذر التسجيل");
+  } catch { toast("تعذر الاتصال"); }
+});
 
-  function triggerBellRing() {
-    const bell = document.getElementById('floatingBellBtn');
-    if (!bell) return;
-    bell.classList.remove('ringing');
-    void bell.offsetWidth;
-    bell.classList.add('ringing');
-  }
+function logout(){
+  currentUser = null;
+  toggleAdmin(false);
+  go("home");
+}
 
-  /* يوجه الزائرة لجديدنا: يوم الثلاثاء (أو عند توفر اللغز) يودي للغز الربوع، أو لأحدث ورشة/برنامج جديد متاح */
-  function goToLatestHighlight() {
-    const isTuesday = (new Date().getDay() === 2);
-    const openItems = allCatalogItems.filter(x => x.status === 'open');
-    const newWorkshopOrProgram = openItems.find(x => x.isNew && x.type !== 'riddle');
-    const riddleItem = openItems.find(x => x.type === 'riddle');
+async function post(body){
+  const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+  return r.json();
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-    if (newWorkshopOrProgram) {
-      openRegModal(newWorkshopOrProgram.id, newWorkshopOrProgram.title, newWorkshopOrProgram.desc);
-      return;
+async function loadConfig(){
+  renderState();
+  try {
+    const r = await fetch(SCRIPT_URL + "?action=portalConfig&t=" + Date.now());
+    const data = await r.json();
+    if (data.ok && data.config) {
+      state = {...state, ...data.config};
+      renderState();
     }
-    if (isTuesday && riddleItem) {
-      openRiddleGame();
-      return;
-    }
-    if (riddleItem) {
-      openRiddleGame();
-      return;
-    }
-    if (openItems.length > 0) {
-      openRegModal(openItems[0].id, openItems[0].title, openItems[0].desc);
-    }
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(window._t);
-    window._t = setTimeout(() => el.classList.remove('show'), 3400);
-  }
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  }
-
-  function toggleDrawer(open) {
-    document.getElementById('sideDrawer').classList.toggle('open', open);
-    document.getElementById('drawerBackdrop').classList.toggle('open', open);
-  }
-
-  function navigatePage(pageId, scrollTargetId = null) {
-    toggleDrawer(false);
-    ['homePage', 'aboutPage', 'joinPage', 'madarPage', 'riddleGameView'].forEach(id => {
-      document.getElementById(id).classList.add('hidden');
-    });
-    document.getElementById(pageId).classList.remove('hidden');
-
-    /* الجرس العائم يظهر فقط في الصفحة الرئيسية */
-    const bell = document.getElementById('floatingBellBtn');
-    if (bell) bell.classList.toggle('hidden', pageId !== 'homePage');
-
-    initScrollReveal();
-
-    if (scrollTargetId) {
-      setTimeout(() => {
-        const el = document.getElementById(scrollTargetId);
-        if (el) {
-          el.classList.add('is-visible');
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 70);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  function toggleLanguage() {
-    currentLang = currentLang === 'ar' ? 'en' : 'ar';
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-
-    const dict = {
-      ar: {
-        navBrand: "وحدة الإرشاد الأكاديمي",
-        menuTitle: "التنقل السريع",
-        navHome: "الرئيسية",
-        navAbout: "من نحن",
-        navActive: "برامجنا المتاحة",
-        navMadar: "مجلتنا الأسبوعية مدار",
-        navAchievements: "إنجازات الوحدة",
-        navJoin: "انضمي إلينا",
-        drawerFooter: "كلية الحقوق والعلوم السياسية — جامعة الملك سعود",
-        heroBadge: "14 عاماً في الإرشاد القانوني • منذ 2012م",
-        heroSlogan: "إرشاد يُمكّن وأثر يُلهم",
-        heroBrief: "أول مصدر إرشادي للطالبات وأقدم خبرة امتدت 14 عاماً في الإرشاد القانوني منذ 2012م. للمزيد من التفاصيل زوري صفحة من نحن.",
-        btnJoin: "✨ انضمي إلينا",
-        btnMoreAbout: "من نحن",
-        footerOrg: "وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية"
-      },
-      en: {
-        navBrand: "Academic Advising Unit",
-        menuTitle: "Quick Navigation",
-        navHome: "Home",
-        navAbout: "About Us",
-        navActive: "Available Programs",
-        navMadar: "Madar Weekly Magazine",
-        navAchievements: "Unit Achievements",
-        navJoin: "Join Us",
-        drawerFooter: "College of Law and Political Science — King Saud University",
-        heroBadge: "14 Years in Legal Advising • Since 2012",
-        heroSlogan: "Guidance That Empowers, Impact That Inspires",
-        heroBrief: "The first supporting source for students and oldest expertise spanning 14 years in legal advising since 2012. Visit About Us for full details.",
-        btnJoin: "✨ Join Us",
-        btnMoreAbout: "About Us",
-        footerOrg: "Academic Advising Unit — College of Law and Political Science"
-      }
-    };
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (dict[currentLang][k]) el.textContent = dict[currentLang][k];
-    });
-  }
-
-  function renderHomeSections() {
-    const openList = allCatalogItems.filter(x => x.status === 'open');
-    const endedList = allCatalogItems.filter(x => x.status !== 'open');
-
-    document.getElementById('activeItemsGrid').innerHTML = openList.map(item => {
-      let btnHtml = '';
-      if (item.type === 'riddle') {
-        btnHtml = `<button type="button" class="card-btn" onclick="openRiddleGame()">🕵️‍♀️ دخول اللغز والمشاركة</button>`;
-      } else {
-        btnHtml = `<button type="button" class="card-btn" onclick="openRegModal('${esc(item.id)}', '${esc(item.title)}', '${esc(item.desc)}')">✍️ التسجيل والمشاركة</button>`;
-      }
-      return `
-        <div class="item-card reveal ${item.isNew ? 'featured-card' : ''}">
-          <div>
-            <div class="card-top-meta">
-              <span class="status-badge status-open">${esc(item.kind || 'متاحة للتسجيل')}</span>
-            </div>
-            <h3>${esc(item.title)}</h3>
-            <p>${esc(item.desc)}</p>
-          </div>
-          <div>${btnHtml}</div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('madarGrid').innerHTML = `
-      <div class="item-card featured-card reveal">
-        <div>
-          <div class="card-top-meta">
-            <span class="status-badge status-archive">مجلة قانونية أسبوعية</span>
-          </div>
-          <h3>${esc(madarData.issueTitle)}</h3>
-          <p>${esc(madarData.issueSub)}</p>
-        </div>
-        <div>
-          <button type="button" class="card-btn" onclick="navigatePage('madarPage')">📰 تصفح مجلة مدار</button>
-        </div>
-      </div>
-    `;
-
-    document.getElementById('achievementsGrid').innerHTML = endedList.map(item => `
-      <div class="item-card reveal">
-        <div>
-          <div class="card-top-meta">
-            <span class="status-badge status-archive">${esc(item.kind || 'إنجاز')}</span>
-          </div>
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.desc)}</p>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function renderOrgAndHonor() {
-    document.getElementById('leadersCommitteesGrid').innerHTML = LEADERS_COMMITTEES.map(x => `
-      <div class="lead-chip">
-        <div class="lead-role">${esc(x.committee)}</div>
-        <div class="lead-name">القائدة: ${esc(x.leader)}</div>
-        <div style="font-size:0.78rem; color:rgba(249,249,243,0.8); margin-top:2px;">النائبة: ${esc(x.deputy)}</div>
-      </div>
-    `).join('');
-
-    document.getElementById('membersAccordion').innerHTML = ORG_COMMITTEES.map((c, idx) => `
-      <div class="acc-item" id="acc-${idx}">
-        <button type="button" class="acc-header" onclick="toggleAccordion(${idx})">
-          <span>${esc(c.name)}</span>
-          <span class="acc-arrow">▾</span>
-        </button>
-        <div class="acc-body">
-          <div class="members-wrap">
-            ${c.members.map(m => `<span class="member-pill">${esc(m)}</span>`).join('')}
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('honorCardsGrid').innerHTML = `
-      <div class="item-card featured-card">
-        <div>
-          <span class="status-badge status-archive">القادة المتميزون</span>
-          <h3>تكريم القادة</h3>
-          ${HONOR_DATA.distinguishedLeaders.map(x => `<p style="margin-bottom:6px;">• ${esc(x)}</p>`).join('')}
-        </div>
-      </div>
-      <div class="item-card">
-        <div>
-          <span class="status-badge status-archive">الأعضاء المتميزون</span>
-          <h3>تكريم الأعضاء</h3>
-          ${HONOR_DATA.distinguishedMembers.map(x => `<p style="margin-bottom:6px;">• ${esc(x)}</p>`).join('')}
-        </div>
-      </div>
-      <div class="item-card">
-        <div>
-          <span class="status-badge status-open">اللجنة المتميزة</span>
-          <h3>${esc(HONOR_DATA.distinguishedCommittee)}</h3>
-          <p>إشادة بالأداء الجماعي المتميز وإنتاج الهوية والمحتوى الإبداعي للوحدة.</p>
-        </div>
-      </div>
-    `;
-  }
-
-  function toggleAccordion(idx) {
-    const el = document.getElementById('acc-' + idx);
-    if (el) el.classList.toggle('open');
-  }
-
-  function renderMadarMagazine() {
-    document.getElementById('madarIssueTitle').textContent = madarData.issueTitle;
-    document.getElementById('madarIssueSub').textContent = madarData.issueSub;
-    const pdfBtn = document.getElementById('madarPdfLink');
-    if (madarData.pdfUrl) {
-      pdfBtn.href = madarData.pdfUrl;
-      pdfBtn.classList.remove('hidden');
-    } else {
-      pdfBtn.classList.add('hidden');
-    }
-
-    document.getElementById('madarArticlesContainer').innerHTML = madarData.articles.map(a => `
-      <article class="mag-article">
-        <h4>${esc(a.title)}</h4>
-        <p>${esc(a.body)}</p>
-      </article>
-    `).join('');
-  }
-
-  function openPdfSubscribeModal() { document.getElementById('pdfSubModal').classList.add('active'); }
-  function closePdfSubscribeModal() { document.getElementById('pdfSubModal').classList.remove('active'); document.getElementById('pdfSubForm').reset(); }
-
-  async function submitPdfSubscription(e) {
-    e.preventDefault();
-    const email = document.getElementById('pdfSubEmail').value.trim();
-    try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'subscribeMadarPdf', email, notifyEmail: MAIL_TO })
-      });
-    } catch (err) {}
-    showToast('تم تسجيل إيميلكِ؛ ستصلكِ نسخة PDF من مجلة مدار تلقائياً 🔔✅');
-    closePdfSubscribeModal();
-  }
-
-  function openRegModal(id, title, desc) {
-    activeRegItem = { id, title };
-    document.getElementById('regModalTitle').textContent = title;
-    document.getElementById('regModalDesc').textContent = desc;
-    document.getElementById('regModal').classList.add('active');
-  }
-
-  function closeRegModal() {
-    document.getElementById('regModal').classList.remove('active');
-    document.getElementById('eventRegForm').reset();
-  }
-
-  async function submitEventRegistration(e) {
-    e.preventDefault();
-    if (!activeRegItem) return;
-    const payload = {
-      action: 'registerItem',
-      itemId: activeRegItem.id,
-      itemTitle: activeRegItem.title,
-      name: document.getElementById('regName').value.trim(),
-      email: document.getElementById('regEmail').value.trim(),
-      phone: document.getElementById('regPhone').value.trim(),
-      isMember: document.getElementById('regMember').value,
-      notifyEmail: MAIL_TO,
-      ccEmail: MAIL_CC
-    };
-    try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    } catch (err) {}
-    showToast('تم تسجيل بياناتك بنجاح في «' + activeRegItem.title + '» ✅');
-    closeRegModal();
-  }
-
-  function validateSecondCommittee() {
-    const c1 = document.getElementById('joinCommittee1').value;
-    const c2Select = document.getElementById('joinCommittee2');
-    Array.from(c2Select.options).forEach(opt => {
-      if (!opt.value) return;
-      opt.disabled = (opt.value === c1);
-      if (opt.value === c1 && c2Select.value === c1) c2Select.value = '';
-    });
-  }
-
-  async function submitJoinForm(e) {
-    e.preventDefault();
-    const c1 = document.getElementById('joinCommittee1').value;
-    const c2 = document.getElementById('joinCommittee2').value;
-    if (!c1 || !c2 || c1 === c2) {
-      showToast('يجب اختيار لجنة ثانية مختلفة عن اللجنة الأولى ⚠️');
-      return;
-    }
-    const payload = {
-      action: 'membershipApply',
-      sheetUrl: MEMBERSHIP_SHEET_URL,
-      name: document.getElementById('joinName').value.trim(),
-      email: document.getElementById('joinEmail').value.trim(),
-      phone: document.getElementById('joinPhone').value.trim(),
-      firstChoice: c1,
-      secondChoice: c2
-    };
-    try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    } catch (err) {}
-    showToast('تم استلام طلب العضوية ✅');
-    document.getElementById('joinForm').reset();
-  }
-
-  function copyJoinLink() {
-    const baseUrl = window.location.href.split('#')[0].split('?')[0];
-    const joinUrl = baseUrl + '?page=join';
-    navigator.clipboard?.writeText(joinUrl).catch(() => {});
-    showToast('تم نسخ رابط تسجيل العضوية: ' + joinUrl);
-  }
-
-  function openRiddleGame() {
-    toggleDrawer(false);
-    ['homePage', 'aboutPage', 'joinPage', 'madarPage'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    const bell = document.getElementById('floatingBellBtn');
-    if (bell) bell.classList.add('hidden');
-    document.getElementById('riddleGameView').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  async function loadPortalConfig() {
-    try {
-      const res = await fetch(SCRIPT_URL + '?action=portalConfig&t=' + Date.now(), { cache: 'no-store' });
-      const data = await res.json();
-      if (data && data.items) {
-        const merged = [
-          ...(data.items.events || []),
-          ...(data.items.workshops || []),
-          ...(data.items.programs || [])
-        ];
-        if (merged.length > 0) allCatalogItems = merged;
-      }
-      if (data && data.madar) madarData = Object.assign({}, madarData, data.madar);
-      if (data && data.membershipSheetUrl) MEMBERSHIP_SHEET_URL = data.membershipSheetUrl;
-    } catch (e) {}
-
-    renderHomeSections();
-    renderOrgAndHonor();
-    renderMadarMagazine();
-    initScrollReveal();
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('page') === 'join') navigatePage('joinPage');
-    else if (params.get('page') === 'madar') navigatePage('madarPage');
-    else if (params.get('item')) {
-      const targetId = params.get('item');
-      const found = allCatalogItems.find(x => x.id === targetId);
-      if (found) {
-        if (found.type === 'riddle') openRiddleGame();
-        else openRegModal(found.id, found.title, found.desc);
-      }
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', loadPortalConfig);
+    if (typeof data.hoursWindowOpen === "boolean") hoursWindowOpen = data.hoursWindowOpen;
+  } catch {}
+}
+loadConfig();
 </script>
 </body>
 </html>
